@@ -506,7 +506,7 @@
         <button type="button" class="hud-pill" id="btn-account-header" style="border-color:rgba(0,245,212,0.45);color:var(--neon-cyan);" onclick="app.openAccountModal()">
             👤 <span id="header-account-btn-text">Crear Cuenta</span>
         </button>
-        <button type="button" class="hud-pill spotify" id="btn-spotify-header" onclick="app.openSpotifyModal()">
+        <button type="button" class="hud-pill spotify" id="btn-spotify-header" onclick="app.handleSpotifyHeaderClick()">
             <span>●</span> <span id="spotify-status-text">Spotify</span>
         </button>
     </div>
@@ -647,7 +647,7 @@
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
                 <h3 style="font-size:17px;font-weight:900;">💚 Tus Playlists de Spotify</h3>
-                <button type="button" class="cat-btn" onclick="app.openSpotifyModal()">⚙️ Configurar Spotify</button>
+                <button type="button" class="cat-btn" onclick="app.startSpotifyOAuth()">🔄 Reconectar Spotify</button>
             </div>
             <div id="spotify-playlists-container"></div>
         </div>
@@ -851,16 +851,6 @@
                 <button type="button" class="btn-neon cyan" onclick="app.playInstantModalInput()">▶ Jugar</button>
             </div>
         </div>
-
-        <details style="font-size:12px;color:var(--text-muted);">
-            <summary style="cursor:pointer;font-weight:700;padding:4px 0;">⚙️ Configuración de Client ID / Redirect URI</summary>
-            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
-                <div style="font-size:11px;background:#090d0c;padding:8px;border-radius:8px;word-break:break-all;" id="spotify-redirect-uri-box"></div>
-                <button type="button" class="btn-neon dark" style="padding:7px;font-size:11.5px;" onclick="app.copyRedirectUri()">📋 Copiar Redirect URI</button>
-                <input type="text" id="spotify-client-id-input" class="input-field" value="1f350bd0570840488f7b4a8fc166a6dc">
-                <button type="button" class="btn-neon dark" style="padding:7px;font-size:11.5px;" onclick="app.saveCustomClientId()">Guardar Client ID</button>
-            </div>
-        </details>
     </div>
 </div>
 
@@ -1706,8 +1696,6 @@ const app = {
         } catch (e) {}
 
         this.state.spotify.clientId = '1f350bd0570840488f7b4a8fc166a6dc';
-        const cidInput = document.getElementById('spotify-client-id-input');
-        if (cidInput) cidInput.value = '1f350bd0570840488f7b4a8fc166a6dc';
 
         this.handleSpotifyCallback();
         this.updateHUD();
@@ -1810,33 +1798,20 @@ const app = {
     },
 
     // ==================== SPOTIFY OAUTH Y PLAYLISTS REALES ====================
+    handleSpotifyHeaderClick() {
+        if (this.state.spotify.token) {
+            this.openSpotifyModal();
+        } else {
+            this.startSpotifyOAuth();
+        }
+    },
+
     openSpotifyModal() {
         document.getElementById('spotify-modal').classList.add('open');
-        const uriBox = document.getElementById('spotify-redirect-uri-box');
-        if (uriBox) uriBox.textContent = window.location.origin + window.location.pathname;
     },
 
     closeSpotifyModal() {
         document.getElementById('spotify-modal').classList.remove('open');
-    },
-
-    copyRedirectUri() {
-        const uri = window.location.origin + window.location.pathname;
-        const ta = document.createElement('textarea');
-        ta.value = uri;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        this.showToast('📋 Redirect URI copiada: ' + uri);
-    },
-
-    saveCustomClientId() {
-        const val = (document.getElementById('spotify-client-id-input')?.value || '').trim();
-        if (!val) return this.showToast('Introduce un Client ID válido');
-        this.state.spotify.clientId = val;
-        this.saveState();
-        this.showToast('✅ Client ID actualizado');
     },
 
     generateRandomString(length) {
