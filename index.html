@@ -1571,12 +1571,36 @@ const DEFAULT_GLOBAL_LEADERBOARD = [
     { name: 'LuciaMelody', avatar: '🕹️', points: 1780, guessed: 16 }
 ];
 
+function escapeAttr(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
+function getSafeStorage(key, fallback) {
+    try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+
+function setSafeStorage(key, val) {
+    try {
+        localStorage.setItem(key, val);
+    } catch (e) {}
+}
+
 const app = {
     mode: 'neckerquiz',
     tourneyFormat: 'bracket',
     tourneySize: 8,
     introSeconds: 1,
-    streak: parseInt(localStorage.getItem('elneker_streak') || '0', 10),
+    streak: parseInt(getSafeStorage('elneker_streak', '0'), 10) || 0,
     score: 0,
     tracks: [],
     activeSourceName: '',
@@ -1588,17 +1612,18 @@ const app = {
     synthCtx: null,
     synthTimer: null,
     blitzTimer: null,
-    spotifyToken: localStorage.getItem('sp_access_token') || null,
+    spotifyToken: getSafeStorage('sp_access_token', null),
     userPlaylists: [],
     likedTracksTotal: 0,
 
     // Usuario Local y Ranking
-    localUser: JSON.parse(localStorage.getItem('elneker_local_user') || 'null'),
+    localUser: null,
     selectedAvatar: '🎧',
 
     // Estado NeckerQuiz (Wordle 5 intentos)
     nqAttempts: [],
     nqMaxAttempts: 5,
+    nqSuggestionsList: [],
     isDailyMode: false,
 
     // Estado Torneo
@@ -1611,6 +1636,13 @@ const app = {
     championTrack: null,
 
     init() {
+        try {
+            const rawUser = getSafeStorage('elneker_local_user', 'null');
+            this.localUser = JSON.parse(rawUser);
+        } catch (e) {
+            this.localUser = null;
+        }
+
         this.updateStreakUI();
         this.updateUserUI();
         this.renderPlaylists();
@@ -1619,14 +1651,17 @@ const app = {
             this.loadSpotifyProfile();
         }
         this.audio.addEventListener('ended', () => {
-            document.getElementById('quiz-visualizer').classList.remove('playing');
-            document.getElementById('nq-visualizer').classList.remove('playing');
+            const qv = document.getElementById('quiz-visualizer');
+            const nv = document.getElementById('nq-visualizer');
+            if (qv) qv.classList.remove('playing');
+            if (nv) nv.classList.remove('playing');
             document.querySelectorAll('.duel-card').forEach(c => c.classList.remove('playing-card'));
         });
     },
 
     showToast(msg) {
         const t = document.getElementById('toast');
+        if (!t) return;
         t.textContent = msg;
         t.classList.add('show');
         clearTimeout(this._toastTimer);
@@ -1634,22 +1669,23 @@ const app = {
     },
 
     updateStreakUI() {
-        document.getElementById('streak-display').textContent = `🔥 ${this.streak}`;
+        const el = document.getElementById('streak-display');
+        if (el) el.textContent = '🔥 ' + this.streak;
     },
 
     updateUserUI() {
         const pillLabel = document.getElementById('local-user-label');
         const bannerBtn = document.getElementById('banner-user-btn');
         if (this.localUser && this.localUser.name) {
-            pillLabel.textContent = `${this.localUser.avatar} ${this.localUser.name} (${this.localUser.points} pts)`;
+            if (pillLabel) pillLabel.textContent = `${this.localUser.avatar} ${this.localUser.name} (${this.localUser.points} pts)`;
             if (bannerBtn) bannerBtn.textContent = `${this.localUser.avatar} Usuario activo: ${this.localUser.name} (${this.localUser.points} pts)`;
-        } else {
+        } else if (pillLabel) {
             pillLabel.textContent = 'Crear Usuario';
         }
     },
 
     openUserModal() {
-        if (this.localUser) {
+        if (this.localUser && this.localUser.name) {
             document.getElementById('username-input').value = this.localUser.name;
         }
         document.getElementById('user-modal').classList.add('open');
@@ -1662,7 +1698,7 @@ const app = {
     selectAvatar(emoji, btn) {
         this.selectedAvatar = emoji;
         document.querySelectorAll('#avatar-picker .chip-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
+        if (btn) btn.classList.add('selected');
     },
 
     saveLocalUser() {
@@ -1679,7 +1715,7 @@ const app = {
             points: existingPoints,
             guessed: existingGuessed
         };
-        localStorage.setItem('elneker_local_user', JSON.stringify(this.localUser));
+        setSafeStorage('elneker_local_user', JSON.stringify(this.localUser));
         this.updateUserUI();
         this.closeUserModal();
         this.showToast(`✅ ¡Bienvenido ${rawName}! Tus puntos ahora suman en el Ranking Global.`);
@@ -1696,7 +1732,7 @@ const app = {
         }
         this.localUser.points = (this.localUser.points || 0) + pts;
         this.localUser.guessed = (this.localUser.guessed || 0) + guessedIncrement;
-        localStorage.setItem('elneker_local_user', JSON.stringify(this.localUser));
+        setSafeStorage('elneker_local_user', JSON.stringify(this.localUser));
         this.updateUserUI();
     },
 
@@ -1729,7 +1765,7 @@ const app = {
                 <div class="rank-row ${u.isMe ? 'is-me' : ''}">
                     <div class="rank-pos">${medal}</div>
                     <div class="rank-user">
-                        <div class="rank-name">${u.avatar} ${u.name} ${u.isMe ? '(Tú)' : ''}</div>
+                        <div class="rank-name">${escapeAttr(u.avatar)} ${escapeAttr(u.name)} ${u.isMe ? '(Tú)' : ''}</div>
                         <div class="rank-meta">${u.guessed} canciones adivinadas</div>
                     </div>
                     <div class="rank-pts">${u.points.toLocaleString()} pts</div>
@@ -1751,19 +1787,19 @@ const app = {
     setTourneyFormat(fmt, btn) {
         this.tourneyFormat = fmt;
         document.querySelectorAll('#tourney-format-row .chip-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
+        if (btn) btn.classList.add('selected');
     },
 
     setTourneySize(size, btn) {
         this.tourneySize = size;
         document.querySelectorAll('#tourney-size-row .chip-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
+        if (btn) btn.classList.add('selected');
     },
 
     setIntroSeconds(sec, btn) {
         this.introSeconds = sec;
         document.querySelectorAll('#intro-sec-row .chip-btn').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
+        if (btn) btn.classList.add('selected');
     },
 
     toggleCustomListCreator() {
@@ -1772,9 +1808,8 @@ const app = {
     },
 
     async startCustomGuestList() {
-        const raw = (document.getElementById('custom-tracks-textarea')?.value || '').trim();
-        const lines = raw.split(/
-+/).map(l => l.trim()).filter(Boolean).slice(0, 32);
+        const raw = (document.getElementById('custom-tracks-textarea').value || '').trim();
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).slice(0, 32);
         if (lines.length < 4) {
             this.showToast('Escribe o pega al menos 4 canciones (una por línea)');
             return;
@@ -1835,46 +1870,53 @@ const app = {
 
     renderPlaylists() {
         const container = document.getElementById('playlists-container');
-        let html = '';
+        container.innerHTML = '';
 
         if (this.spotifyToken) {
             const countLabel = this.likedTracksTotal > 0 ? `${this.likedTracksTotal} canciones` : 'Todas tus guardadas';
-            html += `
-            <div class="playlist-item liked-songs-card" onclick="app.startLikedSongs()">
+            const likedCard = document.createElement('div');
+            likedCard.className = 'playlist-item liked-songs-card';
+            likedCard.innerHTML = `
                 <div class="playlist-cover liked-gradient">❤️</div>
                 <div class="playlist-info">
                     <div class="playlist-name">Tus Me Gusta ❤️</div>
                     <div class="playlist-meta">${countLabel} · Spotify</div>
                     <div class="playlist-cta">▶ Jugar ahora</div>
                 </div>
-            </div>`;
+            `;
+            likedCard.onclick = () => this.startLikedSongs();
+            container.appendChild(likedCard);
         }
 
         this.userPlaylists.forEach(pl => {
-            html += `
-            <div class="playlist-item" onclick="app.startSpotifyPlaylist('${pl.id}', '${pl.name.replace(/'/g, "\'")}')">
-                <img class="playlist-cover" src="${pl.image || ''}" alt="">
+            const item = document.createElement('div');
+            item.className = 'playlist-item';
+            item.innerHTML = `
+                <img class="playlist-cover" src="${escapeAttr(pl.image)}" alt="">
                 <div class="playlist-info">
-                    <div class="playlist-name">${pl.name}</div>
+                    <div class="playlist-name">${escapeAttr(pl.name)}</div>
                     <div class="playlist-meta">${pl.total} canciones · Spotify</div>
                     <div class="playlist-cta">▶ Jugar ahora</div>
                 </div>
-            </div>`;
+            `;
+            item.onclick = () => this.startSpotifyPlaylist(pl.id, pl.name);
+            container.appendChild(item);
         });
 
         CURATED_PLAYLISTS.forEach(pl => {
-            html += `
-            <div class="playlist-item" onclick="app.quickSearch('${pl.query.replace(/'/g, "\'")}', '${pl.name.replace(/'/g, "\'")}')">
+            const item = document.createElement('div');
+            item.className = 'playlist-item';
+            item.innerHTML = `
                 <div class="playlist-cover">${pl.icon}</div>
                 <div class="playlist-info">
-                    <div class="playlist-name">${pl.name}</div>
-                    <div class="playlist-meta">${pl.desc} · Gratis sin cuenta</div>
+                    <div class="playlist-name">${escapeAttr(pl.name)}</div>
+                    <div class="playlist-meta">${escapeAttr(pl.desc)} · Gratis sin cuenta</div>
                     <div class="playlist-cta">▶ Jugar ahora</div>
                 </div>
-            </div>`;
+            `;
+            item.onclick = () => this.quickSearch(pl.query, pl.name);
+            container.appendChild(item);
         });
-
-        container.innerHTML = html;
     },
 
     quickSearch(query, displayName) {
@@ -1970,7 +2012,7 @@ const app = {
     normalizeStr(str) {
         return (str || '')
             .toLowerCase()
-            .normalize('NFD').replace(/[̀-ͯ]/g, '')
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             .replace(/\(.*?\)|\[.*?\]/g, ' ')
             .replace(/[^a-z0-9\s]/g, ' ')
             .replace(/\s+/g, ' ')
@@ -2101,7 +2143,7 @@ const app = {
             if (att) {
                 const cls = att.status === 'correct' ? 'correct-attempt' : att.status === 'partial' ? 'partial-attempt' : 'wrong-attempt';
                 const icon = att.status === 'correct' ? '🟩' : att.status === 'partial' ? '🟨' : '🟥';
-                html += `<div class="wordle-slot ${cls}"><span>${icon} ${att.text}</span><span>${att.label}</span></div>`;
+                html += `<div class="wordle-slot ${cls}"><span>${icon} ${escapeAttr(att.text)}</span><span>${escapeAttr(att.label)}</span></div>`;
             } else if (i === this.nqAttempts.length && !this.answered) {
                 html += `<div class="wordle-slot active-attempt"><span>✍️ Intento ${i + 1} de 5...</span><span style="font-size:11px;color:var(--green-primary);">Escribe abajo</span></div>`;
             } else {
@@ -2118,19 +2160,22 @@ const app = {
             box.style.display = 'none';
             return;
         }
-        const matches = this.tracks
+        this.nqSuggestionsList = this.tracks
             .filter(t => this.normalizeStr(t.title).includes(val) || this.normalizeStr(t.artist).includes(val))
             .slice(0, 5);
 
-        if (matches.length === 0) {
+        if (this.nqSuggestionsList.length === 0) {
             box.style.display = 'none';
             return;
         }
-        box.innerHTML = matches.map(m => `
-            <div class="autocomplete-item" onclick="app.pickNeckerSuggestion('${m.title.replace(/'/g, "\'")}')">
-                🎵 <strong>${m.title}</strong> — <span style="color:var(--text-muted);">${m.artist}</span>
-            </div>
-        `).join('');
+        box.innerHTML = '';
+        this.nqSuggestionsList.forEach((m) => {
+            const row = document.createElement('div');
+            row.className = 'autocomplete-item';
+            row.innerHTML = `🎵 <strong>${escapeAttr(m.title)}</strong> — <span style="color:var(--text-muted);">${escapeAttr(m.artist)}</span>`;
+            row.onclick = () => this.pickNeckerSuggestion(m.title);
+            box.appendChild(row);
+        });
         box.style.display = 'block';
     },
 
@@ -2199,12 +2244,11 @@ const app = {
                 document.getElementById('nq-feedback-heading').style.color = 'var(--danger)';
             }
 
-            localStorage.setItem('elneker_streak', String(this.streak));
+            setSafeStorage('elneker_streak', String(this.streak));
             this.updateStreakUI();
             document.getElementById('game-score-pill').textContent = `${this.score} pts`;
             document.getElementById('nq-feedback-info').textContent = `${this.currentTrack.title} — ${this.currentTrack.artist}`;
 
-            // Reproduce la canción completa al terminar la ronda
             if (this.currentTrack.previewUrl) {
                 clearTimeout(this.introStopTimer);
                 this.audio.src = this.currentTrack.previewUrl;
@@ -2218,12 +2262,19 @@ const app = {
 
     shareNeckerQuizResult() {
         const squares = this.nqAttempts.map(a => a.status === 'correct' ? '🟩' : a.status === 'partial' ? '🟨' : '🟥').join('');
-        const text = `🟩 NeckerQuiz (Play Quiz by ElNeker)
-Intento ${this.nqAttempts.length}/5: ${squares}
-Puntos: ${this.score} pts 🏆`;
-        if (navigator.clipboard) {
-            navigator.clipboard.writeText(text);
-            this.showToast('📋 Resultado copiado para pegar en WhatsApp o redes');
+        const text = [
+            '🟩 NeckerQuiz (Play Quiz by ElNeker)',
+            `Intento ${this.nqAttempts.length}/5: ${squares}`,
+            `Puntos: ${this.score} pts 🏆`
+        ].join(' | ');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                this.showToast('📋 Resultado copiado para pegar en WhatsApp o redes');
+            }).catch(() => {
+                this.showToast(text);
+            });
+        } else {
+            this.showToast(text);
         }
     },
 
@@ -2276,8 +2327,8 @@ Puntos: ${this.score} pts 🏆`;
             const subText = this.mode === 'guess_artist' ? 'Artista' : choice.artist;
             btn.innerHTML = `
                 <div>
-                    <div class="option-title">${mainText}</div>
-                    <div class="option-sub">${subText}</div>
+                    <div class="option-title">${escapeAttr(mainText)}</div>
+                    <div class="option-sub">${escapeAttr(subText)}</div>
                 </div>
                 <span style="color:var(--text-dim);font-weight:800;">→</span>
             `;
@@ -2393,7 +2444,7 @@ Puntos: ${this.score} pts 🏆`;
             document.getElementById('feedback-heading').style.color = 'var(--danger)';
         }
 
-        localStorage.setItem('elneker_streak', String(this.streak));
+        setSafeStorage('elneker_streak', String(this.streak));
         this.updateStreakUI();
         document.getElementById('game-score-pill').textContent = `${this.score} pts`;
         document.getElementById('feedback-track-info').textContent = `${this.currentTrack.title} — ${this.currentTrack.artist}`;
@@ -2501,9 +2552,9 @@ Puntos: ${this.score} pts 🏆`;
             card.className = 'duel-card';
             card.id = `duel-card-${idx}`;
             card.innerHTML = `
-                <img class="duel-cover" src="${track.cover || ''}" alt="">
-                <div class="duel-song-title">${track.title}</div>
-                <div class="duel-song-artist">${track.artist}</div>
+                <img class="duel-cover" src="${escapeAttr(track.cover)}" alt="">
+                <div class="duel-song-title">${escapeAttr(track.title)}</div>
+                <div class="duel-song-artist">${escapeAttr(track.artist)}</div>
                 <div class="duel-actions">
                     <button type="button" class="btn-control" onclick="app.playDuelSong(${idx})">🔊 Escuchar</button>
                     <button type="button" class="btn-control btn-video" onclick="app.openDuelVideoModal(${idx})">🎬 Videoclip</button>
@@ -2550,9 +2601,9 @@ Puntos: ${this.score} pts 🏆`;
             : '';
         document.getElementById('champion-card-slot').innerHTML = `
             <div style="background:var(--bg-elevated);padding:16px;border-radius:16px;max-width:300px;margin:0 auto;border:1px solid var(--green-border);">
-                <img src="${winner.cover || ''}" style="width:120px;height:120px;border-radius:12px;object-fit:cover;margin-bottom:8px;">
-                <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:17px;">${winner.title}</div>
-                <div style="color:var(--text-muted);font-size:13px;">${winner.artist}</div>
+                <img src="${escapeAttr(winner.cover)}" style="width:120px;height:120px;border-radius:12px;object-fit:cover;margin-bottom:8px;">
+                <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:17px;">${escapeAttr(winner.title)}</div>
+                <div style="color:var(--text-muted);font-size:13px;">${escapeAttr(winner.artist)}</div>
             </div>
         `;
         document.getElementById('final-video-btn').style.display = 'inline-flex';
@@ -2587,8 +2638,10 @@ Puntos: ${this.score} pts 🏆`;
         clearTimeout(this.introStopTimer);
         clearInterval(this.synthTimer);
         clearInterval(this.blitzTimer);
-        document.getElementById('quiz-visualizer').classList.remove('playing');
-        document.getElementById('nq-visualizer').classList.remove('playing');
+        const qv = document.getElementById('quiz-visualizer');
+        const nv = document.getElementById('nq-visualizer');
+        if (qv) qv.classList.remove('playing');
+        if (nv) nv.classList.remove('playing');
         document.querySelectorAll('.duel-card').forEach(c => c.classList.remove('playing-card'));
     },
 
@@ -2607,7 +2660,7 @@ Puntos: ${this.score} pts 🏆`;
             return;
         }
         const verifier = this.generateRandomString(64);
-        localStorage.setItem('sp_code_verifier', verifier);
+        setSafeStorage('sp_code_verifier', verifier);
         const challenge = await this.generateCodeChallenge(verifier);
         const params = new URLSearchParams({
             client_id: SPOTIFY_CLIENT_ID,
@@ -2624,7 +2677,7 @@ Puntos: ${this.score} pts 🏆`;
         const code = new URLSearchParams(window.location.search).get('code');
         if (!code) return;
         window.history.replaceState({}, document.title, REDIRECT_URI);
-        const verifier = localStorage.getItem('sp_code_verifier');
+        const verifier = getSafeStorage('sp_code_verifier', null);
         if (!verifier) return;
         try {
             const res = await fetch('https://accounts.spotify.com/api/token', {
@@ -2641,7 +2694,7 @@ Puntos: ${this.score} pts 🏆`;
             const data = await res.json();
             if (data.access_token) {
                 this.spotifyToken = data.access_token;
-                localStorage.setItem('sp_access_token', data.access_token);
+                setSafeStorage('sp_access_token', data.access_token);
                 this.loadSpotifyProfile();
             }
         } catch (e) {}
