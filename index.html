@@ -9,22 +9,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #080b0a;
-            --bg-card: #111614;
-            --bg-card-hover: #171e1b;
-            --bg-elevated: #1c2521;
+            --bg-main: #060908;
+            --bg-card: rgba(16, 22, 19, 0.92);
+            --bg-card-hover: rgba(24, 33, 28, 0.98);
+            --bg-elevated: #1b2420;
             --green-primary: #1ed760;
-            --green-hover: #1fdf64;
+            --green-hover: #25e86a;
             --green-dim: rgba(30, 215, 96, 0.14);
-            --green-border: rgba(30, 215, 96, 0.35);
+            --green-border: rgba(30, 215, 96, 0.38);
             --text-main: #ffffff;
             --text-muted: #9eb3a6;
             --text-dim: #64786c;
             --danger: #ff4d4d;
             --warning: #ffb800;
-            --radius-lg: 22px;
+            --radius-lg: 24px;
             --radius-md: 16px;
-            --radius-sm: 10px;
+            --radius-sm: 12px;
         }
 
         * {
@@ -36,11 +36,13 @@
 
         body {
             background-color: var(--bg-main);
-            background-image: radial-gradient(circle at 50% 0%, rgba(30, 215, 96, 0.08) 0%, transparent 55%);
+            background-image:
+                radial-gradient(circle at 20% 0%, rgba(30, 215, 96, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(83, 58, 224, 0.08) 0%, transparent 45%);
             color: var(--text-main);
             font-family: 'Plus Jakarta Sans', sans-serif;
             min-height: 100vh;
-            padding-bottom: 96px;
+            padding-bottom: 98px;
             overflow-x: hidden;
         }
 
@@ -53,9 +55,10 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(8, 11, 10, 0.88);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(6, 9, 8, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
             padding: 12px 16px;
             display: flex;
             align-items: center;
@@ -66,22 +69,22 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             cursor: pointer;
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, #1ed760, #169c46);
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1ed760, #128c3d);
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #041008;
+            color: #030e07;
             font-weight: 900;
             font-size: 18px;
-            box-shadow: 0 4px 18px rgba(30, 215, 96, 0.35);
+            box-shadow: 0 6px 20px rgba(30, 215, 96, 0.35);
         }
 
         .brand-title {
@@ -95,12 +98,12 @@
 
         .brand-tag {
             font-size: 10px;
-            background: rgba(30, 215, 96, 0.14);
+            background: rgba(30, 215, 96, 0.15);
             color: var(--green-primary);
-            border: 1px solid rgba(30, 215, 96, 0.28);
+            border: 1px solid rgba(30, 215, 96, 0.32);
             padding: 2px 7px;
             border-radius: 6px;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .brand-sub {
@@ -116,22 +119,22 @@
 
         .streak-pill {
             background: rgba(255, 184, 0, 0.12);
-            border: 1px solid rgba(255, 184, 0, 0.3);
+            border: 1px solid rgba(255, 184, 0, 0.32);
             color: #ffd166;
-            padding: 6px 10px;
+            padding: 6px 11px;
             border-radius: 99px;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             display: flex;
             align-items: center;
             gap: 4px;
         }
 
         .btn-spotify {
-            background: var(--green-primary);
-            color: #041008;
+            background: linear-gradient(135deg, #1ed760, #18b850);
+            color: #030e07;
             border: none;
-            padding: 8px 14px;
+            padding: 9px 15px;
             border-radius: 99px;
             font-weight: 800;
             font-size: 13px;
@@ -139,12 +142,12 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 4px 14px rgba(30, 215, 96, 0.25);
-            transition: transform 0.15s, background 0.15s;
+            box-shadow: 0 4px 16px rgba(30, 215, 96, 0.3);
+            transition: transform 0.15s, filter 0.15s;
         }
 
         .btn-spotify:hover {
-            background: var(--green-hover);
+            filter: brightness(1.08);
             transform: scale(1.02);
         }
 
@@ -165,7 +168,7 @@
         .section-step {
             font-size: 11px;
             font-weight: 800;
-            letter-spacing: 1.4px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             color: var(--green-primary);
             margin-bottom: 4px;
@@ -198,7 +201,7 @@
             border-radius: var(--radius-md);
             padding: 15px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
             position: relative;
         }
 
@@ -208,9 +211,9 @@
         }
 
         .mode-card.active {
-            background: linear-gradient(155deg, rgba(30, 215, 96, 0.16), rgba(17, 22, 20, 0.96));
+            background: linear-gradient(155deg, rgba(30, 215, 96, 0.18), rgba(16, 22, 19, 0.96));
             border-color: var(--green-primary);
-            box-shadow: 0 8px 24px rgba(30, 215, 96, 0.15);
+            box-shadow: 0 8px 26px rgba(30, 215, 96, 0.16);
         }
 
         .mode-badge {
@@ -222,7 +225,7 @@
             padding: 2px 7px;
             border-radius: 6px;
             background: var(--green-primary);
-            color: #041008;
+            color: #030e07;
         }
 
         .mode-icon {
@@ -245,7 +248,7 @@
 
         /* Tournament / Rounds Config Box */
         .tournament-config {
-            background: linear-gradient(145deg, rgba(30, 215, 96, 0.12), rgba(17, 22, 20, 0.98));
+            background: linear-gradient(145deg, rgba(30, 215, 96, 0.12), rgba(16, 22, 19, 0.98));
             border: 1.5px solid var(--green-border);
             border-radius: var(--radius-lg);
             padding: 16px;
@@ -279,7 +282,7 @@
 
         .chip-btn.selected {
             background: var(--green-primary);
-            color: #041008;
+            color: #030e07;
             border-color: var(--green-primary);
         }
 
@@ -295,7 +298,7 @@
             background: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.08);
             color: #fff;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border-radius: var(--radius-md);
             font-size: 14px;
             font-family: inherit;
@@ -310,7 +313,7 @@
             background: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.08);
             color: var(--green-primary);
-            width: 44px;
+            width: 46px;
             border-radius: var(--radius-md);
             font-size: 18px;
             cursor: pointer;
@@ -321,11 +324,11 @@
 
         .search-card {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: var(--radius-lg);
             padding: 16px;
             margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
         }
 
         .search-input-wrap {
@@ -344,7 +347,7 @@
 
         .search-input {
             width: 100%;
-            background: #090d0b;
+            background: #080c0a;
             border: 1.5px solid rgba(255, 255, 255, 0.1);
             color: #fff;
             padding: 14px 16px 14px 42px;
@@ -361,8 +364,8 @@
 
         .btn-primary-full {
             width: 100%;
-            background: var(--green-primary);
-            color: #041008;
+            background: linear-gradient(135deg, #1ed760, #18b850);
+            color: #030e07;
             border: none;
             padding: 14px;
             border-radius: var(--radius-md);
@@ -374,12 +377,12 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            box-shadow: 0 6px 20px rgba(30, 215, 96, 0.22);
-            transition: transform 0.15s, background 0.15s;
+            box-shadow: 0 6px 22px rgba(30, 215, 96, 0.25);
+            transition: transform 0.15s, filter 0.15s;
         }
 
         .btn-primary-full:hover {
-            background: var(--green-hover);
+            filter: brightness(1.06);
         }
 
         .btn-primary-full:active {
@@ -432,19 +435,19 @@
 
         .playlist-item:hover {
             background: var(--bg-card-hover);
-            border-color: rgba(30, 215, 96, 0.3);
+            border-color: rgba(30, 215, 96, 0.35);
             transform: translateX(3px);
         }
 
         .playlist-item.liked-songs-card {
-            background: linear-gradient(135deg, rgba(83, 58, 224, 0.22), rgba(30, 215, 96, 0.12), var(--bg-card));
-            border-color: rgba(124, 92, 255, 0.38);
+            background: linear-gradient(135deg, rgba(83, 58, 224, 0.24), rgba(30, 215, 96, 0.14), var(--bg-card));
+            border-color: rgba(124, 92, 255, 0.42);
         }
 
         .playlist-cover {
             width: 60px;
             height: 60px;
-            border-radius: 12px;
+            border-radius: 13px;
             object-fit: cover;
             background: var(--bg-elevated);
             display: flex;
@@ -503,14 +506,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             gap: 10px;
         }
 
         .btn-back {
             background: var(--bg-elevated);
             color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             padding: 8px 14px;
             border-radius: 99px;
             font-weight: 700;
@@ -520,7 +523,7 @@
 
         .game-progress-pill {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             padding: 6px 14px;
             border-radius: 99px;
             font-size: 13px;
@@ -530,17 +533,17 @@
 
         .audio-stage {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: var(--radius-lg);
-            padding: 20px;
+            padding: 22px 18px;
             text-align: center;
             margin-bottom: 16px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
         }
 
         .disc-art {
-            width: 126px;
-            height: 126px;
+            width: 136px;
+            height: 136px;
             margin: 0 auto 14px;
             border-radius: 22px;
             background: var(--bg-elevated);
@@ -549,61 +552,21 @@
             justify-content: center;
             font-size: 42px;
             overflow: hidden;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
             position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.08);
         }
 
         .disc-art img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: filter 0.35s ease, transform 0.35s ease;
         }
 
         .disc-art.blurred img {
-            filter: blur(20px) brightness(0.55);
-            transform: scale(1.18);
-        }
-
-        /* Embedded Automatic Video Box inside Game */
-        .auto-video-box {
-            margin: 14px auto 0;
-            max-width: 480px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(30, 215, 96, 0.35);
-            background: #000;
-            display: none;
-        }
-
-        .auto-video-box.visible {
-            display: block;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .auto-video-header {
-            background: #101613;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--green-primary);
-        }
-
-        .video-frame-wrap {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            background: #000;
-        }
-
-        .video-frame-wrap iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
+            filter: blur(22px) brightness(0.5);
+            transform: scale(1.2);
         }
 
         .visualizer {
@@ -624,7 +587,7 @@
         }
 
         .visualizer.playing .bar {
-            animation: eq 0.6s infinite alternate ease-in-out;
+            animation: eq 0.55s infinite alternate ease-in-out;
         }
 
         .visualizer.playing .bar:nth-child(2) { animation-delay: 0.15s; }
@@ -672,7 +635,7 @@
 
         .btn-video:hover {
             background: var(--green-primary);
-            color: #041008;
+            color: #030e07;
         }
 
         /* Quiz Options */
@@ -728,7 +691,7 @@
         .duel-container {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 12px;
+            gap: 14px;
         }
 
         @media (min-width: 580px) {
@@ -741,26 +704,29 @@
             background: var(--bg-card);
             border: 2px solid rgba(255, 255, 255, 0.08);
             border-radius: var(--radius-lg);
-            padding: 18px;
+            padding: 20px 16px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            transition: all 0.2s;
+            transition: all 0.22s ease;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
 
         .duel-card.playing-card {
             border-color: var(--green-primary);
-            box-shadow: 0 0 26px rgba(30, 215, 96, 0.18);
+            background: linear-gradient(180deg, rgba(30, 215, 96, 0.12), var(--bg-card));
+            box-shadow: 0 0 28px rgba(30, 215, 96, 0.22);
         }
 
         .duel-cover {
-            width: 112px;
-            height: 112px;
-            border-radius: 16px;
+            width: 124px;
+            height: 124px;
+            border-radius: 18px;
             object-fit: cover;
             margin-bottom: 12px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .duel-song-title {
@@ -783,25 +749,26 @@
             justify-content: center;
             gap: 8px;
             width: 100%;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .btn-pick-winner {
             width: 100%;
-            background: var(--green-primary);
-            color: #041008;
+            background: linear-gradient(135deg, #1ed760, #18b850);
+            color: #030e07;
             border: none;
-            padding: 12px;
+            padding: 13px;
             border-radius: var(--radius-md);
             font-family: 'Outfit', sans-serif;
             font-weight: 800;
             font-size: 15px;
             cursor: pointer;
             margin-top: auto;
+            box-shadow: 0 4px 14px rgba(30, 215, 96, 0.25);
         }
 
         .btn-pick-winner:hover {
-            background: var(--green-hover);
+            filter: brightness(1.06);
         }
 
         /* Result & Champion Screen */
@@ -814,12 +781,12 @@
             margin-top: 14px;
         }
 
-        /* Video Modal */
+        /* Video Modal (Separado del Audio) */
         .modal-backdrop {
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.88);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             z-index: 100;
             display: none;
             align-items: center;
@@ -833,7 +800,7 @@
 
         .modal-card {
             background: var(--bg-card);
-            border: 1px solid rgba(30, 215, 96, 0.3);
+            border: 1px solid rgba(30, 215, 96, 0.35);
             border-radius: var(--radius-lg);
             width: 100%;
             max-width: 640px;
@@ -848,15 +815,31 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
+        .video-frame-wrap {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #000;
+        }
+
+        .video-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
         /* Bottom Nav */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(10, 14, 12, 0.95);
-            backdrop-filter: blur(16px);
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            background: rgba(8, 12, 10, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             justify-content: space-around;
             padding: 10px 8px 14px;
@@ -887,7 +870,7 @@
         /* Toast */
         .toast {
             position: fixed;
-            bottom: 84px;
+            bottom: 86px;
             left: 50%;
             transform: translateX(-50%) translateY(20px);
             background: var(--bg-elevated);
@@ -905,6 +888,7 @@
             max-width: 92vw;
             overflow: hidden;
             text-overflow: ellipsis;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
         .toast.show {
@@ -1032,7 +1016,7 @@
         </div>
 
         <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;display:flex;align-items:center;gap:6px;">
-            <span style="color:var(--green-primary);">●</span> Audio real + Videoclip automático de Spotify/YouTube para cada canción
+            <span style="color:var(--green-primary);">●</span> Audio automático con portada exacta + botón separado para ver el videoclip
         </div>
 
         <div class="playlist-list" id="playlists-container">
@@ -1061,7 +1045,7 @@
                 <div class="visualizer" id="quiz-visualizer">
                     <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
                 </div>
-                <div id="quiz-prompt-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;margin-bottom:12px;">
+                <div id="quiz-prompt-text" style="font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;margin-bottom:14px;">
                     ¿Qué canción está sonando?
                 </div>
                 <div class="audio-controls">
@@ -1069,19 +1053,8 @@
                         🔊 Escuchar de nuevo
                     </button>
                     <button type="button" class="btn-control btn-video" id="quiz-video-btn" onclick="app.openVideoForCurrent()">
-                        🎬 Videoclip / Spotify
+                        🎬 Ver Videoclip Oficial
                     </button>
-                </div>
-
-                <!-- Reproductor automático de videoclip al revelar o pulsar -->
-                <div class="auto-video-box" id="quiz-inline-video">
-                    <div class="auto-video-header">
-                        <span>🎬 Videoclip Oficial · Spotify / YouTube</span>
-                        <a id="inline-spotify-link" href="#" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">Abrir en Spotify ↗</a>
-                    </div>
-                    <div class="video-frame-wrap">
-                        <iframe id="inline-video-iframe" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-                    </div>
                 </div>
             </div>
 
@@ -1114,18 +1087,7 @@
             </div>
 
             <div class="duel-container" id="duel-cards-wrap">
-                <!-- Tarjetas A y B de la propia playlist -->
-            </div>
-
-            <!-- Videoclip en vivo del duelo -->
-            <div class="auto-video-box" id="duel-inline-video" style="margin-top:16px;">
-                <div class="auto-video-header">
-                    <span id="duel-video-label">🎬 Videoclip del Duelo</span>
-                    <button type="button" style="background:none;border:none;color:#fff;font-weight:700;cursor:pointer;" onclick="app.closeDuelInlineVideo()">✕ Cerrar vídeo</button>
-                </div>
-                <div class="video-frame-wrap">
-                    <iframe id="duel-video-iframe" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-                </div>
+                <!-- Tarjetas A y B con portada y canción exactas -->
             </div>
         </div>
 
@@ -1149,7 +1111,7 @@
     </div>
 </main>
 
-<!-- VIDEO MODAL -->
+<!-- VIDEO MODAL (SEPARADO DEL REPRODUCTOR DE AUDIO) -->
 <div class="modal-backdrop" id="video-modal" onclick="if(event.target===this) app.closeVideoModal()">
     <div class="modal-card">
         <div class="modal-header">
@@ -1163,7 +1125,7 @@
         </div>
         <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--text-muted);">
             <a id="modal-spotify-link" href="#" target="_blank" rel="noopener" style="color:var(--green-primary);font-weight:700;text-decoration:none;">
-                💚 Ver Canvas/Vídeo en Spotify ↗
+                💚 Abrir canción en Spotify ↗
             </a>
             <a id="youtube-external-link" href="#" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:none;">
                 Abrir en YouTube ↗
@@ -1245,7 +1207,6 @@ const app = {
     blitzTimer: null,
     spotifyToken: localStorage.getItem('sp_access_token') || null,
     userPlaylists: [],
-    likedTracksCache: [],
     likedTracksTotal: 0,
 
     // Estado del Torneo
@@ -1266,6 +1227,7 @@ const app = {
         }
         this.audio.addEventListener('ended', () => {
             document.getElementById('quiz-visualizer').classList.remove('playing');
+            document.querySelectorAll('.duel-card').forEach(c => c.classList.remove('playing-card'));
         });
     },
 
@@ -1333,7 +1295,7 @@ const app = {
                 .filter(pl => !filter || pl.name.toLowerCase().includes(filter))
                 .forEach(pl => {
                     html += `
-                    <div class="playlist-item" onclick="app.startSpotifyPlaylist('${pl.id}', '${pl.name.replace(/'/g, "\'")}')">
+                    <div class="playlist-item" onclick="app.startSpotifyPlaylist('${pl.id}', '${pl.name.replace(/'/g, "'")}')">
                         <img class="playlist-cover" src="${pl.image || ''}" alt="">
                         <div class="playlist-info">
                             <div class="playlist-name">${pl.name}</div>
@@ -1349,7 +1311,7 @@ const app = {
             .filter(pl => !filter || pl.name.toLowerCase().includes(filter) || pl.desc.toLowerCase().includes(filter))
             .forEach(pl => {
                 html += `
-                <div class="playlist-item" onclick="app.quickSearch('${pl.query.replace(/'/g, "\'")}', '${pl.name.replace(/'/g, "\'")}')">
+                <div class="playlist-item" onclick="app.quickSearch('${pl.query.replace(/'/g, "'")}', '${pl.name.replace(/'/g, "'")}')">
                     <div class="playlist-cover">${pl.icon}</div>
                     <div class="playlist-info">
                         <div class="playlist-name">${pl.name}</div>
@@ -1399,7 +1361,7 @@ const app = {
             const seen = new Set();
             const uniqueTracks = [];
             for (const t of tracks) {
-                const key = t.title.toLowerCase().slice(0, 20);
+                const key = `${t.title.toLowerCase().trim()}_${t.artist.toLowerCase().trim()}`;
                 if (!seen.has(key) && t.previewUrl) {
                     seen.add(key);
                     uniqueTracks.push(t);
@@ -1496,6 +1458,53 @@ const app = {
         });
     },
 
+    // Normaliza texto para comparar títulos y artistas con precisión (evita confundir remixes o canciones distintas)
+    normalizeStr(str) {
+        return (str || '')
+            .toLowerCase()
+            .normalize('NFD').replace(/[̀-ͯ]/g, '')
+            .replace(/\(.*?\)|\[.*?\]/g, ' ')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    },
+
+    // Busca el audio EXACTO que corresponde al título y artista de Spotify (nunca asigna otra canción)
+    async findExactVerifiedPreview(trackTitle, artistName) {
+        const cleanQuery = `${trackTitle} ${artistName}`;
+        const normTargetTitle = this.normalizeStr(trackTitle);
+        const normTargetArtist = this.normalizeStr(artistName).split(' ')[0] || '';
+        const targetIsRemix = /remix/i.test(trackTitle);
+
+        // 1. Buscar primero en Deezer (tiene coincidencias muy exactas en español/urbano)
+        const dzCandidates = await this.fetchFromDeezerJSONP(cleanQuery, 8);
+        for (const c of dzCandidates) {
+            const cTitle = this.normalizeStr(c.title);
+            const cArtist = this.normalizeStr(c.artist);
+            const cIsRemix = /remix/i.test(c.title);
+            if (targetIsRemix !== cIsRemix) continue; // No mezclar original con remix ni viceversa
+            if ((cTitle.includes(normTargetTitle) || normTargetTitle.includes(cTitle)) &&
+                (!normTargetArtist || cArtist.includes(normTargetArtist))) {
+                return c.previewUrl;
+            }
+        }
+
+        // 2. Buscar en iTunes verificando título y artista exactos
+        const itCandidates = await this.fetchFromItunesJSONP(cleanQuery, 8);
+        for (const c of itCandidates) {
+            const cTitle = this.normalizeStr(c.title);
+            const cArtist = this.normalizeStr(c.artist);
+            const cIsRemix = /remix/i.test(c.title);
+            if (targetIsRemix !== cIsRemix) continue;
+            if ((cTitle.includes(normTargetTitle) || normTargetTitle.includes(cTitle)) &&
+                (!normTargetArtist || cArtist.includes(normTargetArtist))) {
+                return c.previewUrl;
+            }
+        }
+
+        return '';
+    },
+
     shuffle(arr) {
         const a = [...arr];
         for (let i = a.length - 1; i > 0; i--) {
@@ -1507,7 +1516,6 @@ const app = {
 
     startGameWithTracks(trackList, sourceName) {
         this.stopAllAudio();
-        // Mezclamos EXCLUSIVAMENTE las canciones de esta playlist/fuente
         this.tracks = this.shuffle(trackList);
         this.activeSourceName = sourceName || 'Lista seleccionada';
         this.score = 0;
@@ -1532,7 +1540,6 @@ const app = {
     // ================= QUIZ MODES =================
     loadQuizQuestion() {
         this.stopAllAudio();
-        this.hideInlineQuizVideo();
 
         const totalRounds = Math.min(10, this.tracks.length);
         if (this.currentIndex >= totalRounds) {
@@ -1560,7 +1567,6 @@ const app = {
         };
         document.getElementById('quiz-prompt-text').textContent = promptMap[this.mode] || '¿Qué canción está sonando?';
 
-        // Generar 4 opciones SOLO desde las canciones de esta playlist
         const distractors = this.shuffle(this.tracks.filter(t => t.id !== this.currentTrack.id)).slice(0, 3);
         const choices = this.shuffle([this.currentTrack, ...distractors]);
 
@@ -1584,6 +1590,7 @@ const app = {
             optContainer.appendChild(btn);
         });
 
+        // Reproducción automática de la canción
         this.playCurrentTrackAudio();
 
         if (this.mode === 'blitz') {
@@ -1615,31 +1622,12 @@ const app = {
                 document.getElementById('quiz-visualizer').classList.add('playing');
             }).catch(() => {});
         } else {
-            // Si una canción de Spotify no trae preview de 30s, activamos automáticamente su videoclip
-            this.showInlineQuizVideo(true);
+            this.showToast('Sin fragmento de audio para este tema; pulsa "Ver Videoclip Oficial"');
         }
     },
 
     replayCurrentAudio() {
         this.playCurrentTrackAudio();
-    },
-
-    showInlineQuizVideo(autoplay = true) {
-        if (!this.currentTrack) return;
-        const box = document.getElementById('quiz-inline-video');
-        const iframe = document.getElementById('inline-video-iframe');
-        const spLink = document.getElementById('inline-spotify-link');
-        const query = `${this.currentTrack.title} ${this.currentTrack.artist} official video`;
-        iframe.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(query)}&autoplay=${autoplay ? 1 : 0}`;
-        spLink.href = this.currentTrack.spotifyUrl || `https://open.spotify.com/search/${encodeURIComponent(this.currentTrack.title + ' ' + this.currentTrack.artist)}`;
-        box.classList.add('visible');
-    },
-
-    hideInlineQuizVideo() {
-        const box = document.getElementById('quiz-inline-video');
-        const iframe = document.getElementById('inline-video-iframe');
-        box.classList.remove('visible');
-        iframe.src = '';
     },
 
     playSynthMelody(seedText) {
@@ -1679,9 +1667,6 @@ const app = {
         const isCorrect = selectedTrack && selectedTrack.id === this.currentTrack.id;
         document.getElementById('quiz-disc').classList.remove('blurred');
 
-        // Generar videoclip automáticamente al revelar cada canción
-        this.showInlineQuizVideo(false);
-
         document.querySelectorAll('#quiz-options .option-btn').forEach(b => {
             b.disabled = true;
             const title = b.querySelector('.option-title').textContent;
@@ -1716,7 +1701,6 @@ const app = {
 
     showQuizFinal(totalRounds) {
         this.stopAllAudio();
-        this.hideInlineQuizVideo();
         document.getElementById('quiz-stage').style.display = 'none';
         document.getElementById('final-stage').style.display = 'block';
         document.getElementById('final-emoji').textContent = '🎉';
@@ -1726,10 +1710,8 @@ const app = {
         document.getElementById('final-video-btn').style.display = 'none';
     },
 
-    // ================= TOURNAMENT / DUEL MODE (SOLO CANCIONES DE LA PLAYLIST) =================
+    // ================= TOURNAMENT / DUEL MODE =================
     initTournament() {
-        this.closeDuelInlineVideo();
-        // Usamos ÚNICAMENTE this.tracks (las canciones cargadas de la playlist elegida)
         const available = this.tracks.length;
         const requested = this.tourneySize;
         const count = Math.min(requested, available);
@@ -1742,7 +1724,6 @@ const app = {
             this.kingChallengerIndex = 1;
             this.renderKingDuel();
         } else {
-            // Ajustar a potencia de 2 disponible dentro de la propia playlist (32, 16, 8, 4 o 2)
             let bracketSize = 2;
             if (count >= 32) bracketSize = 32;
             else if (count >= 16) bracketSize = 16;
@@ -1773,7 +1754,6 @@ const app = {
 
         this.renderDuelCards(trackA, trackB, (winner) => {
             this.stopAllAudio();
-            this.closeDuelInlineVideo();
             this.tourneyNextRound.push(winner);
             this.tourneyMatchIndex++;
 
@@ -1805,7 +1785,6 @@ const app = {
 
         this.renderDuelCards(this.kingCurrent, challenger, (winner) => {
             this.stopAllAudio();
-            this.closeDuelInlineVideo();
             this.kingCurrent = winner;
             this.kingChallengerIndex++;
             this.renderKingDuel();
@@ -1828,7 +1807,7 @@ const app = {
                     <button type="button" class="btn-control" onclick="app.playDuelSong(${idx})">
                         🔊 Escuchar
                     </button>
-                    <button type="button" class="btn-control btn-video" onclick="app.playDuelInlineVideo(${idx})">
+                    <button type="button" class="btn-control btn-video" onclick="app.openDuelVideoModal(${idx})">
                         🎬 Videoclip
                     </button>
                 </div>
@@ -1838,11 +1817,13 @@ const app = {
             card.querySelector('.btn-pick-winner').onclick = () => onPick(track);
             wrap.appendChild(card);
         });
+
+        // Reproduce automáticamente la primera canción del duelo
+        this.playDuelSong(0);
     },
 
     playDuelSong(cardIdx) {
         this.stopAllAudio();
-        this.closeDuelInlineVideo();
         document.querySelectorAll('.duel-card').forEach(c => c.classList.remove('playing-card'));
         const card = document.getElementById(`duel-card-${cardIdx}`);
         if (!card || !card._trackData) return;
@@ -1850,35 +1831,21 @@ const app = {
         const track = card._trackData;
         if (track.previewUrl) {
             this.audio.src = track.previewUrl;
-            this.audio.play().catch(() => this.playDuelInlineVideo(cardIdx));
+            this.audio.play().catch(() => {});
         } else {
-            this.playDuelInlineVideo(cardIdx);
+            this.showToast('Sin fragmento de audio; pulsa "🎬 Videoclip" para verla');
         }
     },
 
-    playDuelInlineVideo(cardIdx) {
-        this.stopAllAudio();
+    openDuelVideoModal(cardIdx) {
         const card = document.getElementById(`duel-card-${cardIdx}`);
         if (!card || !card._trackData) return;
         const track = card._trackData;
-        const box = document.getElementById('duel-inline-video');
-        const iframe = document.getElementById('duel-video-iframe');
-        document.getElementById('duel-video-label').textContent = `🎬 ${track.title} — ${track.artist}`;
-        const query = `${track.title} ${track.artist} official video`;
-        iframe.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(query)}&autoplay=1`;
-        box.classList.add('visible');
-    },
-
-    closeDuelInlineVideo() {
-        const box = document.getElementById('duel-inline-video');
-        const iframe = document.getElementById('duel-video-iframe');
-        if (box) box.classList.remove('visible');
-        if (iframe) iframe.src = '';
+        this.openVideoModal(track.title, track.artist, track.spotifyUrl);
     },
 
     showTournamentChampion(winner) {
         this.stopAllAudio();
-        this.closeDuelInlineVideo();
         this.championTrack = winner;
         document.getElementById('tournament-stage').style.display = 'none';
         document.getElementById('final-stage').style.display = 'block';
@@ -1900,7 +1867,7 @@ const app = {
         }
     },
 
-    // ================= VIDEOCLIPS EN TODOS LOS MODOS =================
+    // ================= VIDEOCLIPS SEPARADOS DEL AUDIO =================
     openVideoForCurrent() {
         if (!this.currentTrack) return;
         this.openVideoModal(this.currentTrack.title, this.currentTrack.artist, this.currentTrack.spotifyUrl);
@@ -1938,8 +1905,6 @@ const app = {
     goHome() {
         this.stopAllAudio();
         this.closeVideoModal();
-        this.hideInlineQuizVideo();
-        this.closeDuelInlineVideo();
         document.getElementById('game-view').classList.remove('active');
         document.getElementById('home-view').style.display = 'block';
     },
@@ -2011,7 +1976,6 @@ const app = {
             btn.classList.add('connected');
             document.getElementById('spotify-auth-label').textContent = user.display_name || 'Conectado';
 
-            // Consultar el total exacto de Tus Me Gusta ❤️
             const likedRes = await fetch('https://api.spotify.com/v1/me/tracks?limit=1', {
                 headers: { Authorization: `Bearer ${this.spotifyToken}` }
             });
@@ -2020,7 +1984,6 @@ const app = {
                 this.likedTracksTotal = likedData.total || 0;
             }
 
-            // Cargar todas las playlists del usuario (paginando hasta 50)
             const plRes = await fetch('https://api.spotify.com/v1/me/playlists?limit=50', {
                 headers: { Authorization: `Bearer ${this.spotifyToken}` }
             });
@@ -2037,7 +2000,6 @@ const app = {
         } catch (e) {}
     },
 
-    // Carga paginada de TODOS tus Me Gusta (600+ canciones)
     async startLikedSongs() {
         if (!this.spotifyToken) {
             this.showToast('Conecta primero tu cuenta de Spotify');
@@ -2050,7 +2012,7 @@ const app = {
             let nextUrl = 'https://api.spotify.com/v1/me/tracks?limit=50';
             let pagesFetched = 0;
 
-            while (nextUrl && pagesFetched < 15) { // Hasta 750 canciones
+            while (nextUrl && pagesFetched < 15) {
                 const res = await fetch(nextUrl, {
                     headers: { Authorization: `Bearer ${this.spotifyToken}` }
                 });
@@ -2067,15 +2029,14 @@ const app = {
                 return;
             }
 
-            // Seleccionamos muestra aleatoria de tus 600+ canciones para preparar audio rápido
-            const sampleSize = this.mode === 'tournament' ? Math.min(this.tourneySize, allRawTracks.length) : 20;
+            const sampleSize = this.mode === 'tournament' ? Math.min(this.tourneySize, allRawTracks.length) : 16;
             const selectedRaw = this.shuffle(allRawTracks).slice(0, sampleSize);
 
-            this.showToast(`Preparando ${selectedRaw.length} canciones de tus ${allRawTracks.length} Me Gusta...`);
+            this.showToast(`Verificando audio exacto de ${selectedRaw.length} canciones...`);
             const playable = await this.enrichSpotifyTracksWithAudio(selectedRaw);
 
             if (playable.length < 4) {
-                this.showToast('No se encontró audio suficiente en esta selección. Inténtalo de nuevo.');
+                this.showToast('No se encontró suficiente audio. Inténtalo de nuevo.');
                 return;
             }
             this.startGameWithTracks(playable, `Tus Me Gusta ❤️ (${allRawTracks.length} totales)`);
@@ -2084,7 +2045,6 @@ const app = {
         }
     },
 
-    // Carga exclusiva de las canciones de UNA playlist de Spotify
     async startSpotifyPlaylist(playlistId, playlistName) {
         this.showToast(`Cargando "${playlistName}"...`);
         try {
@@ -2115,8 +2075,7 @@ const app = {
                 return;
             }
 
-            // Tomar SOLO canciones de esta playlist
-            const needed = this.mode === 'tournament' ? Math.min(this.tourneySize, allRawTracks.length) : 20;
+            const needed = this.mode === 'tournament' ? Math.min(this.tourneySize, allRawTracks.length) : 16;
             const chosenFromPlaylist = this.shuffle(allRawTracks).slice(0, needed);
 
             const playable = await this.enrichSpotifyTracksWithAudio(chosenFromPlaylist);
@@ -2130,29 +2089,26 @@ const app = {
         }
     },
 
-    // Mantiene SIEMPRE la canción exacta de la playlist y busca su preview de audio si Spotify no lo incluye
+    // Mantiene la portada, título y artistas EXACTOS de Spotify y solo asigna audio si coincide al 100%
     async enrichSpotifyTracksWithAudio(spotifyTracks) {
         const results = [];
         for (const t of spotifyTracks) {
-            const artist = t.artists && t.artists[0] ? t.artists[0].name : 'Artista';
+            const allArtists = (t.artists || []).map(a => a.name).join(', ') || 'Artista';
+            const mainArtist = t.artists && t.artists[0] ? t.artists[0].name : 'Artista';
             const cover = t.album && t.album.images && t.album.images[0] ? t.album.images[0].url : '';
             const spUrl = (t.external_urls && t.external_urls.spotify)
                 ? t.external_urls.spotify
-                : `https://open.spotify.com/search/${encodeURIComponent(t.name + ' ' + artist)}`;
+                : `https://open.spotify.com/search/${encodeURIComponent(t.name + ' ' + mainArtist)}`;
 
             let previewUrl = t.preview_url || '';
             if (!previewUrl) {
-                const match = await this.fetchFromItunesJSONP(`${t.name} ${artist}`, 3);
-                if (match && match[0] && match[0].previewUrl) {
-                    previewUrl = match[0].previewUrl;
-                }
+                previewUrl = await this.findExactVerifiedPreview(t.name, mainArtist);
             }
 
-            // Conservamos el título, artista y portada EXACTOS de la playlist de Spotify
             results.push({
                 id: t.id || ('sp_' + Math.random()),
                 title: t.name,
-                artist,
+                artist: allArtists,
                 cover,
                 previewUrl,
                 spotifyUrl: spUrl
