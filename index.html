@@ -991,12 +991,12 @@
                             <input type="text" id="spotify-client-id-input" placeholder="Spotify Client ID (32 caracteres)..."
                                 class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
                             <button type="button" onclick="app.startSpotifyOAuth(false)"
-                                class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-bold text-xs">
-                                Abrir en esta misma pestaña (Redirección directa)
-                            </button>
-                        </div>
-                    </details>
-                </div>
+                        class="w-full py-3.5 px-4 rounded-2xl bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-sm shadow-lg shadow-[#1DB954]/30 flex items-center justify-center gap-2 transition">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        <span>Vincular con tu cuenta de Spotify</span>
+                    </button>
+
+                    <!-- Configuración opcional de Client ID y Redirect URI por si usas tu propia App de Spotify Developer -->
 
                 <!-- 2. Importar cualquier playlist pública de Spotify por URL o Nombre -->
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2">
@@ -2343,6 +2343,54 @@
                     stEl.className = 'px-2.5 py-0.5 rounded-full bg-[#1DB954] text-black text-[10px] font-black';
                 }
             }
+
+            this.renderTikTokFeedCard();
+            this.renderUserSpotifyPlaylists();
+            this.renderOfficialPlaylists();
+            this.renderRanksModal();
+            this.updateAllUI();
+            this.startDailyCountdown();
+        },
+
+        saveState() {
+            localStorage.setItem('elneker_user_v4', JSON.stringify(this.user));
+            if (this.user.username) {
+                const idx = this.allUsers.findIndex(u => u.username.toLowerCase() === this.user.username.toLowerCase());
+                const snapshot = {
+                    username: this.user.username,
+                    xp: this.user.xp,
+                    coins: this.user.coins,
+                    guessed: this.user.guessed,
+                    avatar: { ...this.user.avatar }
+                };
+                if (idx >= 0) {
+                    this.allUsers[idx] = snapshot;
+                } else {
+                    this.allUsers.push(snapshot);
+                }
+                localStorage.setItem('elneker_community_v4', JSON.stringify(this.allUsers));
+            }
+        },
+
+        saveGlobalAvatarToast() {
+            if (!this.user.username) {
+                this.openAccountModal();
+                this.toast('Crea primero tu @usuario para guardar tu Avatar 3D globalmente');
+                return;
+            }
+            this.saveState();
+            this.updateAllUI();
+            soundFX.win();
+            this.toast(`🌍 ¡Avatar 3D de ${this.user.username} guardado y sincronizado en el Ranking!`);
+        },
+
+        getRank(xp) {
+            let curIdx = 0;
+            for (let i = 0; i < RANKS.length; i++) {
+                if (xp >= RANKS[i].minXp) curIdx = i;
+            }
+            const cur = RANKS[curIdx];
+            const nxt = RANKS[curIdx + 1] || null;
             const pct = nxt ? Math.max(4, Math.min(100, Math.round(((xp - cur.minXp) / (nxt.minXp - cur.minXp)) * 100))) : 100;
             return { cur, nxt, pct };
         },
@@ -2814,33 +2862,33 @@
                 const left = Math.max(0, (window.screen.width - w) / 2);
                 const top = Math.max(0, (window.screen.height - h) / 2);
                 const popup = window.open(authUrl, 'SpotifyLoginOfficial', `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
+        async startSpotifyOAuth(usePopup = false) {
+            const customId = (document.getElementById('spotify-client-id-input')?.value || '').trim();
+            const clientId = customId || localStorage.getItem('elneker_sp_cid') || DEFAULT_SPOTIFY_CLIENT_ID;
+            const redirectUri = this.getSpotifyRedirectUri();
 
-                if (popup) {
-                    this.toast('🟢 Abriendo ventana oficial de Spotify...');
-                    const pollTimer = setInterval(() => {
-                        try {
-                            if (popup.closed) {
-                                clearInterval(pollTimer);
-                                return;
-                            }
-                            if (popup.location.origin === window.location.origin && popup.location.search.includes('code=')) {
-                                const popupParams = new URLSearchParams(popup.location.search);
-                                const code = popupParams.get('code');
-                                popup.close();
-                                clearInterval(pollTimer);
-                                if (code) {
-                                    this.exchangeSpotifyCode(code);
-                                }
-                            }
-                        } catch (err) {
-                            // Mientras el usuario está en accounts.spotify.com es cross-origin y es normal
-                        }
-                    }, 400);
-                    return;
-                }
-            }
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let verifier = '';
+            const arr = crypto.getRandomValues(new Uint8Array(64));
+            for (let i = 0; i < 64; i++) verifier += chars[arr[i] % chars.length];
+            localStorage.setItem('elneker_sp_verifier', verifier);
+            localStorage.setItem('elneker_sp_cid', clientId);
 
-            // Si el navegador bloqueó popups o se eligió redirección directa, navegamos en nivel superior
+            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+            const challenge = btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+            const params = new URLSearchParams({
+                client_id: clientId,
+                response_type: 'code',
+                redirect_uri: redirectUri,
+                code_challenge_method: 'S256',
+                code_challenge: challenge,
+                show_dialog: 'true',
+                scope: 'user-read-private playlist-read-private playlist-read-collaborative user-library-read'
+            });
+            const authUrl = `https://accounts.spotify.com/authorize?${params.toString()}`;
+
+            this.toast('🟢 Redirigiendo a Spotify en esta misma ventana...');
             try {
                 if (window.top && window.top !== window.self) {
                     window.top.location.href = authUrl;
