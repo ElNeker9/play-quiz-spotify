@@ -262,15 +262,15 @@
 
         <!-- BUSCADOR EN VIVO DE ARTISTAS, CANCIONES Y GÉNEROS (PÚBLICO PARA TODO EL MUNDO) -->
         <div class="bg-gradient-to-r from-spotify-dark via-neutral-900/90 to-spotify-dark border border-spotify-green/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
-          <form onsubmit="app.searchPublicMusic(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <div class="flex flex-col sm:flex-row gap-2.5">
             <div class="relative flex-1">
               <i class="fa-solid fa-magnifying-glass text-spotify-green text-sm absolute left-4 top-1/2 -translate-y-1/2"></i>
-              <input id="global-music-search" type="text" placeholder="Escribe un artista, grupo o estilo (ej: Quevedo, Bad Bunny, Queen, Anime...)" class="w-full bg-black/60 border border-white/15 focus:border-spotify-green rounded-full pl-11 pr-4 py-3 text-xs sm:text-sm text-white outline-none transition-colors" />
+              <input id="global-music-search" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();app.searchPublicMusic();}" placeholder="Escribe un artista, grupo o estilo (ej: Quevedo, Bad Bunny, Queen, Anime...)" class="w-full bg-black/60 border border-white/15 focus:border-spotify-green rounded-full pl-11 pr-4 py-3 text-xs sm:text-sm text-white outline-none transition-colors" />
             </div>
-            <button id="btn-global-search" type="submit" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition-transform active:scale-95 inline-flex items-center justify-center gap-2 shrink-0">
+            <button id="btn-global-search" type="button" onclick="app.searchPublicMusic()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition-transform active:scale-95 inline-flex items-center justify-center gap-2 shrink-0">
               <i class="fa-solid fa-play"></i> Generar Partida
             </button>
-          </form>
+          </div>
 
           <!-- Sugerencias rápidas en 1 toque -->
           <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
