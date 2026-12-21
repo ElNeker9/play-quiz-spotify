@@ -343,19 +343,25 @@
             </div>
 
             <!-- Mis Playlists de Spotify Conectadas -->
-            <div class="glass-neon rounded-3xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="glass-neon rounded-3xl p-5 sm:p-6 border border-[#1DB954]/25 relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
-                        <h3 class="font-display font-black text-lg flex items-center gap-2">
-                            <span class="text-[#1DB954]">●</span> Tus Playlists de Spotify
-                        </h3>
-                        <p class="text-xs text-zinc-400">Conecta tu cuenta de Spotify o pega cualquier enlace de playlist pública para jugar al instante.</p>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1DB954]/15 text-[#1DB954] text-[10px] font-black uppercase tracking-wider mb-1">
+                            <span>●</span> Colección Personalizada
+                        </div>
+                        <h3 class="font-display font-black text-xl text-white">Tus Playlists de Spotify</h3>
+                        <p class="text-xs text-zinc-400 mt-0.5">Selecciona una de tus listas o importa cualquier enlace de Spotify para jugar al instante.</p>
                     </div>
-                    <button type="button" onclick="app.openSpotifyModal()" class="px-4 py-2 rounded-xl bg-[#1DB954] text-black font-display font-black text-xs">
-                        🟢 Vincular con tu cuenta de Spotify
-                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="app.switchView('playlists')" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-display font-bold text-xs transition">
+                            🔍 Explorar Oficiales
+                        </button>
+                        <button type="button" onclick="app.openSpotifyModal()" class="px-4 py-2.5 rounded-xl bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-xs shadow-lg shadow-[#1DB954]/25 transition flex items-center gap-1.5">
+                            <span>+</span> <span>Vincular / Importar</span>
+                        </button>
+                    </div>
                 </div>
-                <div id="user-spotify-playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                <div id="user-spotify-playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </div>
         </section>
 
@@ -816,12 +822,15 @@
             <div id="arena-tournament-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
             <!-- Feedback Inmediato -->
-            <div id="arena-result-banner" class="hidden glass-neon rounded-2xl p-4 text-center border-[#1DB954]">
-                <div id="arena-result-title" class="font-display font-black text-lg mb-1"></div>
-                <div id="arena-result-meta" class="text-xs text-zinc-300 mb-3"></div>
-                <button type="button" onclick="app.advanceRound()" class="px-6 py-2.5 rounded-xl bg-[#1DB954] text-black font-display font-black text-sm">
-                    Continuar →
-                </button>
+            <div id="arena-result-banner" class="hidden glass-neon rounded-2xl p-4 sm:p-5 text-center border-2 border-[#1DB954] shadow-2xl space-y-2">
+                <div id="arena-result-title" class="font-display font-black text-lg sm:text-xl"></div>
+                <div id="arena-result-meta" class="text-xs sm:text-sm text-zinc-300"></div>
+                <div class="pt-1">
+                    <button type="button" onclick="app.advanceRound()" id="arena-next-btn"
+                        class="w-full sm:w-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-[#1DB954] to-[#00F2EA] hover:brightness-110 text-black font-display font-black text-sm shadow-lg shadow-[#1DB954]/30 transition">
+                        Siguiente Canción →
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -991,12 +1000,12 @@
                             <input type="text" id="spotify-client-id-input" placeholder="Spotify Client ID (32 caracteres)..."
                                 class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
                             <button type="button" onclick="app.startSpotifyOAuth(false)"
-                        class="w-full py-3.5 px-4 rounded-2xl bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-sm shadow-lg shadow-[#1DB954]/30 flex items-center justify-center gap-2 transition">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                        <span>Vincular con tu cuenta de Spotify</span>
-                    </button>
-
-                    <!-- Configuración opcional de Client ID y Redirect URI por si usas tu propia App de Spotify Developer -->
+                                class="w-full py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-black text-xs transition">
+                                🔄 Vincular usando este Client ID
+                            </button>
+                        </div>
+                    </details>
+                </div>
 
                 <!-- 2. Importar cualquier playlist pública de Spotify por URL o Nombre -->
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2">
@@ -2862,31 +2871,11 @@
                 const left = Math.max(0, (window.screen.width - w) / 2);
                 const top = Math.max(0, (window.screen.height - h) / 2);
                 const popup = window.open(authUrl, 'SpotifyLoginOfficial', `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
-        async startSpotifyOAuth(usePopup = false) {
-            const customId = (document.getElementById('spotify-client-id-input')?.value || '').trim();
-            const clientId = customId || localStorage.getItem('elneker_sp_cid') || DEFAULT_SPOTIFY_CLIENT_ID;
-            const redirectUri = this.getSpotifyRedirectUri();
-
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-            let verifier = '';
-            const arr = crypto.getRandomValues(new Uint8Array(64));
-            for (let i = 0; i < 64; i++) verifier += chars[arr[i] % chars.length];
-            localStorage.setItem('elneker_sp_verifier', verifier);
-            localStorage.setItem('elneker_sp_cid', clientId);
-
-            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
-            const challenge = btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-
-            const params = new URLSearchParams({
-                client_id: clientId,
-                response_type: 'code',
-                redirect_uri: redirectUri,
-                code_challenge_method: 'S256',
-                code_challenge: challenge,
-                show_dialog: 'true',
-                scope: 'user-read-private playlist-read-private playlist-read-collaborative user-library-read'
-            });
-            const authUrl = `https://accounts.spotify.com/authorize?${params.toString()}`;
+                if (popup) {
+                    this.toast('🟢 Ventana de Spotify abierta. Inicia sesión para sincronizar tus listas.');
+                    return;
+                }
+            }
 
             this.toast('🟢 Redirigiendo a Spotify en esta misma ventana...');
             try {
@@ -3055,24 +3044,47 @@
         renderUserSpotifyPlaylists() {
             const grid = document.getElementById('user-spotify-playlists-grid');
             const list = this.spotifyPlaylists.length > 0 ? this.spotifyPlaylists : [
-                { id: 'demo_liked', name: 'Tus Me Gusta ❤️ (Éxitos Actuales)', total: 'Lista rápida', query: 'top hits español ingles' },
-                { id: 'demo_gym', name: 'Entreno & Fiesta 2025', total: 'Playlist rápida', query: 'reggaeton workout hits' },
-                { id: 'demo_chill', name: 'Temazos para Cantar', total: 'Playlist rápida', query: 'pop español hits' }
+                { id: 'demo_liked', name: 'Tus Me Gusta ❤️', total: 'Éxitos Guardados · 50 temas', query: 'top hits español ingles', tag: 'FAVORITAS', icon: '❤️', gradient: 'from-[#1DB954] via-emerald-700 to-zinc-900' },
+                { id: 'demo_gym', name: 'Entreno & Fiesta 2026', total: 'Urbano & Reggaeton · 40 temas', query: 'reggaeton workout hits', tag: 'ENERGÍA 🔥', icon: '⚡', gradient: 'from-[#FE2C55] via-rose-800 to-zinc-900' },
+                { id: 'demo_chill', name: 'Temazos para Cantar', total: 'Pop Español & Global · 45 temas', query: 'pop español hits', tag: 'HITS 🎤', icon: '🎧', gradient: 'from-[#00F2EA] via-cyan-800 to-zinc-900' }
             ];
 
-            grid.innerHTML = list.map(pl => `
+            const cardThemes = [
+                { icon: '💚', tag: 'SPOTIFY', gradient: 'from-[#1DB954] via-emerald-800 to-zinc-900' },
+                { icon: '🔥', tag: 'MIX', gradient: 'from-[#FE2C55] via-rose-900 to-zinc-900' },
+                { icon: '💠', tag: 'PLAYLIST', gradient: 'from-[#00F2EA] via-sky-900 to-zinc-900' },
+                { icon: '👑', tag: 'TOP', gradient: 'from-amber-500 via-orange-900 to-zinc-900' }
+            ];
+
+            grid.innerHTML = list.map((pl, idx) => {
+                const theme = cardThemes[idx % cardThemes.length];
+                const icon = pl.icon || theme.icon;
+                const tag = pl.tag || theme.tag;
+                const gradient = pl.gradient || theme.gradient;
+
+                return `
                 <div onclick="app.playSavedSpotifyPlaylist('${pl.id}')"
-                    class="cursor-pointer rounded-2xl bg-black/50 hover:bg-[#1DB954]/15 border border-white/10 hover:border-[#1DB954] p-3.5 flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1DB954] to-emerald-900 flex items-center justify-center text-lg shrink-0">🟢</div>
-                        <div class="min-w-0">
-                            <div class="font-display font-bold text-sm text-white truncate">${pl.name}</div>
-                            <div class="text-[11px] text-zinc-400">${pl.total}</div>
+                    class="group cursor-pointer rounded-2xl bg-[#12131e] hover:bg-[#181a28] border border-white/10 hover:border-[#1DB954]/70 p-4 flex flex-col justify-between gap-3.5 transition-all duration-200 hover:-translate-y-0.5 shadow-lg">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${gradient} flex items-center justify-center text-2xl shadow-md shrink-0 group-hover:scale-105 transition">
+                            ${icon}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-2 py-0.5 rounded-md bg-[#1DB954]/15 text-[#1DB954] text-[9px] font-black uppercase tracking-wider">${tag}</span>
+                            </div>
+                            <div class="font-display font-black text-sm sm:text-base text-white truncate group-hover:text-[#1DB954] transition">${pl.name}</div>
+                            <div class="text-[11px] text-zinc-400 truncate mt-0.5">${pl.total}</div>
                         </div>
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-[#1DB954] text-black text-[11px] font-black shrink-0">▶ Jugar</span>
-                </div>
-            `).join('');
+                    <div class="pt-2.5 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-zinc-400 group-hover:text-zinc-200 transition">Quiz listo para jugar</span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-[#1DB954] group-hover:brightness-110 text-black font-display font-black text-xs shadow-md shadow-[#1DB954]/20 flex items-center gap-1 transition">
+                            <span>▶</span> <span>Jugar</span>
+                        </span>
+                    </div>
+                </div>`;
+            }).join('');
         },
 
         async playSavedSpotifyPlaylist(plId) {
@@ -3563,7 +3575,10 @@
             document.getElementById('arena-wordle-wrap').classList.add('hidden');
             document.getElementById('arena-tournament-wrap').classList.add('hidden');
 
-            document.getElementById('arena-live-mii').innerHTML = buildMiniAvatarSVG(this.user.avatar);
+            const liveMiiEl = document.getElementById('arena-live-mii');
+            if (liveMiiEl) {
+                liveMiiEl.innerHTML = buildMiniAvatarSVG(this.user.avatar);
+            }
 
             if (this.currentMode === 'tournament') {
                 this.renderTournamentMatch();
@@ -3772,7 +3787,13 @@
                 ? `${this.currentLyric.song} — ${this.currentLyric.artist}`
                 : `${this.currentTrack.title} — ${this.currentTrack.artist}`;
             document.getElementById('arena-result-meta').textContent = info;
-            document.getElementById('arena-result-banner').classList.remove('hidden');
+            const nextBtn = document.getElementById('arena-next-btn');
+            if (nextBtn) {
+                nextBtn.textContent = (this.roundIdx + 1 >= this.totalRounds) ? 'Ver Resultados Finales 🏆' : 'Siguiente Canción →';
+            }
+            const resBanner = document.getElementById('arena-result-banner');
+            resBanner.classList.remove('hidden');
+            resBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         },
 
         // =====================================================================
@@ -3858,7 +3879,13 @@
                 document.getElementById('arena-result-title').style.color = '#FE2C55';
             }
             document.getElementById('arena-result-meta').textContent = `${this.currentTrack.title} — ${this.currentTrack.artist}`;
-            document.getElementById('arena-result-banner').classList.remove('hidden');
+            const nextBtn = document.getElementById('arena-next-btn');
+            if (nextBtn) {
+                nextBtn.textContent = (this.roundIdx + 1 >= this.totalRounds) ? 'Ver Resultados Finales 🏆' : 'Siguiente Canción →';
+            }
+            const resBanner = document.getElementById('arena-result-banner');
+            resBanner.classList.remove('hidden');
+            resBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         },
 
         // =====================================================================
