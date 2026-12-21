@@ -2077,7 +2077,98 @@ const app = {
     async playPlaylist(plId) {
         const pl = this.state.spotifyPlaylists.find(p => p.id === plId);
         if (!pl) return;
+
+        // Si el usuario tiene sesión de Spotify activa y la playlist es real de su cuenta
+        if (this.state.spotifyToken && (pl.id === 'liked_songs' || pl.spotifyId)) {
+            await this.playRealSpotifyPlaylist(pl);
+            return;
+        }
+
         await this.quickPlay(pl.query || pl.name, pl.name);
+    },
+
+    async fetchAllSpotifyItems(initialUrl) {
+        const headers = { Authorization: `Bearer ${this.state.spotifyToken}` };
+        let url = initialUrl;
+        const allTracks = [];
+
+        while (url && allTracks.length < 300) {
+            const res = await fetch(url, { headers });
+            if (!res.ok) break;
+            const data = await res.json();
+            (data.items || []).forEach(entry => {
+                const t = entry.track;
+                if (!t || !t.name || t.is_local) return;
+                const artistName = (t.artists || []).map(a => a.name).join(', ') || 'Artista Spotify';
+                allTracks.push({
+                    id: t.id || (t.name + '_' + artistName),
+                    title: t.name,
+                    artist: artistName,
+                    album: t.album?.name || 'Spotify Playlist',
+                    year: t.album?.release_date ? t.album.release_date.slice(0, 4) : '2024',
+                    cover: t.album?.images?.[0]?.url || '',
+                    preview: t.preview_url || null
+                });
+            });
+            url = data.next || null;
+        }
+        return allTracks;
+    },
+
+    async resolvePreviewForTrack(track) {
+        if (track.preview) return track;
+        const q = `${track.title} ${track.artist.split(',')[0]}`;
+        const matches = await this.fetchTracksJSONP(q);
+        if (matches.length > 0) {
+            return {
+                ...track,
+                preview: matches[0].preview,
+                cover: track.cover || matches[0].cover
+            };
+        }
+        return track;
+    },
+
+    async playRealSpotifyPlaylist(pl) {
+        this.showToast(`💚 Cargando todas tus canciones de "${pl.name}"...`);
+        const endpoint = pl.id === 'liked_songs'
+            ? 'https://api.spotify.com/v1/me/tracks?limit=50'
+            : `https://api.spotify.com/v1/playlists/${pl.spotifyId}/tracks?limit=100`;
+
+        const rawTracks = await this.fetchAllSpotifyItems(endpoint);
+        if (rawTracks.length < 4) {
+            this.showToast('⚠️ Tu playlist necesita al menos 4 canciones; usando búsqueda auxiliar...');
+            return this.quickPlay(pl.name, pl.name);
+        }
+
+        // Barajar todas las canciones reales de tu playlist y resolver el audio exacto de cada una
+        const shuffled = rawTracks.sort(() => Math.random() - 0.5);
+        const totalRounds = this.state.selectedMode === 'marathon' ? Math.min(20, shuffled.length) : Math.min(12, shuffled.length);
+        const candidatePool = shuffled.slice(0, Math.max(totalRounds + 4, 8));
+
+        const resolvedPool = await Promise.all(candidatePool.map(t => this.resolvePreviewForTrack(t)));
+        const playable = resolvedPool.filter(t => t.preview);
+
+        if (playable.length < 4) {
+            this.showToast('⚠️ No se pudieron cargar suficientes audios de esta lista');
+            return;
+        }
+
+        this.game.tracks = playable.slice(0, totalRounds);
+        this.game.allPlaylistPool = shuffled;
+        this.game.index = 0;
+        this.game.scoreXP = 0;
+        this.game.correctCount = 0;
+        this.game.nqAttempts = [];
+        this.game.rivalName = this.state.selectedMode === 'xp_steal' ? 'RivalSombra_99' : null;
+        this.game.rivalXP = 650;
+        this.game.turnPlayer = 1;
+        this.game.p1Score = 0;
+        this.game.p2Score = 0;
+
+        this.showToast(`✅ ¡${rawTracks.length} canciones reales cargadas de "${pl.name}"!`);
+        this.switchView('game');
+        this.loadRound();
     },
 
     async quickPlay(query, titleLabel, rivalInfo = null) {
@@ -2093,6 +2184,7 @@ const app = {
 
         const totalRounds = this.state.selectedMode === 'marathon' ? 20 : 8;
         this.game.tracks = tracks.sort(() => Math.random() - 0.5).slice(0, totalRounds);
+        this.game.allPlaylistPool = this.game.tracks;
         this.game.index = 0;
         this.game.scoreXP = 0;
         this.game.correctCount = 0;
@@ -2175,7 +2267,10 @@ const app = {
     },
 
     buildChoices(correctTrack, mode) {
-        const pool = this.game.tracks.filter(t => t.id !== correctTrack.id);
+        const sourcePool = (this.game.allPlaylistPool && this.game.allPlaylistPool.length >= 4)
+            ? this.game.allPlaylistPool
+            : this.game.tracks;
+        const pool = sourcePool.filter(t => t.id !== correctTrack.id && t.title !== correctTrack.title);
         const distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3);
 
         if (mode === 'guess_year') {
