@@ -169,7 +169,7 @@
                 <button type="button" onclick="app.openSpotifyModal()" id="hdr-spotify-btn"
                     class="px-3 py-1.5 rounded-full bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-xs flex items-center gap-1.5 shadow-md shadow-[#1DB954]/30 transition">
                     <span class="w-2 h-2 rounded-full bg-black animate-ping"></span>
-                    <span id="hdr-spotify-label">Spotify</span>
+                    <span id="hdr-spotify-label">Vincular Spotify</span>
                 </button>
 
                 <!-- Botón Usuario & Avatar -->
@@ -352,7 +352,7 @@
                         <p class="text-xs text-zinc-400">Conecta tu cuenta de Spotify o pega cualquier enlace de playlist pública para jugar al instante.</p>
                     </div>
                     <button type="button" onclick="app.openSpotifyModal()" class="px-4 py-2 rounded-xl bg-[#1DB954] text-black font-display font-black text-xs">
-                        + Conectar / Importar Playlist
+                        🟢 Vincular con tu cuenta de Spotify
                     </button>
                 </div>
                 <div id="user-spotify-playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -952,59 +952,61 @@
         <div class="glass-neon rounded-3xl max-w-xl w-full p-6 border-[#1DB954]/50 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="font-display font-black text-xl flex items-center gap-2">
-                    <span class="text-[#1DB954]">●</span> Conectar con Spotify y Cargar Playlists
+                    <span class="text-[#1DB954]">●</span> Vincular con tu cuenta de Spotify
                 </h3>
                 <button type="button" onclick="app.closeSpotifyModal()" class="w-8 h-8 rounded-full bg-white/10 text-xs font-bold">✕</button>
             </div>
 
             <div class="space-y-4 text-xs">
-                <!-- 1. Importación Directa Instantánea (Funciona SIEMPRE sin necesidad de OAuth ni bloqueos iframe) -->
-                <div class="p-4 rounded-2xl bg-[#1DB954]/15 border-2 border-[#1DB954] space-y-2.5">
+                <!-- 1. BOTÓN PRINCIPAL: VINCULAR CON TU CUENTA DE SPOTIFY (SITIO OFICIAL) -->
+                <div class="p-4 rounded-2xl bg-[#1DB954]/15 border-2 border-[#1DB954] space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="font-display font-black text-sm text-[#1DB954]">⚡ Opción Rápida (100% Sin Errores): Pegar Link o Nombre</span>
-                        <span class="px-2 py-0.5 rounded bg-[#1DB954] text-black text-[10px] font-black">RECOMENDADO</span>
+                        <span class="font-display font-black text-sm text-[#1DB954]">🟢 Inicio de Sesión Oficial de Spotify</span>
+                        <span id="spotify-conn-status" class="px-2.5 py-0.5 rounded-full bg-black/60 text-zinc-300 text-[10px] font-black">No vinculado</span>
                     </div>
                     <p class="text-zinc-200 leading-relaxed">
-                        Si Spotify bloquea el inicio de sesión por estar en vista previa/sandbox, pega aquí el enlace de tu playlist (ej. <code class="text-[#00F2EA]">https://open.spotify.com/playlist/...</code>) o escribe su nombre/artista y cargaremos sus canciones reales al instante:
+                        Pulsa el botón verde para abrir el portal oficial de <strong>accounts.spotify.com</strong>, iniciar sesión con tu cuenta de Spotify y cargar automáticamente todas tus playlists y tus "Me Gusta".
                     </p>
-                    <input type="text" id="spotify-url-import" placeholder="Pega URL de playlist de Spotify o escribe ej. Mis Favoritas Quevedo..."
-                        class="w-full bg-black/80 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#1DB954]">
-                    <button type="button" onclick="app.importSpotifyPlaylistByInput()"
-                        class="w-full py-3 rounded-xl bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-sm shadow-lg">
-                        ▶ Cargar Playlist y Jugar Ahora
+
+                    <button type="button" onclick="app.startSpotifyOAuth(true)"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-sm shadow-lg shadow-[#1DB954]/30 flex items-center justify-center gap-2 transition">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        <span>Vincular con tu cuenta de Spotify</span>
                     </button>
+
+                    <!-- Configuración opcional de Client ID y Redirect URI por si usas tu propia App de Spotify Developer -->
+                    <details class="pt-1">
+                        <summary class="cursor-pointer text-[11px] font-bold text-zinc-300 hover:text-white">⚙️ Ajustes avanzados de Spotify Developer (Redirect URI / Client ID)</summary>
+                        <div class="mt-2.5 space-y-2 pt-2 border-t border-white/10">
+                            <p class="text-[11px] text-zinc-300">
+                                Si usas tu propio <strong>Client ID</strong> de <code>developer.spotify.com/dashboard</code>, añade esta <strong>Redirect URI</strong> exacta en su panel:
+                            </p>
+                            <div class="flex items-center gap-2 bg-black/80 border border-white/15 rounded-xl p-2">
+                                <code id="spotify-detected-uri" class="text-[11px] text-[#00F2EA] flex-1 truncate select-all"></code>
+                                <button type="button" onclick="app.copySpotifyRedirectUri()"
+                                    class="px-2.5 py-1 rounded-lg bg-[#00F2EA] text-black font-display font-black text-[11px] shrink-0">
+                                    📋 Copiar URI
+                                </button>
+                            </div>
+                            <input type="text" id="spotify-client-id-input" placeholder="Spotify Client ID (32 caracteres)..."
+                                class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+                            <button type="button" onclick="app.startSpotifyOAuth(false)"
+                                class="w-full py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-bold text-xs">
+                                Abrir en esta misma pestaña (Redirección directa)
+                            </button>
+                        </div>
+                    </details>
                 </div>
 
-                <!-- 2. OAuth PKCE Oficial con solución de Redirect URI -->
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2.5">
-                    <div class="font-display font-extrabold text-sm text-white">🔐 Inicio de Sesión Oficial con Cuenta de Spotify (OAuth PKCE)</div>
-                    <p class="text-zinc-300 leading-relaxed">
-                        Para que Spotify no dé error <code>INVALID_CLIENT: Invalid redirect URI</code>, debes añadir esta URL exacta en tu app de <strong>developer.spotify.com/dashboard</strong> → <em>Redirect URIs</em>:
-                    </p>
-                    <div class="flex items-center gap-2 bg-black/80 border border-white/15 rounded-xl p-2">
-                        <code id="spotify-detected-uri" class="text-[11px] text-[#00F2EA] flex-1 truncate select-all"></code>
-                        <button type="button" onclick="app.copySpotifyRedirectUri()"
-                            class="px-2.5 py-1.5 rounded-lg bg-[#00F2EA] text-black font-display font-black text-[11px] shrink-0">
-                            📋 Copiar URI
-                        </button>
-                    </div>
-                    <input type="text" id="spotify-client-id-input" placeholder="Tu Spotify Client ID (32 caracteres)..."
-                        class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-                    <button type="button" onclick="app.startSpotifyOAuth()"
-                        class="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-black text-xs flex items-center justify-center gap-2">
-                        <span>🟢 Conectar con Spotify OAuth</span>
-                    </button>
-                </div>
-
-                <!-- 3. Pegar Token Directo si se obtiene desde Spotify Web Console -->
+                <!-- 2. Importar cualquier playlist pública de Spotify por URL o Nombre -->
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2">
-                    <div class="font-display font-extrabold text-sm text-zinc-200">🔑 Conectar con Access Token Manual (Opcional)</div>
+                    <div class="font-display font-extrabold text-sm text-white">🔗 O carga una playlist directamente por enlace o nombre</div>
                     <div class="flex gap-2">
-                        <input type="text" id="spotify-manual-token" placeholder="Pega aquí tu Bearer Access Token de Spotify (BQD...)"
-                            class="flex-1 bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-                        <button type="button" onclick="app.applyManualSpotifyToken()"
-                            class="px-4 py-2 rounded-xl bg-[#00F2EA] text-black font-display font-black text-xs">
-                            Vincular
+                        <input type="text" id="spotify-url-import" placeholder="Pega URL https://open.spotify.com/playlist/... o nombre..."
+                            class="flex-1 bg-black/80 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#1DB954]">
+                        <button type="button" onclick="app.importSpotifyPlaylistByInput()"
+                            class="px-4 py-2.5 rounded-xl bg-[#00F2EA] hover:brightness-110 text-black font-display font-black text-xs shrink-0">
+                            ▶ Cargar
                         </button>
                     </div>
                 </div>
@@ -2334,59 +2336,11 @@
 
             this.handleSpotifyOAuthCallback();
             if (this.spotifyToken) {
-                this.fetchUserSpotifyPlaylists();
-            }
-
-            this.renderRanksModal();
-            this.renderTikTokFeedCard();
-            this.renderUserSpotifyPlaylists();
-            this.renderOfficialPlaylists();
-            this.renderCommunityPlayers();
-            this.updateAllUI();
-            this.startDailyCountdown();
-
-            if (!this.user.username) {
-                this.openAccountModal();
-            }
-
-            this.audio.addEventListener('ended', () => {
-                document.getElementById('arena-eq').classList.remove('eq-active');
-            });
-        },
-
-        // =====================================================================
-        // GUARDADO GLOBAL DE CUENTA, AVATAR 3D Y SISTEMA XP <-> GEMAS
-        // =====================================================================
-        saveState() {
-            localStorage.setItem('elneker_user_v4', JSON.stringify(this.user));
-            if (this.user.username) {
-                const idx = this.allUsers.findIndex(u => u.username.toLowerCase() === this.user.username.toLowerCase());
-                const snapshot = {
-                    username: this.user.username,
-                    xp: this.user.xp,
-                    coins: this.user.coins,
-                    guessed: this.user.guessed,
-                    avatar: JSON.parse(JSON.stringify(this.user.avatar))
-                };
-                if (idx >= 0) this.allUsers[idx] = snapshot;
-                else this.allUsers.push(snapshot);
-                localStorage.setItem('elneker_community_v4', JSON.stringify(this.allUsers));
-            }
-        },
-
-        saveGlobalAvatarToast() {
-            this.saveState();
-            this.updateAllUI();
-            soundFX.coin();
-            this.toast('🌍 ¡Avatar 3D guardado globalmente en tu perfil, Ranking y Duelos!');
-        },
-
-        getRank(xp) {
-            let cur = RANKS[0], nxt = null;
-            for (let i = 0; i < RANKS.length; i++) {
-                if (xp >= RANKS[i].minXp) {
-                    cur = RANKS[i];
-                    nxt = RANKS[i + 1] || null;
+                document.getElementById('hdr-spotify-label').textContent = 'Spotify Vinculado ✓';
+                const stEl = document.getElementById('spotify-conn-status');
+                if (stEl) {
+                    stEl.textContent = '✓ Cuenta Vinculada';
+                    stEl.className = 'px-2.5 py-0.5 rounded-full bg-[#1DB954] text-black text-[10px] font-black';
                 }
             }
             const pct = nxt ? Math.max(4, Math.min(100, Math.round(((xp - cur.minXp) / (nxt.minXp - cur.minXp)) * 100))) : 100;
@@ -2795,10 +2749,15 @@
         // =====================================================================
         // CONEXIÓN SPOTIFY + BUSCADOR DUAL SPOTIFY Y YOUTUBE
         // =====================================================================
+        getSpotifyRedirectUri() {
+            // Limpiamos query params o hashes para tener la URI limpia exacta
+            return window.location.origin + window.location.pathname;
+        },
+
         openSpotifyModal() {
             const uriEl = document.getElementById('spotify-detected-uri');
             if (uriEl) {
-                uriEl.textContent = window.location.origin + window.location.pathname;
+                uriEl.textContent = this.getSpotifyRedirectUri();
             }
             const cidInput = document.getElementById('spotify-client-id-input');
             if (cidInput && !cidInput.value) {
@@ -2809,7 +2768,7 @@
         closeSpotifyModal() { document.getElementById('modal-spotify').classList.add('hidden'); },
 
         copySpotifyRedirectUri() {
-            const uri = window.location.origin + window.location.pathname;
+            const uri = this.getSpotifyRedirectUri();
             const temp = document.createElement('textarea');
             temp.value = uri;
             document.body.appendChild(temp);
@@ -2823,23 +2782,10 @@
             temp.remove();
         },
 
-        applyManualSpotifyToken() {
-            const tok = (document.getElementById('spotify-manual-token')?.value || '').trim().replace(/^Bearer\s+/i, '');
-            if (tok.length < 20) {
-                this.toast('Pega un Access Token válido de Spotify');
-                return;
-            }
-            this.spotifyToken = tok;
-            localStorage.setItem('elneker_sp_token', tok);
-            this.closeSpotifyModal();
-            this.toast('🟢 Token vinculado. Cargando tus playlists de Spotify...');
-            this.fetchUserSpotifyPlaylists();
-        },
-
-        async startSpotifyOAuth() {
-            const customId = (document.getElementById('spotify-client-id-input').value || '').trim();
-            const clientId = customId || DEFAULT_SPOTIFY_CLIENT_ID;
-            const redirectUri = window.location.origin + window.location.pathname;
+        async startSpotifyOAuth(usePopup = true) {
+            const customId = (document.getElementById('spotify-client-id-input')?.value || '').trim();
+            const clientId = customId || localStorage.getItem('elneker_sp_cid') || DEFAULT_SPOTIFY_CLIENT_ID;
+            const redirectUri = this.getSpotifyRedirectUri();
 
             const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
             let verifier = '';
@@ -2857,28 +2803,60 @@
                 redirect_uri: redirectUri,
                 code_challenge_method: 'S256',
                 code_challenge: challenge,
+                show_dialog: 'true',
                 scope: 'user-read-private playlist-read-private playlist-read-collaborative user-library-read'
             });
-            window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
+            const authUrl = `https://accounts.spotify.com/authorize?${params.toString()}`;
+
+            // Intentamos abrir ventana emergente oficial (evita bloqueos X-Frame-Options en vista previa)
+            if (usePopup) {
+                const w = 500, h = 720;
+                const left = Math.max(0, (window.screen.width - w) / 2);
+                const top = Math.max(0, (window.screen.height - h) / 2);
+                const popup = window.open(authUrl, 'SpotifyLoginOfficial', `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`);
+
+                if (popup) {
+                    this.toast('🟢 Abriendo ventana oficial de Spotify...');
+                    const pollTimer = setInterval(() => {
+                        try {
+                            if (popup.closed) {
+                                clearInterval(pollTimer);
+                                return;
+                            }
+                            if (popup.location.origin === window.location.origin && popup.location.search.includes('code=')) {
+                                const popupParams = new URLSearchParams(popup.location.search);
+                                const code = popupParams.get('code');
+                                popup.close();
+                                clearInterval(pollTimer);
+                                if (code) {
+                                    this.exchangeSpotifyCode(code);
+                                }
+                            }
+                        } catch (err) {
+                            // Mientras el usuario está en accounts.spotify.com es cross-origin y es normal
+                        }
+                    }, 400);
+                    return;
+                }
+            }
+
+            // Si el navegador bloqueó popups o se eligió redirección directa, navegamos en nivel superior
+            try {
+                if (window.top && window.top !== window.self) {
+                    window.top.location.href = authUrl;
+                } else {
+                    window.location.href = authUrl;
+                }
+            } catch (e) {
+                window.location.href = authUrl;
+            }
         },
 
-        async handleSpotifyOAuthCallback() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const authError = urlParams.get('error');
-            const code = urlParams.get('code');
-            const redirectUri = window.location.origin + window.location.pathname;
-
-            if (authError) {
-                window.history.replaceState({}, document.title, redirectUri);
-                this.toast('⚠️ Spotify rechazó el login (' + authError + '). Usa la Opción Rápida pegando el enlace de tu playlist.');
-                return;
-            }
-            if (!code) return;
-            window.history.replaceState({}, document.title, redirectUri);
-
+        async exchangeSpotifyCode(code) {
+            const redirectUri = this.getSpotifyRedirectUri();
             const verifier = localStorage.getItem('elneker_sp_verifier');
             const clientId = localStorage.getItem('elneker_sp_cid') || DEFAULT_SPOTIFY_CLIENT_ID;
-            if (!verifier) return;
+            if (!verifier || !code) return;
 
             try {
                 const res = await fetch('https://accounts.spotify.com/api/token', {
@@ -2896,14 +2874,31 @@
                 if (data.access_token) {
                     this.spotifyToken = data.access_token;
                     localStorage.setItem('elneker_sp_token', data.access_token);
-                    this.toast('🟢 ¡Conectado con Spotify! Cargando tus playlists...');
-                    this.fetchUserSpotifyPlaylists();
+                    this.closeSpotifyModal();
+                    this.toast('🟢 ¡Cuenta de Spotify vinculada! Cargando tus playlists...');
+                    await this.fetchUserSpotifyPlaylists();
                 } else {
-                    this.toast('⚠️ No se pudo canjear el token de Spotify. Usa el importador directo de playlists.');
+                    this.toast('⚠️ Spotify no devolvió token (' + (data.error_description || data.error || 'revisa Redirect URI') + ')');
                 }
             } catch (e) {
-                this.toast('⚠️ Error de red con Spotify OAuth. Usa el importador directo por enlace.');
+                this.toast('⚠️ Error al completar la vinculación con Spotify.');
             }
+        },
+
+        async handleSpotifyOAuthCallback() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const authError = urlParams.get('error');
+            const code = urlParams.get('code');
+            const redirectUri = this.getSpotifyRedirectUri();
+
+            if (authError) {
+                window.history.replaceState({}, document.title, redirectUri);
+                this.toast('⚠️ Spotify devolvió error: ' + authError);
+                return;
+            }
+            if (!code) return;
+            window.history.replaceState({}, document.title, redirectUri);
+            await this.exchangeSpotifyCode(code);
         },
 
         async fetchUserSpotifyPlaylists() {
@@ -2915,18 +2910,18 @@
                 if (!res.ok) {
                     this.spotifyToken = null;
                     localStorage.removeItem('elneker_sp_token');
-                    this.toast('⚠️ Sesión de Spotify expirada. Puedes volver a vincular o pegar enlace directo.');
+                    this.toast('⚠️ Tu sesión de Spotify caducó. Pulsa "Vincular con tu cuenta de Spotify" de nuevo.');
                     return;
                 }
                 const data = await res.json();
                 const items = (data.items || []).map(p => ({
                     id: p.id,
                     name: p.name,
-                    total: p.tracks ? p.tracks.total : 0,
+                    total: p.tracks ? `${p.tracks.total} canciones` : 'Playlist',
                     query: p.name
                 }));
                 this.spotifyPlaylists = [
-                    { id: 'liked_songs', name: 'Tus Me Gusta ❤️ (Spotify)', total: 'Guardadas', query: 'top hits pop urbano' },
+                    { id: 'liked_songs', name: 'Tus Me Gusta ❤️ (Spotify)', total: 'Canciones guardadas', query: 'top hits pop urbano' },
                     ...items
                 ];
                 localStorage.setItem('elneker_sp_playlists', JSON.stringify(this.spotifyPlaylists));
@@ -2949,9 +2944,8 @@
             let resolvedName = raw;
             let searchQuery = raw;
 
-            // Si es una URL de Spotify, intentamos obtener el título real vía oEmbed público (sin CORS ni OAuth)
             if (playlistId || raw.includes('spotify.com/')) {
-                this.toast('🟢 Extrayendo canciones de tu playlist de Spotify...');
+                this.toast('🟢 Extrayendo canciones de la playlist de Spotify...');
                 try {
                     const oembedRes = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(raw)}`);
                     if (oembedRes.ok) {
@@ -2963,7 +2957,6 @@
                     }
                 } catch (e) {}
 
-                // Si además el usuario tiene token activo, leemos los tracks exactos de la API de Spotify
                 if (this.spotifyToken && playlistId) {
                     try {
                         const trRes = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=30`, {
@@ -3040,9 +3033,12 @@
                 this.launchMode('classic', 'top hits español ingles');
                 return;
             }
-            if (this.spotifyToken && pl.id === 'liked_songs') {
+            if (this.spotifyToken) {
                 try {
-                    const res = await fetch('https://api.spotify.com/v1/me/tracks?limit=20', {
+                    const endpoint = pl.id === 'liked_songs'
+                        ? 'https://api.spotify.com/v1/me/tracks?limit=25'
+                        : `https://api.spotify.com/v1/playlists/${pl.id}/tracks?limit=25`;
+                    const res = await fetch(endpoint, {
                         headers: { Authorization: `Bearer ${this.spotifyToken}` }
                     });
                     if (res.ok) {
@@ -3052,14 +3048,14 @@
                             .filter(Boolean)
                             .slice(0, 8);
                         if (queries.length >= 4) {
-                            this.toast('❤️ Cargando Tus Me Gusta reales de Spotify...');
+                            this.toast(`🟢 Cargando canciones reales de "${pl.name}"...`);
                             const tracks = [];
                             for (const q of queries) {
                                 const found = await this.searchAudioTracks(q, 2);
                                 if (found[0]) tracks.push(found[0]);
                             }
                             if (tracks.length >= 4) {
-                                this.startArenaWithTracks('classic', tracks, 'Tus Me Gusta ❤️');
+                                this.startArenaWithTracks('classic', tracks, pl.name);
                                 return;
                             }
                         }
@@ -3067,110 +3063,6 @@
                 } catch (e) {}
             }
             this.launchMode('classic', pl.query || pl.name);
-        },
-
-        async handleSpotifyOAuthCallback() {
-            const code = new URLSearchParams(window.location.search).get('code');
-            if (!code) return;
-            const redirectUri = window.location.origin + window.location.pathname;
-            window.history.replaceState({}, document.title, redirectUri);
-
-            const verifier = localStorage.getItem('elneker_sp_verifier');
-            const clientId = localStorage.getItem('elneker_sp_cid') || DEFAULT_SPOTIFY_CLIENT_ID;
-            if (!verifier) return;
-
-            try {
-                const res = await fetch('https://accounts.spotify.com/api/token', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams({
-                        client_id: clientId,
-                        grant_type: 'authorization_code',
-                        code,
-                        redirect_uri: redirectUri,
-                        code_verifier: verifier
-                    })
-                });
-                const data = await res.json();
-                if (data.access_token) {
-                    this.spotifyToken = data.access_token;
-                    localStorage.setItem('elneker_sp_token', data.access_token);
-                    this.toast('🟢 ¡Conectado con Spotify! Cargando tus playlists...');
-                    this.fetchUserSpotifyPlaylists();
-                }
-            } catch (e) {}
-        },
-
-        async fetchUserSpotifyPlaylists() {
-            if (!this.spotifyToken) return;
-            try {
-                const res = await fetch('https://api.spotify.com/v1/me/playlists?limit=30', {
-                    headers: { Authorization: `Bearer ${this.spotifyToken}` }
-                });
-                if (!res.ok) return;
-                const data = await res.json();
-                const items = (data.items || []).map(p => ({
-                    id: p.id,
-                    name: p.name,
-                    total: p.tracks ? p.tracks.total : 0,
-                    query: p.name
-                }));
-                this.spotifyPlaylists = [
-                    { id: 'liked_songs', name: 'Tus Me Gusta ❤️ (Spotify)', total: 'Guardadas', query: 'top hits pop urbano' },
-                    ...items
-                ];
-                localStorage.setItem('elneker_sp_playlists', JSON.stringify(this.spotifyPlaylists));
-                this.renderUserSpotifyPlaylists();
-                this.updateAllUI();
-            } catch (e) {}
-        },
-
-        importSpotifyPlaylistByInput() {
-            const raw = (document.getElementById('spotify-url-import').value || '').trim();
-            if (!raw) {
-                this.toast('Escribe el nombre de tu playlist o pega su URL de Spotify');
-                return;
-            }
-            let cleanName = raw;
-            if (raw.includes('spotify.com/playlist/')) {
-                const part = raw.split('playlist/')[1].split('?')[0];
-                cleanName = `Playlist Spotify (${part.slice(0, 8)}...)`;
-            }
-            const newPl = {
-                id: 'imp_' + Date.now(),
-                name: cleanName,
-                total: 'Importada',
-                query: raw.includes('http') ? 'top hits 2025 2026' : raw
-            };
-            this.spotifyPlaylists.unshift(newPl);
-            localStorage.setItem('elneker_sp_playlists', JSON.stringify(this.spotifyPlaylists));
-            this.renderUserSpotifyPlaylists();
-            this.closeSpotifyModal();
-            this.toast(`🟢 Playlist "${cleanName}" añadida. ¡Iniciando partida!`);
-            this.launchMode('classic', newPl.query);
-        },
-
-        renderUserSpotifyPlaylists() {
-            const grid = document.getElementById('user-spotify-playlists-grid');
-            const list = this.spotifyPlaylists.length > 0 ? this.spotifyPlaylists : [
-                { id: 'demo_liked', name: 'Tus Me Gusta ❤️ (Conecta Spotify)', total: 'Sincroniza tu cuenta', query: 'top hits español ingles' },
-                { id: 'demo_gym', name: 'Entreno & Fiesta 2025', total: 'Playlist rápida', query: 'reggaeton workout hits' },
-                { id: 'demo_chill', name: 'Temazos para Cantar', total: 'Playlist rápida', query: 'pop español hits' }
-            ];
-
-            grid.innerHTML = list.map(pl => `
-                <div onclick="app.launchMode('classic', '${pl.query.replace(/'/g, '')}')"
-                    class="cursor-pointer rounded-2xl bg-black/50 hover:bg-[#1DB954]/15 border border-white/10 hover:border-[#1DB954] p-3.5 flex items-center justify-between gap-3 transition">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1DB954] to-emerald-900 flex items-center justify-center text-lg shrink-0">🟢</div>
-                        <div class="min-w-0">
-                            <div class="font-display font-bold text-sm text-white truncate">${pl.name}</div>
-                            <div class="text-[11px] text-zinc-400">${pl.total}</div>
-                        </div>
-                    </div>
-                    <span class="px-3 py-1 rounded-full bg-[#1DB954] text-black text-[11px] font-black shrink-0">▶ Jugar</span>
-                </div>
-            `).join('');
         },
 
         setPlaylistPlatform(plat) {
