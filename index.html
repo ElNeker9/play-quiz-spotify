@@ -988,7 +988,718 @@
 const SPOTIFY_CLIENT_ID = '1f350bd0570840488f7b4a8fc166a6dc';
 
 const RANKS = [
-// ... existing code ... -->
+    { id: 'bronce', name: '🥉 Bronce', minXP: 0, reward: 0 },
+    { id: 'plata', name: '🥈 Plata', minXP: 500, reward: 250 },
+    { id: 'oro', name: '🥇 Oro', minXP: 1500, reward: 250 },
+    { id: 'platino', name: '💠 Platino', minXP: 3200, reward: 250 },
+    { id: 'diamante', name: '💎 Diamante', minXP: 6000, reward: 250 },
+    { id: 'maestro', name: '🔥 Maestro', minXP: 10000, reward: 250 },
+    { id: 'leyenda', name: '👑 Leyenda', minXP: 16000, reward: 250 },
+    { id: 'mitico', name: '⚡ Mítico Musical', minXP: 24000, reward: 250 },
+    { id: 'pro_spotify', name: '💚 Profesional de Spotify', minXP: 35000, reward: 500 }
+];
+
+// ==================== GENERADOR DE 556 ACCESORIOS (DRAGON BALL + ROBLOX) ====================
+function generateRobloxCatalog() {
+    const items = [];
+    const add = (id, name, cat, theme, color, icon, price, shape) => {
+        items.push({ id, name, cat, theme, color, icon, price, shape });
+    };
+
+    // --- 1. COLECCIÓN DRAGON BALL Z / SUPER (Ítems icónicos) ---
+    const dbzHair = [
+        ['dbz_h_goku', 'Pelo Goku Base', '#111111', '🐉', 0, 'spiky_goku'],
+        ['dbz_h_ssj1', 'Pelo Super Saiyan 1', '#ffe600', '⚡', 0, 'spiky_goku'],
+        ['dbz_h_ssj2', 'Pelo Super Saiyan 2', '#fff04d', '⚡', 50, 'spiky_goku'],
+        ['dbz_h_ssj3', 'Melena Super Saiyan 3', '#ffd000', '🔥', 120, 'ssj3_long'],
+        ['dbz_h_ssg', 'Pelo Super Saiyan Dios', '#ff1e42', '🔴', 100, 'spiky_goku'],
+        ['dbz_h_ssb', 'Pelo Super Saiyan Blue', '#00e5ff', '🔵', 120, 'spiky_goku'],
+        ['dbz_h_rose', 'Pelo Super Saiyan Rosé', '#ff66b2', '🌸', 150, 'spiky_goku'],
+        ['dbz_h_ui', 'Pelo Ultra Instinto Señal', '#222834', '⚪', 140, 'spiky_goku'],
+        ['dbz_h_mui', 'Pelo Ultra Instinto Dominado', '#e8f1ff', '✨', 200, 'spiky_goku'],
+        ['dbz_h_vegeta', 'Pelo Vegeta Base', '#121212', '👑', 0, 'vegeta_flame'],
+        ['dbz_h_vegeta_ssj', 'Pelo Vegeta Super Saiyan', '#ffe600', '⚡', 80, 'vegeta_flame'],
+        ['dbz_h_vegeta_ego', 'Pelo Ultra Ego', '#9b26ff', '🟣', 180, 'vegeta_flame'],
+        ['dbz_h_broly', 'Pelo Broly Legendario', '#76ff03', '💚', 160, 'spiky_goku'],
+        ['dbz_h_trunks', 'Pelo Trunks del Futuro', '#b388ff', '🗡️', 70, 'trunks_part'],
+        ['dbz_h_gohan_beast', 'Pelo Gohan Bestia', '#f4f7ff', '🐺', 220, 'beast_spike'],
+        ['dbz_h_piccolo', 'Turbante Piccolo', '#f5f5f5', '👳', 60, 'turban'],
+        ['dbz_h_beerus', 'Orejas Dios Beerus', '#9c6ade', '🐱', 150, 'beerus_ears'],
+        ['dbz_h_frieza', 'Casco Freezer Forma Final', '#ffffff', '👽', 140, 'frieza_dome']
+    ];
+    dbzHair.forEach(x => add(x[0], x[1], 'hair', 'dbz', x[2], x[3], x[4], x[5]));
+
+    const dbzFace = [
+        ['dbz_f_scouter_green', 'Scouter Rastreador Verde', '#00ff66', '📟', 0, 'scouter'],
+        ['dbz_f_scouter_red', 'Scouter Rastreador Rojo', '#ff1744', '📟', 40, 'scouter'],
+        ['dbz_f_scouter_blue', 'Scouter Rastreador Azul', '#00b0ff', '📟', 40, 'scouter'],
+        ['dbz_f_majin', 'Marca Majin en Frente (M)', '#111111', 'Ⓜ️', 50, 'majin_mark'],
+        ['dbz_f_roshi_glasses', 'Gafas Maestro Roshi', '#d50000', '🕶️', 30, 'shades'],
+        ['dbz_f_saiyaman', 'Casco Gran Saiyaman', '#00c853', '🦸', 90, 'visor_helmet'],
+        ['dbz_f_potara', 'Pendientes Pothala Dorados', '#ffd600', '🟡', 100, 'potara'],
+        ['dbz_f_potara_green', 'Pendientes Pothala Kaioshin', '#00e676', '🟢', 100, 'potara']
+    ];
+    dbzFace.forEach(x => add(x[0], x[1], 'face', 'dbz', x[2], x[3], x[4], x[5]));
+
+    const dbzTops = [
+        ['dbz_t_goku_gi', 'Gi Naranja Escuela Tortuga', '#ff6d00', '🥋', 0, 'gi_suit'],
+        ['dbz_t_vegeta_armor', 'Armadura Saiyan Elite', '#1e40af', '🛡️', 0, 'saiyan_armor'],
+        ['dbz_t_piccolo_cape', 'Capa Blanca de Piccolo', '#f8fafc', '🧥', 80, 'cape_shoulders'],
+        ['dbz_t_gogeta_vest', 'Chaleco Fusión Metamoru', '#111827', '🦺', 110, 'fusion_vest'],
+        ['dbz_t_trunks_jacket', 'Chaqueta Capsule Corp', '#3b82f6', '🧥', 70, 'jacket'],
+        ['dbz_t_broly_armor', 'Armadura Broly Super', '#4c1d95', '🐉', 120, 'saiyan_armor'],
+        ['dbz_t_beerus_suit', 'Atuendo Dios Destructor', '#1f2937', '🔱', 150, 'god_robe'],
+        ['dbz_t_pride_trooper', 'Traje Tropas del Orgullo (Jiren)', '#dc2626', '🔥', 130, 'spandex']
+    ];
+    dbzTops.forEach(x => add(x[0], x[1], 'top', 'dbz', x[2], x[3], x[4], x[5]));
+
+    const dbzBottoms = [
+        ['dbz_b_goku_pants', 'Pantalón Gi Naranja', '#ff6d00', '👖', 0, 'gi_pants'],
+        ['dbz_b_vegeta_pants', 'Mallas Combate Saiyan Azul', '#1e3a8a', '👖', 0, 'armor_pants'],
+        ['dbz_b_piccolo_pants', 'Pantalón Namekiano Morado', '#581c87', '👖', 50, 'gi_pants'],
+        ['dbz_b_gogeta_pants', 'Pantalón Blanco Fusión', '#f1f5f9', '👖', 80, 'gi_pants']
+    ];
+    dbzBottoms.forEach(x => add(x[0], x[1], 'bottom', 'dbz', x[2], x[3], x[4], x[5]));
+
+    const dbzBack = [
+        ['dbz_bk_kinton', 'Nube Voladora Kinton', '#ffd600', '☁️', 0, 'cloud'],
+        ['dbz_bk_kinton_dark', 'Nube Kinton Oscura', '#4b5563', '🌩️', 60, 'cloud'],
+        ['dbz_bk_z_sword', 'Espada Z Legendaria', '#94a3b8', '🗡️', 90, 'great_sword'],
+        ['dbz_bk_trunks_sword', 'Espada de Trunks', '#38bdf8', '⚔️', 85, 'great_sword'],
+        ['dbz_bk_nyoibo', 'Bastón Mágico Nyoibo', '#dc2626', '🦯', 50, 'staff'],
+        ['dbz_bk_turtle_shell', 'Caparazón Tortuga Muten Roshi', '#7c2d12', '🐢', 75, 'shell'],
+        ['dbz_bk_saiyan_tail', 'Cola Saiyan', '#78350f', '🐒', 40, 'tail'],
+        ['dbz_bk_dragon_balls', '7 Esferas del Dragón Orbitando', '#ff9100', '🔮', 180, 'dragon_balls'],
+        ['dbz_bk_whis_ring', 'Aro Angelical de Whis', '#7dd3fc', '😇', 140, 'halo_ring']
+    ];
+    dbzBack.forEach(x => add(x[0], x[1], 'back', 'dbz', x[2], x[3], x[4], x[5]));
+
+    const dbzAuras = [
+        ['dbz_au_ssj', 'Aura Ki Super Saiyan Dorado', '#ffe600', '🔥', 0, 'ki_aura'],
+        ['dbz_au_blue', 'Aura Ki Super Saiyan Blue', '#00e5ff', '💠', 80, 'ki_aura'],
+        ['dbz_au_ui', 'Aura Plateada Ultra Instinto', '#e2e8f0', '✨', 150, 'ki_aura'],
+        ['dbz_au_rose', 'Aura Ki Divina Rosé', '#ff4081', '🌸', 120, 'ki_aura'],
+        ['dbz_au_kaioken', 'Aura Roja Kaioken x20', '#ff1744', '💥', 70, 'ki_aura'],
+        ['dbz_au_broly', 'Aura Verde Berserker Broly', '#00e676', '💚', 130, 'ki_aura'],
+        ['dbz_au_hakai', 'Aura Destrucción Hakai', '#aa00ff', '🟣', 160, 'ki_aura']
+    ];
+    dbzAuras.forEach(x => add(x[0], x[1], 'aura', 'dbz', x[2], x[3], x[4], x[5]));
+
+    // --- 2. CATÁLOGO MASIVO TIENDA ROBLOX (Hasta superar los 556 ítems) ---
+    const robloxColors = [
+        ['Empyreus Dorado', '#ffd700'], ['Frigidus Hielo', '#00f5d4'], ['Inferno Carmesí', '#ff1744'],
+        ['Aureus Real', '#ffab00'], ['Rex Oscuro', '#1e293b'], ['Infernus Llama', '#ff6d00'],
+        ['Astra Galaxia', '#9b5de5'], ['Esmeralda Tóxica', '#1ed760'], ['Cobalto Neón', '#2979ff'],
+        ['Rosa Sakura', '#ff66b2'], ['Platino Puro', '#e2e8f0'], ['Obsidiana Sombra', '#0f172a'],
+        ['Amatista Mística', '#aa00ff'], ['Turquesa Caribe', '#00bfa5'], ['Rubí Sangre', '#d50000'],
+        ['Citrino Solar', '#ffea00'], ['Zafiro Profundo', '#304ffe'], ['Titanio Cyber', '#64748b']
+    ];
+
+    const robloxTemplates = [
+        { prefix: 'Capucha Dominus', cat: 'hair', icon: ' hooded', shape: 'dominus' },
+        { prefix: 'Casco Valkyrie', cat: 'hair', icon: '👑', shape: 'valkyrie' },
+        { prefix: 'Pelo Messy Roblox', cat: 'hair', icon: '💇', shape: 'messy_hair' },
+        { prefix: 'Corona Korblox', cat: 'hair', icon: '💀', shape: 'crown' },
+        { prefix: 'Gafas Clockwork', cat: 'face', icon: '🕶️', shape: 'shades' },
+        { prefix: 'Visor Cyber Futurista', cat: 'face', icon: '🥽', shape: 'visor' },
+        { prefix: 'Máscara Oni Samurái', cat: 'face', icon: '👹', shape: 'mask' },
+        { prefix: 'Sudadera Roblox Hoodie', cat: 'top', icon: '👕', shape: 'hoodie' },
+        { prefix: 'Armadura Caballeros Redcliff', cat: 'top', icon: '🛡️', shape: 'saiyan_armor' },
+        { prefix: 'Chaqueta Neon Hacker', cat: 'top', icon: '🧥', shape: 'jacket' },
+        { prefix: 'Camiseta ElNeker VIP', cat: 'top', icon: '⭐', shape: 'tshirt' },
+        { prefix: 'Jeans Urbanos Roblox', cat: 'bottom', icon: '👖', shape: 'pants' },
+        { prefix: 'Pantalón Cargo Cyber', cat: 'bottom', icon: '🩳', shape: 'pants' },
+        { prefix: 'Alas de Ángel', cat: 'back', icon: '🪽', shape: 'wings' },
+        { prefix: 'Alas de Dragón Demonio', cat: 'back', icon: '🦇', shape: 'wings' },
+        { prefix: 'Katanas Dobles Cruzadas', cat: 'back', icon: '⚔️', shape: 'katanas' },
+        { prefix: 'Mochila Jetpack Propulsor', cat: 'back', icon: '🚀', shape: 'jetpack' },
+        { prefix: 'Aura Sparkle Time', cat: 'aura', icon: '✨', shape: 'ki_aura' },
+        { prefix: 'Aura Rayos Eléctricos', cat: 'aura', icon: '⚡', shape: 'ki_aura' },
+        { prefix: 'Aura Fuego Cósmico', cat: 'aura', icon: '🔥', shape: 'ki_aura' },
+        { prefix: 'Sombrero Fedora Clásico', cat: 'hair', icon: '🎩', shape: 'fedora' },
+        { prefix: 'Auriculares Gamer RGB', cat: 'hair', icon: '🎧', shape: 'headphones' },
+        { prefix: 'Bufanda Invernal Roblox', cat: 'face', icon: '🧣', shape: 'scarf' },
+        { prefix: 'Capa Real de Rey', cat: 'back', icon: '🦸', shape: 'cape_back' },
+        { prefix: 'Espada Illumina', cat: 'back', icon: '🗡️', shape: 'great_sword' },
+        { prefix: 'Pantalón Korblox Esqueleto', cat: 'bottom', icon: '🦴', shape: 'pants' },
+        { prefix: 'Traje Espacial NASA', cat: 'top', icon: '👨‍🚀', shape: 'jacket' },
+        { prefix: 'Corona de Fuego', cat: 'hair', icon: '🔥', shape: 'crown' }
+    ];
+
+    let idx = 1;
+    robloxTemplates.forEach((tpl, tIdx) => {
+        robloxColors.forEach((col, cIdx) => {
+            const isFree = (cIdx === 0 || (tIdx + cIdx) % 7 === 0);
+            const price = isFree ? 0 : ((cIdx % 5) + 1) * 30;
+            add(
+                `rbx_${idx++}`,
+                `${tpl.prefix} ${col[0]}`,
+                tpl.cat,
+                'roblox',
+                col[1],
+                tpl.icon.trim(),
+                price,
+                tpl.shape
+            );
+        });
+    });
+
+    return items;
+}
+
+const CATALOG = generateRobloxCatalog();
+
+// ==================== CONSTRUCCIÓN DE AVATAR 3D (THREE.JS) ====================
+function buildAvatarMesh(avatarState, catalogList) {
+    const group = new THREE.Group();
+    const skinMat = new THREE.MeshStandardMaterial({ color: avatarState.skin || '#f1c27d', roughness: 0.55 });
+    const hairItem = catalogList.find(i => i.id === avatarState.equipped.hair);
+    const faceItem = catalogList.find(i => i.id === avatarState.equipped.face);
+    const topItem = catalogList.find(i => i.id === avatarState.equipped.top);
+    const bottomItem = catalogList.find(i => i.id === avatarState.equipped.bottom);
+    const backItem = catalogList.find(i => i.id === avatarState.equipped.back);
+    const auraItem = catalogList.find(i => i.id === avatarState.equipped.aura);
+
+    // Torso
+    const topColor = topItem ? topItem.color : '#1ed760';
+    const topMat = new THREE.MeshStandardMaterial({ color: topColor, roughness: 0.45 });
+    const torsoW = avatarState.gender === 'female' ? 0.88 : 1.02;
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, 1.15, 0.55), topMat);
+    torso.position.y = 1.35;
+    torso.castShadow = true;
+    group.add(torso);
+
+    // Detalles especiales en Torso (Armadura Saiyan o Gi)
+    if (topItem && topItem.shape === 'saiyan_armor') {
+        const padMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.3 });
+        const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.06, 0.75, 0.62), padMat);
+        chestPlate.position.y = 1.48;
+        group.add(chestPlate);
+        [-0.64, 0.64].forEach(xPos => {
+            const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.16, 0.64), padMat);
+            shoulder.position.set(xPos, 1.92, 0);
+            shoulder.rotation.z = xPos < 0 ? 0.28 : -0.28;
+            group.add(shoulder);
+        });
+    } else if (topItem && topItem.shape === 'gi_suit') {
+        const belt = new THREE.Mesh(new THREE.BoxGeometry(torsoW + 0.05, 0.16, 0.6), new THREE.MeshStandardMaterial({ color: '#1d4ed8' }));
+        belt.position.y = 0.85;
+        group.add(belt);
+    }
+
+    // Cabeza
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.76, 0.76), skinMat);
+    head.position.y = 2.38;
+    head.castShadow = true;
+    group.add(head);
+
+    // Ojos estilo Roblox/Anime
+    const eyeMat = new THREE.MeshBasicMaterial({ color: '#111111' });
+    [-0.17, 0.17].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.15, 0.04), eyeMat);
+        eye.position.set(ex, 2.42, 0.39);
+        group.add(eye);
+    });
+
+    // Brazos y Piernas
+    const bottomColor = bottomItem ? bottomItem.color : '#1e293b';
+    const legMat = new THREE.MeshStandardMaterial({ color: bottomColor, roughness: 0.6 });
+
+    [-0.72, 0.72].forEach(ax => {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.05, 0.38), skinMat);
+        arm.position.set(ax, 1.38, 0);
+        group.add(arm);
+    });
+
+    [-0.27, 0.27].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.05, 0.44), legMat);
+        leg.position.set(lx, 0.28, 0);
+        group.add(leg);
+    });
+
+    // Pelo / Casco / Dominus / Valkyrie / Super Saiyan
+    if (hairItem) {
+        const hMat = new THREE.MeshStandardMaterial({
+            color: hairItem.color,
+            roughness: 0.3,
+            emissive: hairItem.theme === 'dbz' && hairItem.id.includes('ss') ? hairItem.color : '#000000',
+            emissiveIntensity: 0.25
+        });
+
+        if (hairItem.shape === 'spiky_goku' || hairItem.shape === 'ssj3_long' || hairItem.shape === 'beast_spike') {
+            const spikeCount = hairItem.shape === 'beast_spike' ? 9 : 7;
+            for (let s = 0; s < spikeCount; s++) {
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.22, hairItem.shape === 'beast_spike' ? 0.95 : 0.72, 5), hMat);
+                const angle = (s / spikeCount) * Math.PI * 2;
+                cone.position.set(Math.cos(angle) * 0.26, 2.92, Math.sin(angle) * 0.22);
+                cone.rotation.z = Math.cos(angle) * -0.55;
+                cone.rotation.x = Math.sin(angle) * 0.45;
+                group.add(cone);
+            }
+            if (hairItem.shape === 'ssj3_long') {
+                const mane = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.5, 0.32), hMat);
+                mane.position.set(0, 1.9, -0.46);
+                group.add(mane);
+            }
+        } else if (hairItem.shape === 'vegeta_flame') {
+            const flame = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.95, 6), hMat);
+            flame.position.set(0, 3.05, -0.04);
+            group.add(flame);
+        } else if (hairItem.shape === 'dominus') {
+            const hood = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.92, 0.92), hMat);
+            hood.position.set(0, 2.42, -0.02);
+            group.add(hood);
+        } else if (hairItem.shape === 'valkyrie' || hairItem.shape === 'crown') {
+            const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.38, 0.28, 8), hMat);
+            crown.position.set(0, 2.86, 0);
+            group.add(crown);
+            [-0.48, 0.48].forEach(wx => {
+                const feather = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.55, 0.32), hMat);
+                feather.position.set(wx, 2.82, -0.05);
+                feather.rotation.z = wx < 0 ? 0.4 : -0.4;
+                group.add(feather);
+            });
+        } else {
+            const cap = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.34, 0.84), hMat);
+            cap.position.set(0, 2.74, 0);
+            group.add(cap);
+        }
+    }
+
+    // Accesorio Facial (Scouter, Gafas, Marca Majin)
+    if (faceItem) {
+        const fMat = new THREE.MeshStandardMaterial({
+            color: faceItem.color,
+            transparent: true,
+            opacity: 0.85,
+            emissive: faceItem.color,
+            emissiveIntensity: 0.35
+        });
+        if (faceItem.shape === 'scouter') {
+            const lens = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 0.08), fMat);
+            lens.position.set(-0.22, 2.44, 0.42);
+            group.add(lens);
+            const earPiece = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.22, 0.25), new THREE.MeshStandardMaterial({ color: '#e2e8f0' }));
+            earPiece.position.set(-0.42, 2.44, 0.15);
+            group.add(earPiece);
+        } else if (faceItem.shape === 'majin_mark') {
+            const mark = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, 0.04), new THREE.MeshBasicMaterial({ color: '#111111' }));
+            mark.position.set(0, 2.64, 0.39);
+            group.add(mark);
+        } else {
+            const visor = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.18, 0.12), fMat);
+            visor.position.set(0, 2.43, 0.4);
+            group.add(visor);
+        }
+    }
+
+    // Accesorio de Espalda (Nube Kinton, Espada Z, Alas, Caparazón, Esferas del Dragón)
+    if (backItem) {
+        const bMat = new THREE.MeshStandardMaterial({ color: backItem.color, roughness: 0.35 });
+        if (backItem.shape === 'cloud') {
+            const cloud = new THREE.Mesh(new THREE.SphereGeometry(0.68, 12, 10), bMat);
+            cloud.scale.set(1.4, 0.45, 1.3);
+            cloud.position.set(0, -0.35, 0);
+            group.add(cloud);
+        } else if (backItem.shape === 'wings') {
+            [-0.65, 0.65].forEach(wx => {
+                const wing = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.65, 0.08), bMat);
+                wing.position.set(wx, 1.55, -0.38);
+                wing.rotation.y = wx < 0 ? 0.35 : -0.35;
+                group.add(wing);
+            });
+        } else if (backItem.shape === 'great_sword' || backItem.shape === 'katanas') {
+            const blade = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.65, 0.06), bMat);
+            blade.position.set(0, 1.55, -0.36);
+            blade.rotation.z = 0.55;
+            group.add(blade);
+        } else if (backItem.shape === 'shell') {
+            const shell = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), bMat);
+            shell.scale.set(1, 1.15, 0.55);
+            shell.position.set(0, 1.38, -0.35);
+            group.add(shell);
+        } else if (backItem.shape === 'dragon_balls') {
+            for (let b = 0; b < 7; b++) {
+                const ball = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 10), new THREE.MeshStandardMaterial({ color: '#ff9100', emissive: '#ff6d00', emissiveIntensity: 0.45 }));
+                const ang = (b / 7) * Math.PI * 2;
+                ball.position.set(Math.cos(ang) * 1.15, 1.55 + Math.sin(ang * 2) * 0.25, Math.sin(ang) * 1.15);
+                group.add(ball);
+            }
+        } else {
+            const pack = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.72, 0.28), bMat);
+            pack.position.set(0, 1.42, -0.38);
+            group.add(pack);
+        }
+    }
+
+    // Aura de Ki 3D
+    if (auraItem) {
+        const auraMat = new THREE.MeshBasicMaterial({
+            color: auraItem.color,
+            transparent: true,
+            opacity: 0.22,
+            wireframe: false
+        });
+        const auraShell = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.05, 3.3, 14, 1, true), auraMat);
+        auraShell.position.y = 1.65;
+        auraShell.name = 'ki_aura_mesh';
+        group.add(auraShell);
+    }
+
+    return group;
+}
+
+// ==================== VISOR ESTUDIO 3D ====================
+const avatar3D = {
+    scene: null, camera: null, renderer: null, mesh: null,
+    isDragging: false, prevX: 0, rotY: 0.35, initialized: false,
+
+    init() {
+        const box = document.getElementById('avatar-3d-container');
+        if (!box) return;
+        if (this.initialized) {
+            this.rebuild();
+            this.onResize();
+            return;
+        }
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(42, box.clientWidth / box.clientHeight, 0.1, 100);
+        this.camera.position.set(0, 1.85, 5.4);
+        this.camera.lookAt(0, 1.55, 0);
+
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer.setSize(box.clientWidth, box.clientHeight);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        box.innerHTML = '';
+        box.appendChild(this.renderer.domElement);
+
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x1e293b, 1.15);
+        this.scene.add(hemi);
+        const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+        dir.position.set(4, 7, 5);
+        this.scene.add(dir);
+
+        // Plataforma circular
+        const disc = new THREE.Mesh(
+            new THREE.CylinderGeometry(1.4, 1.5, 0.15, 32),
+            new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.5, roughness: 0.3 })
+        );
+        disc.position.y = -0.32;
+        this.scene.add(disc);
+
+        box.addEventListener('pointerdown', e => { this.isDragging = true; this.prevX = e.clientX; });
+        window.addEventListener('pointerup', () => { this.isDragging = false; });
+        window.addEventListener('pointermove', e => {
+            if (!this.isDragging) return;
+            this.rotY += (e.clientX - this.prevX) * 0.012;
+            this.prevX = e.clientX;
+        });
+
+        this.initialized = true;
+        this.rebuild();
+        this.animate();
+    },
+
+    rebuild() {
+        if (!this.scene) return;
+        if (this.mesh) this.scene.remove(this.mesh);
+        this.mesh = buildAvatarMesh(app.state.avatar, CATALOG);
+        this.scene.add(this.mesh);
+    },
+
+    onResize() {
+        const box = document.getElementById('avatar-3d-container');
+        if (!box || !this.renderer || !this.camera) return;
+        const w = box.clientWidth || 300;
+        const h = box.clientHeight || 340;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h);
+    },
+
+    animate() {
+        requestAnimationFrame(() => this.animate());
+        if (this.mesh) {
+            if (!this.isDragging) this.rotY += 0.006;
+            this.mesh.rotation.y = this.rotY;
+            const aura = this.mesh.getObjectByName('ki_aura_mesh');
+            if (aura) aura.rotation.y -= 0.04;
+        }
+        if (this.renderer && this.scene && this.camera) {
+            this.renderer.render(this.scene, this.camera);
+        }
+    }
+};
+
+// ==================== MUNDO 3D TORNEO ARTES MARCIALES DRAGON BALL ====================
+const dbzWorld = {
+    scene: null, camera: null, renderer: null, player: null,
+    rivals: [], initialized: false,
+    keys: { w: false, a: false, s: false, d: false },
+    velY: 0, onGround: true, kiCharged: false, camAngle: 0,
+
+    init() {
+        const wrap = document.getElementById('dbz-world-container');
+        if (!wrap) return;
+        if (this.initialized) {
+            this.rebuildPlayer();
+            this.onResize();
+            return;
+        }
+
+        this.scene = new THREE.Scene();
+        this.scene.background = new THREE.Color(0x38bdf8);
+        this.scene.fog = new THREE.Fog(0x38bdf8, 35, 110);
+
+        this.camera = new THREE.PerspectiveCamera(55, wrap.clientWidth / wrap.clientHeight, 0.1, 180);
+        this.renderer = new THREE.WebGLRenderer({ antialias: true });
+        this.renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Insertar canvas detrás de los HUDs
+        this.renderer.domElement.style.position = 'absolute';
+        this.renderer.domElement.style.inset = '0';
+        wrap.insertBefore(this.renderer.domElement, wrap.firstChild);
+
+        // Luces del cielo soleado
+        this.scene.add(new THREE.HemisphereLight(0xffffff, 0x3b82f6, 1.1));
+        const sun = new THREE.DirectionalLight(0xfffbeb, 1.0);
+        sun.position.set(20, 35, 15);
+        this.scene.add(sun);
+
+        // Césped exterior del recinto Tenkaichi Budokai
+        const grass = new THREE.Mesh(
+            new THREE.PlaneGeometry(160, 160),
+            new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.85 })
+        );
+        grass.rotation.x = -Math.PI / 2;
+        grass.position.y = -0.5;
+        this.scene.add(grass);
+
+        // Tatami / Ring Oficial del Torneo Mundial de Artes Marciales
+        const ringBase = new THREE.Mesh(
+            new THREE.BoxGeometry(22, 1.0, 22),
+            new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.5 })
+        );
+        ringBase.position.y = 0;
+        this.scene.add(ringBase);
+
+        // Líneas cuadradas del tatami
+        const lineMat = new THREE.MeshBasicMaterial({ color: 0xd97706 });
+        for (let i = -8; i <= 8; i += 4) {
+            const lineX = new THREE.Mesh(new THREE.BoxGeometry(21.6, 0.03, 0.12), lineMat);
+            lineX.position.set(0, 0.51, i);
+            this.scene.add(lineX);
+            const lineZ = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 21.6), lineMat);
+            lineZ.position.set(i, 0.51, 0);
+            this.scene.add(lineZ);
+        }
+
+        // Templo / Arco Oriental Tenkaichi Budokai al fondo
+        const templeMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.4 });
+        [-6, 6].forEach(px => {
+            const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.75, 9, 12), templeMat);
+            pillar.position.set(px, 4.5, -14);
+            this.scene.add(pillar);
+        });
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(18, 1.6, 4.5), roofMat);
+        roof.position.set(0, 9.5, -14);
+        this.scene.add(roof);
+
+        // 7 Esferas del Dragón gigantes decorativas alrededor del estadio
+        for (let d = 0; d < 7; d++) {
+            const ang = (d / 7) * Math.PI * 2;
+            const db = new THREE.Mesh(
+                new THREE.SphereGeometry(0.85, 16, 16),
+                new THREE.MeshStandardMaterial({ color: 0xff9100, emissive: 0xff6d00, emissiveIntensity: 0.35 })
+            );
+            db.position.set(Math.cos(ang) * 16, 0.85, Math.sin(ang) * 16);
+            this.scene.add(db);
+        }
+
+        // 3 Luchadores Rivales en el Ring
+        const rivalSpecs = [
+            { name: 'Goku SSJ', x: -5, z: -4, hair: 'dbz_h_ssj1', top: 'dbz_t_goku_gi', bottom: 'dbz_b_goku_pants', aura: 'dbz_au_ssj' },
+            { name: 'Vegeta Blue', x: 5, z: -4, hair: 'dbz_h_ssb', top: 'dbz_t_vegeta_armor', bottom: 'dbz_b_vegeta_pants', aura: 'dbz_au_blue' },
+            { name: 'Gohan Bestia', x: 0, z: -7, hair: 'dbz_h_gohan_beast', top: 'dbz_t_piccolo_cape', bottom: 'dbz_b_piccolo_pants', aura: 'dbz_au_ui' }
+        ];
+        this.rivals = rivalSpecs.map(r => {
+            const mesh = buildAvatarMesh({
+                gender: 'male',
+                skin: '#f1c27d',
+                equipped: { hair: r.hair, top: r.top, bottom: r.bottom, aura: r.aura }
+            }, CATALOG);
+            mesh.position.set(r.x, 0.8, r.z);
+            this.scene.add(mesh);
+            return { name: r.name, mesh };
+        });
+
+        // Controles de teclado
+        window.addEventListener('keydown', e => {
+            const k = e.key.toLowerCase();
+            if (k === 'w' || e.key === 'ArrowUp') this.keys.w = true;
+            if (k === 's' || e.key === 'ArrowDown') this.keys.s = true;
+            if (k === 'a' || e.key === 'ArrowLeft') this.keys.a = true;
+            if (k === 'd' || e.key === 'ArrowRight') this.keys.d = true;
+            if (e.code === 'Space') this.jump();
+        });
+        window.addEventListener('keyup', e => {
+            const k = e.key.toLowerCase();
+            if (k === 'w' || e.key === 'ArrowUp') this.keys.w = false;
+            if (k === 's' || e.key === 'ArrowDown') this.keys.s = false;
+            if (k === 'a' || e.key === 'ArrowLeft') this.keys.a = false;
+            if (k === 'd' || e.key === 'ArrowRight') this.keys.d = false;
+        });
+
+        this.initialized = true;
+        this.rebuildPlayer();
+        this.animate();
+    },
+
+    rebuildPlayer() {
+        if (!this.scene) return;
+        const oldPos = this.player ? this.player.position.clone() : new THREE.Vector3(0, 0.8, 5);
+        if (this.player) this.scene.remove(this.player);
+        this.player = buildAvatarMesh(app.state.avatar, CATALOG);
+        this.player.position.copy(oldPos);
+        this.scene.add(this.player);
+    },
+
+    jump() {
+        this.velY = 0.28;
+        this.onGround = false;
+    },
+
+    toggleKiCharge() {
+        this.kiCharged = !this.kiCharged;
+        const el = document.getElementById('dbz-ki-status');
+        if (el) el.textContent = this.kiCharged ? '🔥 ¡KI MÁXIMO!' : 'Ki Normal';
+        app.showToast(this.kiCharged ? '🔥 ¡Has liberado tu Ki Super Saiyan!' : 'Ki estabilizado');
+    },
+
+    onResize() {
+        const wrap = document.getElementById('dbz-world-container');
+        if (!wrap || !this.renderer || !this.camera) return;
+        const w = wrap.clientWidth || 600;
+        const h = wrap.clientHeight || 460;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h);
+    },
+
+    animate() {
+        requestAnimationFrame(() => this.animate());
+        if (!this.player || !this.renderer) return;
+
+        const speed = this.kiCharged ? 0.24 : 0.14;
+        let moveX = 0, moveZ = 0;
+        if (this.keys.w) moveZ -= 1;
+        if (this.keys.s) moveZ += 1;
+        if (this.keys.a) moveX -= 1;
+        if (this.keys.d) moveX += 1;
+
+        if (moveX !== 0 || moveZ !== 0) {
+            const len = Math.hypot(moveX, moveZ);
+            moveX /= len;
+            moveZ /= len;
+            this.player.position.x = Math.max(-24, Math.min(24, this.player.position.x + moveX * speed));
+            this.player.position.z = Math.max(-24, Math.min(24, this.player.position.z + moveZ * speed));
+            this.player.rotation.y = Math.atan2(moveX, moveZ);
+        }
+
+        // Gravedad y suelo del tatami vs césped
+        const onTatami = Math.abs(this.player.position.x) <= 11 && Math.abs(this.player.position.z) <= 11;
+        const floorY = onTatami ? 0.8 : -0.2;
+
+        this.player.position.y += this.velY;
+        if (this.player.position.y > floorY) {
+            this.velY -= 0.014;
+        } else {
+            this.player.position.y = floorY;
+            this.velY = 0;
+            this.onGround = true;
+        }
+
+        // Cámara tercera persona suave
+        const targetCamX = this.player.position.x;
+        const targetCamY = this.player.position.y + 4.2;
+        const targetCamZ = this.player.position.z + 9.5;
+        this.camera.position.lerp(new THREE.Vector3(targetCamX, targetCamY, targetCamZ), 0.12);
+        this.camera.lookAt(this.player.position.x, this.player.position.y + 1.5, this.player.position.z);
+
+        // Rotar auras de rivales
+        this.rivals.forEach(r => {
+            const a = r.mesh.getObjectByName('ki_aura_mesh');
+            if (a) a.rotation.y += 0.04;
+        });
+
+        this.renderer.render(this.scene, this.camera);
+    }
+};
+
+// ==================== LÓGICA PRINCIPAL DE LA APLICACIÓN ====================
+const app = {
+    state: {
+        username: 'Invitado',
+        xp: 0,
+        gems: 150,
+        selectedMode: 'guess_song',
+        shopCategory: 'all',
+        avatar: {
+            gender: 'male',
+            skin: '#f1c27d',
+            equipped: {
+                hair: 'dbz_h_goku',
+                face: 'dbz_f_scouter_green',
+                top: 'dbz_t_goku_gi',
+                bottom: 'dbz_b_goku_pants',
+                back: 'dbz_bk_kinton',
+                aura: 'dbz_au_ssj'
+            }
+        },
+        spotifyToken: null,
+        spotifyUser: null,
+        spotifyPlaylists: [
+            { id: 'pl_hits', name: 'Top Hits España & Global 2026', query: 'Top Hits 2026 Quevedo Bad Bunny', count: 50, tag: 'OFICIAL 🔥', icon: '🔥' },
+            { id: 'pl_dbz', name: 'Dragon Ball Z & Super Openings', query: 'Dragon Ball Z Cha La Head Cha La', count: 25, tag: 'ANIME 🐉', icon: '🐉' },
+            { id: 'pl_reggaeton', name: 'Reggaetón & Urbano Latino', query: 'Reggaeton Hits Feid Karol G', count: 40, tag: 'URBANO 🎤', icon: '🎧' },
+            { id: 'pl_rock', name: 'Leyendas del Rock & Pop', query: 'Queen Michael Jackson Nirvana', count: 35, tag: 'CLÁSICOS 🎸', icon: '🎸' }
+        ]
+    },
+
+    game: {
+        tracks: [],
+        index: 0,
+        scoreXP: 0,
+        correctCount: 0,
+        answered: false,
+        audio: new Audio(),
+        nqAttempts: [],
+        rivalName: null,
+        rivalXP: 0,
+        turnPlayer: 1,
+        p1Score: 0,
+        p2Score: 0
+    },
+
+    init() {
+        try {
+            const saved = localStorage.getItem('playquiz_elneker_v5');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                this.state = { ...this.state, ...parsed };
+                if (!this.state.avatar || !this.state.avatar.equipped) {
+                    this.state.avatar = {
+                        gender: 'male',
+                        skin: '#f1c27d',
+                        equipped: { hair: 'dbz_h_goku', face: 'dbz_f_scouter_green', top: 'dbz_t_goku_gi', bottom: 'dbz_b_goku_pants', back: 'dbz_bk_kinton', aura: 'dbz_au_ssj' }
+                    };
+                }
+            }
+        } catch (e) {}
+
+        // Guardar Client ID real de Spotify
         const savedCid = localStorage.getItem('spotify_custom_client_id');
         const activeCid = (savedCid && savedCid !== 'b8b90d341d464f8da18a1a1d1f8a2204') ? savedCid : SPOTIFY_CLIENT_ID;
         localStorage.setItem('spotify_custom_client_id', activeCid);
@@ -996,4 +1707,670 @@ const RANKS = [
         if (cidInp) cidInp.value = activeCid;
         const uriEl = document.getElementById('sp-redirect-uri-text');
         if (uriEl) uriEl.textContent = window.location.origin + window.location.pathname;
-// ... existing code ... -->
+
+        // Comprobar callback OAuth PKCE de Spotify
+        this.handleSpotifyCallback();
+
+        this.updateHUD();
+        this.renderPlaylists();
+        this.renderShopItems();
+        this.renderRanksLadder();
+
+        const userInp = document.getElementById('profile-username-input');
+        if (userInp && this.state.username !== 'Invitado') userInp.value = this.state.username;
+
+        window.addEventListener('resize', () => {
+            avatar3D.onResize();
+            dbzWorld.onResize();
+        });
+    },
+
+    saveState() {
+        try {
+            localStorage.setItem('playquiz_elneker_v5', JSON.stringify(this.state));
+        } catch (e) {}
+    },
+
+    showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    },
+
+    switchView(viewName) {
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        const target = document.getElementById(`view-${viewName}`);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.classList.toggle('active', tab.dataset.tab === viewName);
+        });
+
+        if (viewName === 'avatar') {
+            setTimeout(() => avatar3D.init(), 40);
+        } else if (viewName === 'dbz') {
+            setTimeout(() => dbzWorld.init(), 40);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+
+    getRank(xp) {
+        let current = RANKS[0];
+        let next = RANKS[1] || null;
+        for (let i = 0; i < RANKS.length; i++) {
+            if (xp >= RANKS[i].minXP) {
+                current = RANKS[i];
+                next = RANKS[i + 1] || null;
+            }
+        }
+        return { current, next };
+    },
+
+    updateHUD() {
+        document.getElementById('header-user-tag').textContent = '@' + this.state.username;
+        document.getElementById('hud-gems').textContent = this.state.gems.toLocaleString();
+        document.getElementById('hud-xp').textContent = this.state.xp.toLocaleString();
+
+        const { current, next } = this.getRank(this.state.xp);
+        document.getElementById('rank-current-label').textContent = current.name;
+
+        if (next) {
+            const pct = Math.min(100, Math.max(4, ((this.state.xp - current.minXP) / (next.minXP - current.minXP)) * 100));
+            document.getElementById('xp-progress-fill').style.width = pct + '%';
+            document.getElementById('xp-progress-text').textContent = `${this.state.xp.toLocaleString()} / ${next.minXP.toLocaleString()} XP para ${next.name}`;
+        } else {
+            document.getElementById('xp-progress-fill').style.width = '100%';
+            document.getElementById('xp-progress-text').textContent = '¡Has alcanzado el rango máximo Profesional de Spotify!';
+        }
+
+        const spBtn = document.getElementById('btn-spotify-header');
+        const spTxt = document.getElementById('spotify-status-text');
+        if (this.state.spotifyToken && this.state.spotifyUser) {
+            spBtn.classList.add('connected');
+            spTxt.textContent = this.state.spotifyUser;
+        } else {
+            spBtn.classList.remove('connected');
+            spTxt.textContent = 'Spotify';
+        }
+    },
+
+    addXP(delta) {
+        const oldRank = this.getRank(this.state.xp).current.id;
+        this.state.xp = Math.max(0, this.state.xp + delta);
+        const newRankObj = this.getRank(this.state.xp).current;
+        if (newRankObj.id !== oldRank && delta > 0) {
+            const bonus = newRankObj.reward || 250;
+            this.state.gems += bonus;
+            this.showToast(`🎉 ¡Subiste a ${newRankObj.name}! +${bonus} Gemas`);
+        }
+        this.updateHUD();
+        this.saveState();
+    },
+
+    addTestXP() {
+        this.addXP(1000);
+        this.showToast('⚡ +1.000 XP añadidos para probar rangos');
+    },
+
+    selectMode(mode, el) {
+        this.state.selectedMode = mode;
+        document.querySelectorAll('.mode-tile').forEach(t => t.classList.remove('selected'));
+        if (el) el.classList.add('selected');
+        this.saveState();
+    },
+
+    // ==================== TIENDA DE 556 ACCESORIOS 3D ====================
+    setShopCategory(cat, btn) {
+        this.state.shopCategory = cat;
+        document.querySelectorAll('#shop-cat-tabs .cat-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        this.renderShopItems();
+    },
+
+    renderShopItems() {
+        const grid = document.getElementById('shop-items-grid');
+        if (!grid) return;
+        const q = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
+        const cat = this.state.shopCategory;
+
+        const filtered = CATALOG.filter(item => {
+            const matchCat = cat === 'all' || (cat === 'dbz' ? item.theme === 'dbz' : item.cat === cat);
+            const matchQ = !q || item.name.toLowerCase().includes(q) || item.theme.includes(q);
+            return matchCat && matchQ;
+        });
+
+        const eqCount = Object.values(this.state.avatar.equipped).filter(Boolean).length;
+        const countEl = document.getElementById('equipped-count-label');
+        if (countEl) countEl.textContent = eqCount;
+
+        grid.innerHTML = filtered.slice(0, 180).map(item => {
+            const isEq = this.state.avatar.equipped[item.cat] === item.id;
+            return `
+                <div class="shop-item ${item.theme === 'dbz' ? 'dbz-item' : ''} ${isEq ? 'equipped' : ''}"
+                     onclick="app.equipItem('${item.id}')">
+                    <div>
+                        <div class="item-swatch" style="background:${item.color};">${item.icon}</div>
+                        <div style="font-size:11.5px;font-weight:800;line-height:1.25;">${item.name}</div>
+                    </div>
+                    <div style="margin-top:6px;font-size:10.5px;font-weight:800;color:${isEq ? 'var(--neon-green)' : 'var(--neon-cyan)'};">
+                        ${isEq ? '✓ Equipado' : (item.price === 0 ? 'GRATIS' : '💎 ' + item.price)}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    },
+
+    equipItem(itemId) {
+        const item = CATALOG.find(i => i.id === itemId);
+        if (!item) return;
+        const current = this.state.avatar.equipped[item.cat];
+        if (current === item.id) {
+            delete this.state.avatar.equipped[item.cat];
+        } else {
+            this.state.avatar.equipped[item.cat] = item.id;
+        }
+        this.saveState();
+        this.renderShopItems();
+        avatar3D.rebuild();
+    },
+
+    setGender(g) {
+        this.state.avatar.gender = g;
+        this.saveState();
+        avatar3D.rebuild();
+    },
+
+    saveAvatarGlobal() {
+        this.saveState();
+        avatar3D.rebuild();
+        this.showToast('✅ ¡Avatar 3D guardado y listo para el Torneo!');
+    },
+
+    // ==================== SPOTIFY OAUTH PKCE Y PLAYLISTS ====================
+    openSpotifyModal() {
+        document.getElementById('spotify-modal').classList.add('open');
+    },
+
+    closeSpotifyModal() {
+        document.getElementById('spotify-modal').classList.remove('open');
+    },
+
+    openGemsModal() {
+        document.getElementById('gems-modal').classList.add('open');
+    },
+
+    closeGemsModal() {
+        document.getElementById('gems-modal').classList.remove('open');
+    },
+
+    saveSpotifyClientId() {
+        const val = (document.getElementById('sp-client-id-input')?.value || '').trim();
+        if (val) {
+            localStorage.setItem('spotify_custom_client_id', val);
+            this.showToast('✅ Client ID guardado');
+        }
+    },
+
+    copyRedirectUri() {
+        const uri = window.location.origin + window.location.pathname;
+        const inp = document.createElement('input');
+        inp.value = uri;
+        document.body.appendChild(inp);
+        inp.select();
+        document.execCommand('copy');
+        document.body.removeChild(inp);
+        this.showToast('📋 Redirect URI copiada al portapapeles');
+    },
+
+    async startSpotifyOAuth() {
+        const clientId = (document.getElementById('sp-client-id-input')?.value || SPOTIFY_CLIENT_ID).trim();
+        const redirectUri = window.location.origin + window.location.pathname;
+        const verifier = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => ('0' + b.toString(16)).slice(-2)).join('');
+        localStorage.setItem('sp_pkce_verifier', verifier);
+
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+        const challenge = btoa(String.fromCharCode(...new Uint8Array(digest)))
+            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+        const scopes = 'playlist-read-private playlist-read-collaborative user-library-read user-read-email';
+        const authUrl = `https://accounts.spotify.com/authorize?client_id=${encodeURIComponent(clientId)}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scopes)}&code_challenge_method=S256&code_challenge=${challenge}`;
+
+        // Si estamos dentro de un iframe, abrir popup oficial que devuelve el código; si estamos en pestaña principal, redirigir directo
+        if (window.self !== window.top) {
+            window.open(authUrl, 'spotify_login', 'width=500,height=720');
+            this.showToast('💚 Completa el inicio de sesión en la ventana oficial de Spotify');
+        } else {
+            window.location.href = authUrl;
+        }
+    },
+
+    async handleSpotifyCallback() {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        if (!code) return;
+
+        window.history.replaceState({}, document.title, window.location.pathname);
+        const verifier = localStorage.getItem('sp_pkce_verifier');
+        const clientId = localStorage.getItem('spotify_custom_client_id') || SPOTIFY_CLIENT_ID;
+        const redirectUri = window.location.origin + window.location.pathname;
+
+        try {
+            const res = await fetch('https://accounts.spotify.com/api/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    client_id: clientId,
+                    grant_type: 'authorization_code',
+                    code,
+                    redirect_uri: redirectUri,
+                    code_verifier: verifier
+                })
+            });
+            const data = await res.json();
+            if (data.access_token) {
+                this.state.spotifyToken = data.access_token;
+                await this.fetchUserSpotifyData();
+                this.closeSpotifyModal();
+                this.showToast('💚 ¡Cuenta de Spotify vinculada con éxito!');
+                if (window.opener) {
+                    window.opener.location.reload();
+                    window.close();
+                }
+            }
+        } catch (e) {
+            this.showToast('⚠️ Error al intercambiar el código de Spotify');
+        }
+    },
+
+    async fetchUserSpotifyData() {
+        if (!this.state.spotifyToken) return;
+        try {
+            const headers = { Authorization: `Bearer ${this.state.spotifyToken}` };
+            const meRes = await fetch('https://api.spotify.com/v1/me', { headers });
+            if (meRes.ok) {
+                const me = await meRes.json();
+                this.state.spotifyUser = me.display_name || me.id;
+            }
+            const plRes = await fetch('https://api.spotify.com/v1/me/playlists?limit=20', { headers });
+            if (plRes.ok) {
+                const plData = await plRes.json();
+                const realLists = (plData.items || []).map(p => ({
+                    id: p.id,
+                    spotifyId: p.id,
+                    name: p.name,
+                    query: p.name,
+                    count: p.tracks?.total || 20,
+                    tag: 'TU PLAYLIST 💚',
+                    image: p.images?.[0]?.url || ''
+                }));
+                this.state.spotifyPlaylists = [
+                    { id: 'liked_songs', name: 'Tus Me Gusta ❤️', query: 'Top Hits Favoritos', count: 50, tag: 'FAVORITAS', icon: '❤️' },
+                    ...realLists
+                ];
+            }
+            this.updateHUD();
+            this.renderPlaylists();
+            this.saveState();
+        } catch (e) {}
+    },
+
+    renderPlaylists() {
+        const grid = document.getElementById('spotify-playlists-grid');
+        if (!grid) return;
+        grid.innerHTML = this.state.spotifyPlaylists.map(pl => `
+            <div class="pl-card" onclick="app.playPlaylist('${pl.id}')">
+                ${pl.image
+                    ? `<img class="pl-art" src="${pl.image}" alt="">`
+                    : `<div class="pl-art">${pl.icon || '🎵'}</div>`}
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:10px;font-weight:900;color:var(--neon-green);">${pl.tag || 'PLAYLIST'}</div>
+                    <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pl.name}</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);">${pl.count} canciones · Pulsar para jugar</div>
+                </div>
+            </div>
+        `).join('');
+    },
+
+    playDirectSpotifyInput() {
+        const raw = (document.getElementById('sp-direct-link-input')?.value || '').trim();
+        if (!raw) return this.showToast('Escribe el nombre o enlace de una playlist');
+        this.closeSpotifyModal();
+        this.quickPlay(raw, 'Playlist Importada');
+    },
+
+    // ==================== MOTOR MUSICAL Y PARTIDA ====================
+    async fetchTracksJSONP(query) {
+        return new Promise((resolve) => {
+            const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+            const script = document.createElement('script');
+            window[cbName] = (data) => {
+                delete window[cbName];
+                script.remove();
+                const list = (data.results || [])
+                    .filter(r => r.previewUrl && r.trackName && r.artistName)
+                    .map(r => ({
+                        id: r.trackId,
+                        title: r.trackName,
+                        artist: r.artistName,
+                        album: r.collectionName || 'Single Oficial',
+                        year: r.releaseDate ? r.releaseDate.slice(0, 4) : '2024',
+                        cover: (r.artworkUrl100 || '').replace('100x100', '400x400'),
+                        preview: r.previewUrl
+                    }));
+                resolve(list);
+            };
+            script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=25&callback=${cbName}`;
+            script.onerror = () => resolve([]);
+            document.body.appendChild(script);
+        });
+    },
+
+    async searchAndPlay() {
+        const q = (document.getElementById('main-search-input')?.value || '').trim();
+        if (!q) return this.showToast('Escribe un artista o canción para buscar');
+        await this.quickPlay(q, q);
+    },
+
+    async playPlaylist(plId) {
+        const pl = this.state.spotifyPlaylists.find(p => p.id === plId);
+        if (!pl) return;
+        await this.quickPlay(pl.query || pl.name, pl.name);
+    },
+
+    async quickPlay(query, titleLabel, rivalInfo = null) {
+        this.showToast(`🎵 Cargando canciones de "${titleLabel}"...`);
+        let tracks = await this.fetchTracksJSONP(query);
+        if (tracks.length < 4) {
+            const extra = await this.fetchTracksJSONP('Top Hits Pop Latino');
+            tracks = [...tracks, ...extra];
+        }
+        if (tracks.length < 4) {
+            return this.showToast('⚠️ No se encontraron suficientes canciones con audio');
+        }
+
+        const totalRounds = this.state.selectedMode === 'marathon' ? 20 : 8;
+        this.game.tracks = tracks.sort(() => Math.random() - 0.5).slice(0, totalRounds);
+        this.game.index = 0;
+        this.game.scoreXP = 0;
+        this.game.correctCount = 0;
+        this.game.nqAttempts = [];
+        this.game.rivalName = rivalInfo?.name || (this.state.selectedMode === 'xp_steal' ? 'RivalSombra_99' : null);
+        this.game.rivalXP = rivalInfo?.xp || 650;
+        this.game.turnPlayer = 1;
+        this.game.p1Score = 0;
+        this.game.p2Score = 0;
+
+        this.switchView('game');
+        this.loadRound();
+    },
+
+    loadRound() {
+        const track = this.game.tracks[this.game.index];
+        if (!track) return this.finishSession();
+
+        this.game.answered = false;
+        this.game.nqAttempts = [];
+
+        const total = this.game.tracks.length;
+        const mode = this.state.selectedMode;
+        document.getElementById('arena-round-badge').textContent = `Ronda ${this.game.index + 1} / ${total}`;
+        document.getElementById('arena-score-badge').textContent = `${this.game.scoreXP} XP`;
+        document.getElementById('arena-next-banner').style.display = 'none';
+
+        const disc = document.getElementById('arena-disc');
+        const cover = document.getElementById('arena-cover');
+        cover.src = track.cover || 'https://placehold.co/300x300/18202e/00f5d4?text=Music';
+        disc.classList.add('blurred');
+
+        let bannerTxt = `MODO: ${mode.toUpperCase()}`;
+        if (this.game.rivalName) bannerTxt += ` · ⚔️ VS ${this.game.rivalName} (Bolsa: ${this.game.rivalXP} XP)`;
+        if (mode === 'party_2p') bannerTxt = `🎮 TURNO DEL JUGADOR ${this.game.turnPlayer} (J1: ${this.game.p1Score} | J2: ${this.game.p2Score})`;
+        document.getElementById('arena-mode-banner').textContent = bannerTxt;
+
+        const qTitle = document.getElementById('arena-question-title');
+        if (mode === 'guess_artist') qTitle.textContent = '¿Qué artista canta esta canción?';
+        else if (mode === 'guess_album') qTitle.textContent = '¿A qué álbum pertenece este tema?';
+        else if (mode === 'guess_year') qTitle.textContent = '¿En qué año se lanzó esta canción?';
+        else if (mode === 'cover_blur') qTitle.textContent = 'Adivina la canción por su portada oculta';
+        else qTitle.textContent = '¿Qué canción está sonando?';
+
+        // Reproducir audio (excepto en Portada Oculta)
+        this.game.audio.pause();
+        if (mode !== 'cover_blur' && track.preview) {
+            this.game.audio.src = track.preview;
+            this.game.audio.currentTime = 0;
+            this.game.audio.play().catch(() => {});
+            if (mode === 'intro_1s') {
+                setTimeout(() => { if (!this.game.answered) this.game.audio.pause(); }, 2200);
+            }
+        }
+
+        const optWrap = document.getElementById('arena-options-wrap');
+        const nqWrap = document.getElementById('arena-necker-wrap');
+
+        if (mode === 'neckerquiz') {
+            optWrap.style.display = 'none';
+            nqWrap.style.display = 'block';
+            document.getElementById('nq-attempts-list').innerHTML = '';
+            const inp = document.getElementById('nq-text-input');
+            inp.value = '';
+            inp.focus();
+        } else {
+            nqWrap.style.display = 'none';
+            optWrap.style.display = 'block';
+            const choices = this.buildChoices(track, mode);
+            optWrap.innerHTML = choices.map((c, idx) => `
+                <button type="button" class="opt-choice" data-correct="${c.isCorrect ? '1' : '0'}" onclick="app.handleAnswer(${c.isCorrect}, this)">
+                    <div>
+                        <div style="font-weight:800;font-size:14.5px;">${c.main}</div>
+                        ${c.sub ? `<div style="font-size:11.5px;color:var(--text-muted);">${c.sub}</div>` : ''}
+                    </div>
+                    <span style="font-size:12px;color:var(--text-muted);">#${idx + 1}</span>
+                </button>
+            `).join('');
+        }
+    },
+
+    buildChoices(correctTrack, mode) {
+        const pool = this.game.tracks.filter(t => t.id !== correctTrack.id);
+        const distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+
+        if (mode === 'guess_year') {
+            const yr = parseInt(correctTrack.year, 10) || 2023;
+            const years = [yr, yr - 1, yr + 1, yr - 3].map(y => ({
+                main: String(y),
+                sub: 'Año de lanzamiento',
+                isCorrect: y === yr
+            }));
+            return years.sort(() => Math.random() - 0.5);
+        }
+
+        const makeItem = (t, isCorrect) => {
+            if (mode === 'guess_artist') return { main: t.artist, sub: 'Artista / Banda', isCorrect };
+            if (mode === 'guess_album') return { main: t.album, sub: t.artist, isCorrect };
+            return { main: t.title, sub: t.artist, isCorrect };
+        };
+
+        return [
+            makeItem(correctTrack, true),
+            ...distractors.map(d => makeItem(d, false))
+        ].sort(() => Math.random() - 0.5);
+    },
+
+    replayAudio() {
+        if (this.game.audio.src) {
+            this.game.audio.currentTime = 0;
+            this.game.audio.play().catch(() => {});
+        }
+    },
+
+    submitNeckerGuess() {
+        if (this.game.answered) return;
+        const track = this.game.tracks[this.game.index];
+        const inp = document.getElementById('nq-text-input');
+        const guess = (inp.value || '').trim();
+        if (!guess) return;
+
+        const clean = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        const target = clean(track.title);
+        const attempt = clean(guess);
+
+        const isHit = target.includes(attempt) && attempt.length >= Math.min(4, target.length);
+        this.game.nqAttempts.push({ text: guess, hit: isHit });
+        inp.value = '';
+
+        const list = document.getElementById('nq-attempts-list');
+        list.innerHTML = this.game.nqAttempts.map((a, i) => `
+            <div style="padding:8px 12px;border-radius:10px;margin-bottom:5px;font-weight:800;font-size:13px;
+                        background:${a.hit ? 'rgba(30,215,96,0.2)' : 'rgba(255,42,133,0.18)'};
+                        border:1px solid ${a.hit ? 'var(--neon-green)' : 'var(--neon-pink)'};">
+                Intento ${i + 1}/5: ${a.text} ${a.hit ? '🟩 ¡EXACTO!' : '🟥 No coincide'}
+            </div>
+        `).join('');
+
+        if (isHit) {
+            this.handleAnswer(true, null);
+        } else if (this.game.nqAttempts.length >= 5) {
+            this.handleAnswer(false, null);
+        }
+    },
+
+    handleAnswer(isCorrect, btnEl) {
+        if (this.game.answered) return;
+        this.game.answered = true;
+
+        const track = this.game.tracks[this.game.index];
+        const mode = this.state.selectedMode;
+        document.getElementById('arena-disc').classList.remove('blurred');
+
+        document.querySelectorAll('.opt-choice').forEach(b => {
+            if (b.dataset.correct === '1') b.classList.add('correct');
+            else if (b === btnEl && !isCorrect) b.classList.add('wrong');
+        });
+
+        let xpGain = 0;
+        if (isCorrect) {
+            xpGain = mode === 'intro_1s' ? 280 : 150;
+            this.game.scoreXP += xpGain;
+            this.game.correctCount++;
+            this.state.gems += 15;
+            this.addXP(xpGain);
+            if (mode === 'party_2p') {
+                if (this.game.turnPlayer === 1) this.game.p1Score++;
+                else this.game.p2Score++;
+            }
+        } else {
+            xpGain = -50;
+            this.addXP(-50);
+        }
+
+        if (mode === 'party_2p') {
+            this.game.turnPlayer = this.game.turnPlayer === 1 ? 2 : 1;
+        }
+
+        const heading = document.getElementById('arena-result-heading');
+        const songSub = document.getElementById('arena-result-song');
+        const nextBtn = document.getElementById('arena-next-btn');
+        const banner = document.getElementById('arena-next-banner');
+
+        if (isCorrect) {
+            heading.style.color = 'var(--neon-green)';
+            heading.textContent = `✅ ¡Correcto! +${xpGain} XP y +15 Gemas`;
+        } else {
+            heading.style.color = 'var(--neon-pink)';
+            heading.textContent = mode === 'sudden_death'
+                ? '💀 ¡Fallo en Muerte Súbita! Fin de partida'
+                : '❌ Fallaste (-50 XP)';
+        }
+
+        songSub.textContent = `🎵 ${track.title} — ${track.artist} (${track.year})`;
+        const isLast = (this.game.index >= this.game.tracks.length - 1) || (mode === 'sudden_death' && !isCorrect);
+        nextBtn.textContent = isLast ? 'Ver Resultados Finales 🏆' : 'Siguiente Canción →';
+
+        banner.style.display = 'block';
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    },
+
+    nextRound() {
+        const mode = this.state.selectedMode;
+        const failedSuddenDeath = mode === 'sudden_death' && !document.getElementById('arena-result-heading').textContent.includes('Correcto');
+        if (failedSuddenDeath || this.game.index >= this.game.tracks.length - 1) {
+            return this.finishSession();
+        }
+        this.game.index++;
+        this.loadRound();
+    },
+
+    finishSession() {
+        this.game.audio.pause();
+        const mode = this.state.selectedMode;
+        let summary = `Partida terminada: ${this.game.correctCount}/${this.game.tracks.length} aciertos · +${this.game.scoreXP} XP`;
+
+        if (mode === 'xp_steal' && this.game.rivalName) {
+            if (this.game.correctCount >= Math.ceil(this.game.tracks.length / 2)) {
+                this.addXP(this.game.rivalXP);
+                summary = `🦹 ¡ATRACO COMPLETADO! Le robaste ${this.game.rivalXP} XP a ${this.game.rivalName}`;
+            } else {
+                summary = `💀 ${this.game.rivalName} defendió su XP. ¡Inténtalo de nuevo!`;
+            }
+        } else if (mode === 'party_2p') {
+            summary = `🎮 Resultado Duelo Local · Jugador 1: ${this.game.p1Score} vs Jugador 2: ${this.game.p2Score}`;
+        }
+
+        this.showToast(summary);
+        this.switchView('home');
+    },
+
+    exitGame() {
+        this.game.audio.pause();
+        this.switchView('home');
+    },
+
+    // ==================== RANGOS Y RETOS CON AMIGOS ====================
+    renderRanksLadder() {
+        const el = document.getElementById('ranks-ladder-list');
+        if (!el) return;
+        el.innerHTML = RANKS.map(r => {
+            const unlocked = this.state.xp >= r.minXP;
+            return `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:13px;margin-bottom:7px;
+                            background:${unlocked ? 'rgba(30,215,96,0.12)' : 'rgba(255,255,255,0.04)'};
+                            border:1px solid ${unlocked ? 'var(--neon-green)' : 'var(--border-subtle)'};">
+                    <div style="font-weight:800;font-size:14px;">${r.name}</div>
+                    <div style="font-size:12px;color:${unlocked ? 'var(--neon-green)' : 'var(--text-muted)'};">
+                        ${unlocked ? '✓ Desbloqueado' : r.minXP.toLocaleString() + ' XP'}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    },
+
+    saveProfileName() {
+        const val = (document.getElementById('profile-username-input')?.value || '').trim().replace(/^@/, '');
+        if (!val) return this.showToast('Escribe un nombre de usuario válido');
+        this.state.username = val;
+        this.updateHUD();
+        this.saveState();
+        this.showToast(`✅ Usuario guardado como @${val}`);
+    },
+
+    challengeFriendByUsername() {
+        const friend = (document.getElementById('friend-username-input')?.value || '').trim().replace(/^@/, '');
+        if (!friend) return this.showToast('Escribe el nombre de usuario de tu amigo');
+        this.state.selectedMode = 'xp_steal';
+        this.quickPlay('Top Hits 2026', `Duelo contra @${friend}`, { name: '@' + friend, xp: 850 });
+    },
+
+    challengeDbzRival() {
+        this.state.selectedMode = 'xp_steal';
+        this.quickPlay('Dragon Ball Z openings anime', 'Torneo Tenkaichi Budokai', { name: 'Goku SSJ', xp: 1000 });
+    }
+};
+
+window.addEventListener('DOMContentLoaded', () => app.init());
+</script>
+</body>
+</html>
