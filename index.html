@@ -161,7 +161,7 @@
 
         <!-- Badge de Estado -->
         <span id="mode-badge" class="hidden lg:inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-spotify-subtle border border-white/10">
-          Modo Demo
+          Acceso Público
         </span>
 
         <!-- Perfil de usuario conectado -->
@@ -200,36 +200,36 @@
         <div class="relative max-w-2xl space-y-5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-spotify-green/10 border border-spotify-green/25 text-spotify-green text-xs font-bold">
             <i class="fa-solid fa-wave-square"></i>
-            <span>6 Modos · Audio Real · Multijugador · Rachas</span>
+            <span>6 Modos · Buscador Infinito · Multijugador</span>
           </div>
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
             Pon a prueba tu oído con <span class="bg-gradient-to-r from-spotify-green to-emerald-300 bg-clip-text text-transparent">tu música real</span>
           </h1>
           <p class="text-spotify-subtle text-sm sm:text-base leading-relaxed">
-            Reconoce las canciones originales con voz y sonido real. Juega en solitario con <strong class="text-white">Tus Me Gusta ❤️</strong>, explora tus playlists o reta a tus amigos en una partida multijugador por turnos.
+            Busca <strong class="text-white">cualquier artista, género o canción</strong> para jugar gratis al instante sin cuenta, o conecta tu Spotify para jugar con <strong class="text-white">Tus Me Gusta ❤️</strong>.
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-3">
-            <button onclick="app.openSpotifyModal()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-lg shadow-spotify-green/25 hover:shadow-spotify-green/40 active:scale-95 inline-flex items-center gap-2">
-              <i class="fa-brands fa-spotify text-base"></i> Vincular Spotify
+            <button onclick="app.startSpotifyAuth()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-lg shadow-spotify-green/25 hover:shadow-spotify-green/40 active:scale-95 inline-flex items-center gap-2">
+              <i class="fa-brands fa-spotify text-base"></i> Conectar Spotify en 1 Clic
             </button>
             <button onclick="app.openFriendsModal()" class="bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-purple-200 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all inline-flex items-center gap-2">
               <i class="fa-solid fa-users"></i> Jugar con Amigos
             </button>
-            <a href="#estadisticas" class="hidden sm:inline-flex bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-semibold text-sm px-5 py-3 rounded-full transition-all items-center gap-2">
-              <i class="fa-solid fa-chart-simple text-spotify-green"></i> Estadísticas
+            <a href="#estadisticas" class="bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-all inline-flex items-center gap-2">
+              <i class="fa-solid fa-chart-simple text-spotify-green"></i> Mis Estadísticas
             </a>
           </div>
         </div>
       </div>
 
-      <!-- PASO 1: ELEGIR MODO DE JUEGO -->
-      <div id="seccion-modos" class="space-y-4 scroll-mt-20">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <!-- PASO 1: SELECCIONAR MODO DE JUEGO -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between gap-2">
           <div>
             <span class="text-[11px] font-extrabold uppercase tracking-widest text-spotify-green">Paso 01</span>
-            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Elige el modo de Play Quiz</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Elige tu modo de juego</h2>
           </div>
-          <span id="selected-mode-pill" class="self-start sm:self-auto text-xs font-bold px-3.5 py-1.5 rounded-full bg-spotify-green/15 text-spotify-green border border-spotify-green/30">
+          <span id="selected-mode-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-spotify-green/15 text-spotify-green border border-spotify-green/30">
             Modo: Adivina la Canción
           </span>
         </div>
@@ -239,19 +239,19 @@
         </div>
       </div>
 
-      <!-- PASO 2: ELEGIR PLAYLIST O TUS ME GUSTA + BUSCADOR CÓMODO -->
+      <!-- PASO 2: ELEGIR PLAYLIST O BUSCAR CUALQUIER ARTISTA/GÉNERO EN VIVO -->
       <div id="seccion-playlists" class="space-y-4 scroll-mt-20">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-spotify-green">Paso 02</span>
-            <h2 id="playlists-section-title" class="text-xl sm:text-2xl font-extrabold mt-0.5">Elige una fuente musical para jugar</h2>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-spotify-green">Paso 02 · Sin límites de usuarios</span>
+            <h2 id="playlists-section-title" class="text-xl sm:text-2xl font-extrabold mt-0.5">Busca cualquier artista o elige una lista</h2>
           </div>
 
-          <!-- Buscador rápido de playlists y filtros -->
+          <!-- Filtro rápido de listas guardadas -->
           <div class="flex items-center gap-2 w-full md:w-auto">
-            <div class="relative flex-1 md:w-64">
-              <i class="fa-solid fa-magnifying-glass text-spotify-subtle text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="playlist-search-input" type="text" oninput="app.filterPlaylists(this.value)" placeholder="Buscar playlist o lista..." class="w-full bg-spotify-dark border border-white/10 focus:border-spotify-green rounded-full pl-9 pr-4 py-2 text-xs text-white outline-none transition-colors" />
+            <div class="relative flex-1 md:w-60">
+              <i class="fa-solid fa-filter text-spotify-subtle text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="playlist-search-input" type="text" oninput="app.filterPlaylists(this.value)" placeholder="Filtrar mis listas..." class="w-full bg-spotify-dark border border-white/10 focus:border-spotify-green rounded-full pl-9 pr-4 py-2 text-xs text-white outline-none transition-colors" />
             </div>
             <button onclick="app.playRandomPlaylist()" title="Elegir playlist aleatoria" class="bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-white text-xs font-bold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 transition-colors">
               <i class="fa-solid fa-shuffle text-spotify-green"></i>
@@ -260,10 +260,34 @@
           </div>
         </div>
 
+        <!-- BUSCADOR EN VIVO DE ARTISTAS, CANCIONES Y GÉNEROS (PÚBLICO PARA TODO EL MUNDO) -->
+        <div class="bg-gradient-to-r from-spotify-dark via-neutral-900/90 to-spotify-dark border border-spotify-green/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+          <form onsubmit="app.searchPublicMusic(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i class="fa-solid fa-magnifying-glass text-spotify-green text-sm absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input id="global-music-search" type="text" placeholder="Escribe un artista, grupo o estilo (ej: Quevedo, Bad Bunny, Queen, Anime...)" class="w-full bg-black/60 border border-white/15 focus:border-spotify-green rounded-full pl-11 pr-4 py-3 text-xs sm:text-sm text-white outline-none transition-colors" />
+            </div>
+            <button id="btn-global-search" type="submit" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition-transform active:scale-95 inline-flex items-center justify-center gap-2 shrink-0">
+              <i class="fa-solid fa-play"></i> Generar Partida
+            </button>
+          </form>
+
+          <!-- Sugerencias rápidas en 1 toque -->
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="text-spotify-subtle font-semibold mr-1">Tendencias:</span>
+            <button type="button" onclick="app.quickSearchTopic('Quevedo')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Quevedo</button>
+            <button type="button" onclick="app.quickSearchTopic('Bad Bunny')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Bad Bunny</button>
+            <button type="button" onclick="app.quickSearchTopic('Taylor Swift')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Taylor Swift</button>
+            <button type="button" onclick="app.quickSearchTopic('Rosalía')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Rosalía</button>
+            <button type="button" onclick="app.quickSearchTopic('Queen')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Queen</button>
+            <button type="button" onclick="app.quickSearchTopic('Reggaeton Hits')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Reggaeton</button>
+          </div>
+        </div>
+
         <div class="flex items-center justify-between text-xs text-spotify-subtle">
           <span id="audio-source-info" class="flex items-center gap-1.5">
             <i class="fa-solid fa-circle-check text-spotify-green"></i>
-            <span>Buscador automático de audio real activado (música y voz original)</span>
+            <span>Audio real con voz original activado · Disponible para todo el público</span>
           </span>
         </div>
 
@@ -620,8 +644,8 @@
             <i class="fa-brands fa-spotify"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-lg text-white">Conectar tu Spotify</h3>
-            <p class="text-xs text-spotify-subtle">Juega con Tus Me Gusta ❤️ y tus playlists reales</p>
+            <h3 class="font-extrabold text-lg text-white">Conectar con Spotify</h3>
+            <p class="text-xs text-spotify-subtle">Carga Tus Me Gusta ❤️ y tus playlists privadas al instante</p>
           </div>
         </div>
         <button onclick="app.closeSpotifyModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
@@ -629,31 +653,37 @@
         </button>
       </div>
 
-      <div class="bg-black/45 border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs text-spotify-subtle leading-relaxed">
-        <p class="font-bold text-white">¿Cómo obtener tu Client ID gratis en 1 minuto?</p>
-        <ol class="list-decimal list-inside space-y-1">
-          <li>Entra en <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener" class="text-spotify-green underline">Spotify Developer Dashboard</a> y pulsa <strong>Create app</strong>.</li>
-          <li>En <strong>Redirect URIs</strong> añade exactamente esta dirección:</li>
-        </ol>
-        <div class="flex items-center justify-between gap-2 bg-black/70 border border-white/10 px-3 py-2 rounded-xl">
-          <code id="redirect-uri-display" class="text-[11px] text-spotify-green truncate"></code>
-          <button onclick="app.copyRedirectUri()" class="text-[11px] font-bold bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg shrink-0">
-            Copiar
-          </button>
-        </div>
+      <div class="bg-black/45 border border-white/10 rounded-2xl p-4 space-y-2 text-xs text-spotify-subtle leading-relaxed">
+        <p class="font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-check text-spotify-green"></i> Aplicación vinculada automáticamente
+        </p>
+        <p>
+          Pulsa el botón verde de abajo para autorizar tu cuenta de Spotify en 1 clic. Si aún no tienes cuenta conectada o no estás en la lista de invitados, puedes usar el <strong class="text-white">Buscador Global</strong> de la portada sin límites.
+        </p>
       </div>
 
-      <div class="space-y-2">
-        <label for="spotify-client-id-input" class="block text-xs font-bold text-white">Tu Spotify Client ID</label>
-        <input id="spotify-client-id-input" type="text" placeholder="Ej: 4b9c8d2a1e5f..." class="w-full bg-black/50 border border-white/15 focus:border-spotify-green rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors" />
-      </div>
+      <details class="bg-black/30 border border-white/10 rounded-2xl p-3.5 text-xs text-spotify-subtle">
+        <summary class="cursor-pointer font-bold text-white/80 hover:text-white">Configuración avanzada (Client ID y Redirect URI)</summary>
+        <div class="space-y-2.5 pt-3">
+          <div class="flex items-center justify-between gap-2 bg-black/70 border border-white/10 px-3 py-2 rounded-xl">
+            <code id="redirect-uri-display" class="text-[11px] text-spotify-green truncate"></code>
+            <button type="button" onclick="app.copyRedirectUri()" class="text-[11px] font-bold bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg shrink-0">
+              Copiar
+            </button>
+          </div>
+          <div>
+            <label for="spotify-client-id-input" class="block text-[11px] font-bold text-white mb-1">Spotify Client ID</label>
+            <input id="spotify-client-id-input" type="text" value="1f350bd0570840488f7b4a8fc166a6dc" class="w-full bg-black/50 border border-white/15 focus:border-spotify-green rounded-xl px-3.5 py-2 text-xs text-white outline-none transition-colors" />
+          </div>
+        </div>
+      </details>
 
       <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
         <button onclick="app.startSpotifyAuth()" class="flex-1 bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold py-3 rounded-full text-sm transition-transform active:scale-95 flex items-center justify-center gap-2">
           <i class="fa-brands fa-spotify"></i> Iniciar sesión con Spotify
         </button>
         <button onclick="app.closeSpotifyModal()" class="bg-white/10 hover:bg-white/15 text-white font-bold py-3 px-5 rounded-full text-sm">
-          Seguir en Demo
+          Usar Buscador Gratis
         </button>
       </div>
     </div>
@@ -693,8 +723,8 @@
         </div>
 
         <div class="bg-black/45 p-4 rounded-2xl border border-white/10 space-y-1.5">
-          <h4 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-rocket text-purple-400"></i> 3. Pasar a Producción (Extended Quota Mode)</h4>
-          <p class="text-xs">Por defecto, Spotify limita tu App a 25 usuarios invitados en el Dashboard. Para abrir tu web al público masivo y monetizar con anuncios, solicita <strong>Extended Quota Mode</strong> en Spotify Developer adjuntando tu Política de Privacidad.</p>
+          <h4 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-rocket text-purple-400"></i> 3. Acceso Público Global sin límites</h4>
+          <p class="text-xs">El buscador integrado permite a cualquier usuario del mundo jugar al instante con millones de canciones oficiales sin necesidad de iniciar sesión, mientras que el acceso con cuenta de Spotify está disponible para ti y tus amigos invitados.</p>
         </div>
       </div>
 
@@ -783,11 +813,11 @@
         </button>
       </div>
 
-      <!-- Opción B: Compartir enlace con amigos que tengan Spotify -->
+      <!-- Opción B: Compartir enlace con amigos -->
       <div class="bg-black/45 border border-white/10 rounded-2xl p-4 space-y-2.5">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-spotify-green">2. Retar a distancia (Con su cuenta de Spotify)</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-spotify-green">2. Retar a distancia (Por enlace)</h4>
         <p class="text-xs text-spotify-subtle leading-relaxed">
-          Envía el enlace de tu sala a tus amigos para que conecten su propia cuenta de Spotify, jueguen con sus playlists y comparéis vuestras puntuaciones.
+          Envía el enlace de tu sala a tus amigos para que entren desde su móvil, busquen su artista favorito y comparéis vuestras puntuaciones.
         </p>
         <button onclick="app.copyInviteLink()" class="w-full bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 rounded-full text-xs flex items-center justify-center gap-2">
           <i class="fa-solid fa-link text-spotify-green"></i> Copiar enlace de invitación para amigos
@@ -803,11 +833,10 @@
   <script>
     /**
      * Motor de Audio Real Automático:
-     * 1) Si la canción ya trae previewUrl oficial de Spotify, lo reproduce directamente.
-     * 2) Si no tiene previewUrl (o estamos en Modo Demo), consulta automáticamente en milisegundos
-     *    la API pública de iTunes / Apple Music para obtener el fragmento MP3 oficial de 30s
-     *    con la voz y música original real de la canción.
-     * 3) Solo usa el sintetizador Web Audio API en el modo "Reto Synth 8-Bit" o si no hay internet.
+     * 1) Si la canción ya trae previewUrl oficial de Spotify o de búsqueda pública, lo reproduce directamente.
+     * 2) Si no tiene previewUrl, consulta automáticamente la API pública de iTunes / Apple Music
+     *    para obtener el fragmento MP3 oficial de 30s con la voz y música original real.
+     * 3) Solo usa el sintetizador Web Audio API en el modo "Reto Synth 8-Bit" o sin conexión.
      */
     class SoundEngine {
       constructor() {
@@ -830,6 +859,48 @@
           if (icon) icon.className = 'fa-solid fa-play';
           if (text) text.textContent = 'Reproducir audio';
         };
+      }
+
+      itunesJsonpSearch(term, entity = 'song', limit = 25) {
+        return new Promise((resolve) => {
+          const cbName = `__itunesCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+          const script = document.createElement('script');
+          let finished = false;
+
+          const cleanup = () => {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          };
+
+          const timer = setTimeout(() => {
+            if (!finished) {
+              finished = true;
+              cleanup();
+              resolve(null);
+            }
+          }, 8000);
+
+          window[cbName] = (data) => {
+            if (!finished) {
+              finished = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve(data);
+            }
+          };
+
+          script.onerror = () => {
+            if (!finished) {
+              finished = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve(null);
+            }
+          };
+
+          script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=${entity}&limit=${limit}&callback=${cbName}`;
+          document.body.appendChild(script);
+        });
       }
 
       setVolume(val) {
@@ -868,10 +939,7 @@
           return this.videoCache.get(cacheKey);
         }
         try {
-          const query = encodeURIComponent(`${track.title} ${track.artist}`);
-          const res = await fetch(`https://itunes.apple.com/search?term=${query}&entity=musicVideo&limit=3`);
-          if (!res.ok) return null;
-          const data = await res.json();
+          const data = await this.itunesJsonpSearch(`${track.title} ${track.artist}`, 'musicVideo', 3);
           if (data && Array.isArray(data.results) && data.results.length > 0) {
             const match = data.results.find((r) => r.previewUrl) || data.results[0];
             if (match && match.previewUrl) {
@@ -879,9 +947,7 @@
               return match.previewUrl;
             }
           }
-        } catch (err) {
-          // Sin videoclip disponible
-        }
+        } catch (err) {}
         this.videoCache.set(cacheKey, null);
         return null;
       }
@@ -893,10 +959,7 @@
           return this.previewCache.get(cacheKey);
         }
         try {
-          const query = encodeURIComponent(`${track.title} ${track.artist}`);
-          const res = await fetch(`https://itunes.apple.com/search?term=${query}&entity=song&limit=3`);
-          if (!res.ok) return null;
-          const data = await res.json();
+          const data = await this.itunesJsonpSearch(`${track.title} ${track.artist}`, 'song', 3);
           if (data && Array.isArray(data.results) && data.results.length > 0) {
             const match = data.results.find((r) => r.previewUrl) || data.results[0];
             if (match && match.previewUrl) {
@@ -907,9 +970,7 @@
               return match.previewUrl;
             }
           }
-        } catch (err) {
-          // Respaldo sintetizador si no hay red
-        }
+        } catch (err) {}
         this.previewCache.set(cacheKey, null);
         return null;
       }
@@ -971,9 +1032,7 @@
                 engineBadge.innerHTML = '<i class="fa-solid fa-music mr-1"></i> Audio Original';
               }
               return;
-            } catch (err) {
-              // Si el navegador bloquea autoplay, activa el sintetizador o espera clic
-            }
+            } catch (err) {}
           }
         }
 
@@ -1038,11 +1097,13 @@
       }
     }
 
+    const DEFAULT_SPOTIFY_CLIENT_ID = '1f350bd0570840488f7b4a8fc166a6dc';
+
     const app = {
       sound: new SoundEngine(),
       selectedMode: 'guess_song',
       spotifyToken: null,
-      spotifyClientId: localStorage.getItem('pq_spotify_client_id') || '',
+      spotifyClientId: localStorage.getItem('pq_spotify_client_id') || DEFAULT_SPOTIFY_CLIENT_ID,
       spotifyUser: null,
       playlists: [],
       filteredPlaylists: [],
@@ -1386,6 +1447,100 @@
         this.selectPlaylist(randomPl.id);
       },
 
+      quickSearchTopic(topic) {
+        const input = document.getElementById('global-music-search');
+        if (input) input.value = topic;
+        this.searchPublicMusic(null, topic);
+      },
+
+      async searchPublicMusic(event, forcedQuery = null) {
+        if (event) event.preventDefault();
+        const input = document.getElementById('global-music-search');
+        const btn = document.getElementById('btn-global-search');
+        const query = (forcedQuery || (input ? input.value : '')).trim();
+
+        if (!query) {
+          this.showToast('Escribe el nombre de un artista, canción o género.', 'info');
+          if (input) input.focus();
+          return;
+        }
+
+        if (btn && btn.disabled) return;
+
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Buscando...';
+        }
+
+        try {
+          const data = await this.itunesJsonpSearch(query, 'song', 25);
+
+          if (!data) {
+            this.showToast('No se pudo conectar al buscador. Revisa tus datos o Wi-Fi.', 'error');
+            return;
+          }
+
+          if (!Array.isArray(data.results) || data.results.length === 0) {
+            this.showToast(`No se encontraron canciones para "${query}". Prueba otro nombre.`, 'error');
+            return;
+          }
+
+          // Filtrar canciones únicas con audio real disponible
+          const seenTitles = new Set();
+          const tracks = [];
+
+          for (const item of data.results) {
+            if (!item.trackName || !item.artistName || !item.previewUrl) continue;
+            const normKey = `${item.trackName.toLowerCase()}::${item.artistName.toLowerCase()}`;
+            if (seenTitles.has(normKey)) continue;
+            seenTitles.add(normKey);
+
+            tracks.push({
+              id: `pub_${item.trackId}`,
+              title: item.trackName,
+              artist: item.artistName,
+              coverUrl: item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '300x300bb') : null,
+              previewUrl: item.previewUrl,
+              spotifyUrl: `https://open.spotify.com/search/${encodeURIComponent(`${item.trackName} ${item.artistName}`)}`,
+              emoji: '🎵',
+              notes: [293.66, 349.23, 392.0, 440.0, 392.0, 349.23]
+            });
+
+            if (tracks.length >= 15) break;
+          }
+
+          if (tracks.length < 4) {
+            this.showToast(`Se encontraron muy pocas canciones para "${query}". Prueba algo más amplio.`, 'error');
+            return;
+          }
+
+          const customPlaylist = {
+            id: `search_${Date.now()}`,
+            name: `Mix: ${query}`,
+            description: `${tracks.length} canciones reales de "${query}"`,
+            emoji: '🔎',
+            gradient: 'from-spotify-green to-emerald-800',
+            tracks
+          };
+
+          // Guardar en la lista superior para poder repetirla o jugarla con amigos
+          this.playlists = [customPlaylist, ...this.playlists.filter((p) => p.name !== customPlaylist.name)];
+          this.filteredPlaylists = [...this.playlists];
+          this.renderPlaylists();
+          this.populateFriendsPlaylists();
+
+          this.showToast(`¡Partida lista con ${tracks.length} canciones de ${query}!`, 'success');
+          await this.selectPlaylist(customPlaylist.id);
+        } catch (err) {
+          this.showToast('Error al buscar canciones. Comprueba tu conexión.', 'error');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-play"></i> Generar Partida';
+          }
+        }
+      },
+
       async selectPlaylist(playlistId, customPlayers = null) {
         const pl = this.playlists.find((p) => p.id === playlistId);
         if (!pl) return;
@@ -1442,7 +1597,7 @@
             this.rounds.push({
               correctTrack,
               options,
-              correctIndex: -1 // En duelo 1v1 cualquiera elegido suma punto
+              correctIndex: -1
             });
           } else {
             let distractors = shuffled.filter((t) => t.id !== correctTrack.id);
@@ -1519,9 +1674,7 @@
             videoPlayer.volume = this.sound.volume;
             await videoPlayer.play();
             return;
-          } catch (e) {
-            // Si falla la reproducción de vídeo, cae al audio real
-          }
+          } catch (e) {}
         }
 
         if (fallbackText) {
@@ -2210,6 +2363,9 @@
       showToast(message, type = 'info') {
         const container = document.getElementById('toast-container');
         if (!container) return;
+        if (container.children.length >= 2) {
+          container.removeChild(container.firstChild);
+        }
         const toast = document.createElement('div');
         const colors = {
           success: 'border-spotify-green bg-spotify-dark text-white',
@@ -2246,7 +2402,7 @@
 
       async startSpotifyAuth() {
         const input = document.getElementById('spotify-client-id-input');
-        const clientId = input ? input.value.trim() : '';
+        const clientId = (input && input.value.trim()) ? input.value.trim() : DEFAULT_SPOTIFY_CLIENT_ID;
         if (!clientId) {
           this.showToast('Introduce primero tu Client ID de Spotify Developer.', 'error');
           return;
@@ -2429,7 +2585,7 @@
         const badge = document.getElementById('mode-badge');
         const userPill = document.getElementById('spotify-user-pill');
         const btnLabel = document.getElementById('btn-spotify-label');
-        if (badge) badge.textContent = 'Modo Demo';
+        if (badge) badge.textContent = 'Acceso Público';
         if (userPill) {
           userPill.classList.add('hidden');
           userPill.classList.remove('flex');
