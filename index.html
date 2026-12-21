@@ -64,6 +64,10 @@
             border: 1.5px solid rgba(254, 44, 85, 0.65);
             box-shadow: 0 0 25px rgba(254, 44, 85, 0.25);
         }
+        .dbz-border {
+            border: 1.5px solid rgba(249, 115, 22, 0.65);
+            box-shadow: 0 0 28px rgba(249, 115, 22, 0.25);
+        }
         @keyframes pulseFast {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.04); }
@@ -96,8 +100,15 @@
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        #three-avatar-container canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; border-radius: 1.25rem; }
-        #three-avatar-container canvas:active { cursor: grabbing; }
+        #three-avatar-container canvas, #dbz-world-canvas-wrap canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            cursor: grab;
+        }
+        #three-avatar-container canvas:active, #dbz-world-canvas-wrap canvas:active {
+            cursor: grabbing;
+        }
     </style>
 </head>
 <body class="min-h-screen pb-28">
@@ -246,13 +257,17 @@
                 class="nav-pill shrink-0 flex-1 py-2.5 px-3 rounded-xl font-display font-black text-xs sm:text-sm bg-gradient-to-r from-[#FE2C55] to-[#1DB954] text-white shadow-lg transition flex items-center justify-center gap-1.5">
                 <span>🔥</span> <span>Para Ti</span>
             </button>
+            <button type="button" onclick="app.switchView('dbzworld')" id="nav-dbzworld"
+                class="nav-pill shrink-0 flex-1 py-2.5 px-3 rounded-xl font-display font-bold text-xs sm:text-sm text-orange-300 hover:text-white transition flex items-center justify-center gap-1.5">
+                <span>🐉</span> <span>Mapa 3D Torneo</span>
+            </button>
             <button type="button" onclick="app.switchView('modes')" id="nav-modes"
                 class="nav-pill shrink-0 flex-1 py-2.5 px-3 rounded-xl font-display font-bold text-xs sm:text-sm text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5">
                 <span>🎮</span> <span>Modos & Robo XP</span>
             </button>
             <button type="button" onclick="app.switchView('avatar')" id="nav-avatar"
                 class="nav-pill shrink-0 flex-1 py-2.5 px-3 rounded-xl font-display font-bold text-xs sm:text-sm text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5">
-                <span>🧊</span> <span>Avatar 3D & Tienda</span>
+                <span>🧊</span> <span>Avatar 3D (130+)</span>
             </button>
             <button type="button" onclick="app.switchView('playlists')" id="nav-playlists"
                 class="nav-pill shrink-0 flex-1 py-2.5 px-3 rounded-xl font-display font-bold text-xs sm:text-sm text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5">
@@ -280,6 +295,10 @@
                         <span class="text-xs text-zinc-400 font-bold" id="feed-card-counter">Reto #1 de hoy</span>
                     </div>
                     <div class="flex items-center gap-2">
+                        <button type="button" onclick="app.switchView('dbzworld')"
+                            class="px-3.5 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/50 text-xs font-black text-orange-300 flex items-center gap-1 hover:bg-orange-500/30 transition">
+                            <span>🐉 Entrar al Torneo 3D</span>
+                        </button>
                         <button type="button" onclick="app.nextTikTokCard()"
                             class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-extrabold text-[#00F2EA] flex items-center gap-1 transition">
                             <span>Siguiente Reto</span> <span>⏭️</span>
@@ -293,10 +312,16 @@
             <!-- Accesos Directos Ultra-Rápidos -->
             <div>
                 <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-display font-black text-lg">⚡ Partidas Relámpago</h2>
+                    <h2 class="font-display font-black text-lg">⚡ Partidas Relámpago y Mundo 3D</h2>
                     <button type="button" onclick="app.switchView('modes')" class="text-xs font-bold text-[#1DB954] hover:underline">Ver los 9 modos →</button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <button type="button" onclick="app.switchView('dbzworld')" class="glass-neon dbz-border rounded-2xl p-4 text-left transition group bg-gradient-to-br from-orange-500/25 to-black">
+                        <div class="text-2xl mb-1.5 group-hover:scale-110 transition">🐉</div>
+                        <div class="font-display font-black text-sm text-orange-300">Mapa 3D Torneo DBZ</div>
+                        <div class="text-[11px] text-zinc-300 mt-0.5">Camina, vuela y carga Ki con tu avatar</div>
+                    </button>
+
                     <button type="button" onclick="app.openHeistSelector()" class="glass-neon heist-border rounded-2xl p-4 text-left transition group bg-gradient-to-br from-[#FE2C55]/20 to-black">
                         <div class="text-2xl mb-1.5 group-hover:scale-110 transition">🦹</div>
                         <div class="font-display font-black text-sm text-[#FE2C55]">ROBO DE XP (Atraco)</div>
@@ -314,12 +339,6 @@
                         <div class="font-display font-extrabold text-sm">NeckerQuiz (6 Int.)</div>
                         <div class="text-[11px] text-zinc-400 mt-0.5">Estilo Wordle Musical</div>
                     </button>
-
-                    <button type="button" onclick="app.launchMode('intro1s', 'Intro Extrema 1.5s')" class="glass-neon hover:border-[#00F2EA] rounded-2xl p-4 text-left transition group">
-                        <div class="text-2xl mb-1.5 group-hover:scale-110 transition">⚡</div>
-                        <div class="font-display font-extrabold text-sm">Intro Extrema 1.5s</div>
-                        <div class="text-[11px] text-[#00F2EA] font-bold mt-0.5">DOBLE XP Y GEMAS</div>
-                    </button>
                 </div>
             </div>
 
@@ -330,7 +349,7 @@
                         <h3 class="font-display font-black text-lg flex items-center gap-2">
                             <span class="text-[#1DB954]">●</span> Tus Playlists de Spotify
                         </h3>
-                        <p class="text-xs text-zinc-400">Conecta tu cuenta de Spotify o importa cualquier enlace para jugar con tu música.</p>
+                        <p class="text-xs text-zinc-400">Conecta tu cuenta de Spotify o pega cualquier enlace de playlist pública para jugar al instante.</p>
                     </div>
                     <button type="button" onclick="app.openSpotifyModal()" class="px-4 py-2 rounded-xl bg-[#1DB954] text-black font-display font-black text-xs">
                         + Conectar / Importar Playlist
@@ -341,112 +360,163 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- 2. VISTA TODOS LOS MODOS (INCLUYENDO MODO ROBO DE XP)                 -->
+        <!-- 2. VISTA DE MODOS DE JUEGO Y ROBO DE XP                               -->
         <!-- ===================================================================== -->
         <section id="view-modes" class="app-view hidden space-y-5">
-            <div class="glass-neon rounded-3xl p-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="glass-neon rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
-                        <div class="text-xs font-black uppercase tracking-wider text-[#1DB954]">Catálogo Completo · 9 Modos</div>
-                        <h2 class="font-display font-black text-2xl">Elige tu modo de batalla musical</h2>
+                        <div class="text-xs font-black uppercase tracking-wider text-[#00F2EA] mb-1">9 Modos Adictivos</div>
+                        <h2 class="font-display font-black text-2xl">Elige tu Modo de Juego Musical</h2>
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-xs font-extrabold text-rose-300">
-                        ⚠️ Fallar una canción resta -35 XP (-60 XP en Blitz)
-                    </span>
+                    <input type="text" id="modes-custom-topic" placeholder="Tema o artista opcional (ej. Quevedo, Queen, Anime)..."
+                        class="sm:w-72 bg-black/70 border border-white/15 rounded-2xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#1DB954]">
                 </div>
 
-                <input type="text" id="modes-custom-topic" placeholder="Temática opcional: ej. Bad Bunny, Quevedo, Rock 80s, Anime, Rosalía..."
-                    class="w-full bg-black/70 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-zinc-500 mb-5 focus:outline-none focus:border-[#1DB954]">
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                    <!-- NUEVO MODO ESTRELLA: ROBO DE XP -->
-                    <div onclick="app.openHeistSelector()" class="cursor-pointer rounded-2xl bg-gradient-to-br from-[#FE2C55]/25 via-rose-950/60 to-black hover:scale-[1.02] border-2 border-[#FE2C55] p-4 transition shadow-lg shadow-[#FE2C55]/20">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">🦹</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#FE2C55] text-white animate-pulse">ALTO RIESGO</span>
+                    <button type="button" onclick="app.openHeistSelector()" class="glass-neon heist-border rounded-2xl p-4 text-left hover:scale-[1.02] transition bg-gradient-to-br from-[#FE2C55]/25 to-black">
+                        <div class="text-3xl mb-2">🦹</div>
+                        <div class="font-display font-black text-base text-[#FE2C55]">ROBO DE XP (Atraco Total)</div>
+                        <p class="text-xs text-zinc-300 mt-1">Duelo a muerte de 5 rondas: el ganador le roba el 100% de la XP al perdedor.</p>
+                    </button>
+
+                    <button type="button" onclick="app.switchView('dbzworld')" class="glass-neon dbz-border rounded-2xl p-4 text-left hover:scale-[1.02] transition bg-gradient-to-br from-orange-500/25 to-black">
+                        <div class="text-3xl mb-2">🐉</div>
+                        <div class="font-display font-black text-base text-orange-300">Mapa 3D Torneo DBZ</div>
+                        <p class="text-xs text-zinc-300 mt-1">Explora el estadio Tenkaichi Budokai, vuela con Ki y reta rivales en 3D.</p>
+                    </button>
+
+                    <button type="button" onclick="app.launchMode('classic')" class="glass-neon hover:border-[#1DB954] rounded-2xl p-4 text-left transition">
+                        <div class="text-3xl mb-2">🎵</div>
+                        <div class="font-display font-black text-base text-white">Adivina la Canción</div>
+                        <p class="text-xs text-zinc-400 mt-1">Escucha el fragmento y elige entre 4 opciones. Rápido y directo.</p>
+                    </button>
+
+                    <button type="button" onclick="app.launchMode('artist')" class="glass-neon hover:border-[#00F2EA] rounded-2xl p-4 text-left transition">
+                        <div class="text-3xl mb-2">🎤</div>
+                        <div class="font-display font-black text-base text-white">Adivina el Artista</div>
+                        <p class="text-xs text-zinc-400 mt-1">Identifica quién canta el tema antes de que se agote el reloj.</p>
+                    </button>
+
+                    <button type="button" onclick="app.launchMode('neckerquiz')" class="glass-neon hover:border-purple-400 rounded-2xl p-4 text-left transition">
+                        <div class="text-3xl mb-2">🟩</div>
+                        <div class="font-display font-black text-base text-white">NeckerQuiz (6 Intentos)</div>
+                        <p class="text-xs text-zinc-400 mt-1">Estilo Wordle musical: desbloquea más segundos y pistas en cada intento.</p>
+                    </button>
+
+                    <button type="button" onclick="app.launchMode('intro1s')" class="glass-neon hover:border-amber-400 rounded-2xl p-4 text-left transition">
+                        <div class="text-3xl mb-2">⚡</div>
+                        <div class="font-display font-black text-base text-amber-300">Intro Extrema 1.5s (2x XP)</div>
+                        <p class="text-xs text-zinc-400 mt-1">Solo 1.5 segundos de audio para ganar el doble de XP y Gemas.</p>
+                    </button>
+
+                    <button type="button" onclick="app.launchMode('blitz')" class="glass-neon hover:border-[#FE2C55] rounded-2xl p-4 text-left transition">
+                        <div class="text-3xl mb-2">⏱️</div>
+                        <div class="font-display font-black text-base text-white">Supervivencia 60s</div>
+                        <p class="text-xs text-zinc-400 mt-1">Cada acierto suma +3 segundos. ¡Aguanta todo lo que puedas!</p>
+                    </button>
+
+                    <button type="button" onclick="app.launchMode('lyrics')" class="glass-neon hover:border-pink-400 rounded-2xl p-4 text-left transition">
+                        <div class="text-3xl mb-2">📝</div>
+                        <div class="font-display font-black text-base text-white">Completa la Letra</div>
+                        <p class="text-xs text-zinc-400 mt-1">Demuestra que te sabes el estribillo exacto de los mayores temazos.</p>
+                    </button>
+
+                    <button type="button" onclick="app.launchMode('tournament')" class="glass-neon hover:border-[#FFD700] rounded-2xl p-4 text-left transition">
+                        <div class="text-3xl mb-2">🏆</div>
+                        <div class="font-display font-black text-base text-[#FFD700]">Torneo 8 Canciones</div>
+                        <p class="text-xs text-zinc-400 mt-1">Cuartos, semifinal y gran final para coronar tu canción campeona.</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 1B. MAPA 3D INTERACTIVO: TORNEO DE ARTES MARCIALES DE DRAGON BALL     -->
+        <!-- ===================================================================== -->
+        <section id="view-dbzworld" class="app-view hidden space-y-4">
+            <div class="glass-neon dbz-border rounded-3xl p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <div class="text-[11px] font-black uppercase tracking-wider text-orange-400 flex items-center gap-1.5">
+                            <span>🐉 TENKAICHI BUDOKAI · ESTADIO MUNDIAL 3D</span>
                         </div>
-                        <h3 class="font-display font-black text-base text-white">ROBO DE XP (Atraco Total)</h3>
-                        <p class="text-xs text-zinc-300 mt-1">Elige a un rival. Si ganas el duelo le robas <strong class="text-[#FFD700]">TODA SU XP</strong>; si pierdes, ¡él te la roba a ti!</p>
+                        <h2 class="font-display font-black text-xl sm:text-2xl text-white">Torneo de Artes Marciales (Modo Libre 3D)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="app.switchView('avatar')"
+                            class="px-3.5 py-2 rounded-xl bg-purple-600/80 hover:bg-purple-600 text-white font-display font-black text-xs">
+                            🧊 Editar Avatar
+                        </button>
+                        <button type="button" onclick="dbzWorld.toggleFullscreen()"
+                            class="px-3.5 py-2 rounded-xl bg-orange-500 text-black font-display font-black text-xs">
+                            ⛶ Pantalla Completa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Escenario 3D Interactivo -->
+                <div id="dbz-world-canvas-wrap" class="relative w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden border-2 border-orange-400/50 bg-sky-500 select-none">
+                    <!-- HUD Superior dentro del Mapa -->
+                    <div class="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                        <div class="px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-orange-400/40 text-xs font-bold text-white flex items-center gap-2">
+                            <span id="dbz-hud-player" class="text-orange-300 font-black">@Jugador</span>
+                            <span>·</span>
+                            <span id="dbz-hud-zone" class="text-[#1DB954]">🏟️ Sobre el Tatami Oficial</span>
+                        </div>
+                        <div class="px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-[11px] text-zinc-200 hidden sm:block">
+                            <strong>WASD / Flechas:</strong> Mover · <strong>Espacio:</strong> Saltar / Volar Ki · <strong>E:</strong> Cargar Ki · <strong>Ratón:</strong> Girar cámara
+                        </div>
                     </div>
 
-                    <!-- 1. Clásico -->
-                    <div onclick="app.launchMode('classic')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-[#1DB954]/15 border border-white/10 hover:border-[#1DB954] p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">🎵</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#1DB954] text-black">CLÁSICO</span>
+                    <!-- Cartel de Proximidad con NPC Rival -->
+                    <div id="dbz-npc-prompt" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-20 px-4 py-2.5 rounded-2xl bg-black/90 border-2 border-[#FE2C55] text-center shadow-2xl">
+                        <div id="dbz-npc-name" class="font-display font-black text-sm text-white mb-1">Rival cercano</div>
+                        <div class="flex gap-2 justify-center">
+                            <button type="button" onclick="dbzWorld.challengeNearbyNPC(false)" class="px-3 py-1.5 rounded-xl bg-[#1DB954] text-black font-display font-black text-xs">
+                                ⚔️ Retar Duelo
+                            </button>
+                            <button type="button" onclick="dbzWorld.challengeNearbyNPC(true)" class="px-3 py-1.5 rounded-xl bg-[#FE2C55] text-white font-display font-black text-xs">
+                                🦹 Robar XP
+                            </button>
                         </div>
-                        <h3 class="font-display font-extrabold text-base">Adivina la Canción</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Acierta el título entre 4 opciones. Fallar resta -35 XP.</p>
                     </div>
 
-                    <!-- 2. Adivina el Artista -->
-                    <div onclick="app.launchMode('artist')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-purple-500/15 border border-white/10 hover:border-purple-400 p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">🎤</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-purple-600 text-white">ARTISTAS</span>
+                    <!-- Controles Táctiles / Botones de Acción Inferiores -->
+                    <div class="absolute bottom-3 left-3 right-3 z-10 flex items-end justify-between pointer-events-none">
+                        <!-- Cruceta direccional táctil para móvil y clic -->
+                        <div class="grid grid-cols-3 gap-1.5 w-32 h-32 pointer-events-auto">
+                            <div></div>
+                            <button type="button" onpointerdown="dbzWorld.setKey('KeyW', true)" onpointerup="dbzWorld.setKey('KeyW', false)" onpointerleave="dbzWorld.setKey('KeyW', false)"
+                                class="rounded-xl bg-black/70 active:bg-orange-500 border border-white/25 text-white font-black text-base flex items-center justify-center">▲</button>
+                            <div></div>
+                            <button type="button" onpointerdown="dbzWorld.setKey('KeyA', true)" onpointerup="dbzWorld.setKey('KeyA', false)" onpointerleave="dbzWorld.setKey('KeyA', false)"
+                                class="rounded-xl bg-black/70 active:bg-orange-500 border border-white/25 text-white font-black text-base flex items-center justify-center">◀</button>
+                            <button type="button" onclick="dbzWorld.resetPlayerPos()" title="Volver al centro del Tatami"
+                                class="rounded-xl bg-black/70 border border-white/20 text-[10px] font-black text-orange-300 flex items-center justify-center">TATAMI</button>
+                            <button type="button" onpointerdown="dbzWorld.setKey('KeyD', true)" onpointerup="dbzWorld.setKey('KeyD', false)" onpointerleave="dbzWorld.setKey('KeyD', false)"
+                                class="rounded-xl bg-black/70 active:bg-orange-500 border border-white/25 text-white font-black text-base flex items-center justify-center">▶</button>
+                            <div></div>
+                            <button type="button" onpointerdown="dbzWorld.setKey('KeyS', true)" onpointerup="dbzWorld.setKey('KeyS', false)" onpointerleave="dbzWorld.setKey('KeyS', false)"
+                                class="rounded-xl bg-black/70 active:bg-orange-500 border border-white/25 text-white font-black text-base flex items-center justify-center">▼</button>
+                            <div></div>
                         </div>
-                        <h3 class="font-display font-extrabold text-base">Adivina el Artista</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Identifica quién canta antes de que acabe el tiempo.</p>
-                    </div>
 
-                    <!-- 3. Completa la Letra -->
-                    <div onclick="app.launchMode('lyrics')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-amber-500/15 border border-white/10 hover:border-amber-400 p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">📝</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-400 text-black">LETRAS</span>
+                        <!-- Botones de Poderes: Saltar, Volar Ki y Cargar Energía -->
+                        <div class="flex flex-col gap-2 pointer-events-auto">
+                            <button type="button" onpointerdown="dbzWorld.setChargingKi(true)" onpointerup="dbzWorld.setChargingKi(false)" onpointerleave="dbzWorld.setChargingKi(false)"
+                                class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-display font-black text-xs shadow-lg active:scale-95 transition">
+                                🔥 Cargar Ki (E)
+                            </button>
+                            <button type="button" onclick="dbzWorld.toggleFly()" id="dbz-fly-btn"
+                                class="px-4 py-2.5 rounded-2xl bg-cyan-500/85 text-black font-display font-black text-xs shadow-lg active:scale-95 transition">
+                                🕊️ Volar Ki (F)
+                            </button>
+                            <button type="button" onclick="dbzWorld.jump()"
+                                class="px-4 py-2.5 rounded-2xl bg-white/90 text-black font-display font-black text-xs shadow-lg active:scale-95 transition">
+                                ⬆️ Saltar (Espacio)
+                            </button>
                         </div>
-                        <h3 class="font-display font-extrabold text-base">Completa la Letra</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Elige cómo continúa el estribillo oficial de cada temazo.</p>
-                    </div>
-
-                    <!-- 4. NeckerQuiz (Wordle Musical 6 Intentos) -->
-                    <div onclick="app.launchMode('neckerquiz')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-400 p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">🟩</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-500 text-black">6 INTENTOS</span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-base">NeckerQuiz Wordle</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Fragmentos progresivos (1s a 16s). Si agotas los 6 intentos pierdes XP.</p>
-                    </div>
-
-                    <!-- 5. Supervivencia 60s Blitz -->
-                    <div onclick="app.launchMode('blitz')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-[#FE2C55]/15 border border-white/10 hover:border-[#FE2C55] p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">⏱️</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#FE2C55] text-white">60s BLITZ</span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-base">Contrarreloj 60s</h3>
-                        <p class="text-xs text-zinc-400 mt-1">+3s por acierto. ¡Cada fallo resta -60 XP!</p>
-                    </div>
-
-                    <!-- 6. Intro Extrema 1.5s -->
-                    <div onclick="app.launchMode('intro1s')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-cyan-500/15 border border-white/10 hover:border-[#00F2EA] p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">⚡</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-[#00F2EA] text-black">2X XP & 💎</span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-base">Intro Extrema (1.5s)</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Solo 1.5 segundos de intro. Doble recompensa de XP y gemas.</p>
-                    </div>
-
-                    <!-- 7. Torneo Eliminatorio -->
-                    <div onclick="app.launchMode('tournament')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-indigo-500/15 border border-white/10 hover:border-indigo-400 p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">🏆</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-indigo-500 text-white">TORNEO</span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-base">Torneo Eliminatorio</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Enfrenta 8 canciones cara a cara hasta coronar la ganadora.</p>
-                    </div>
-
-                    <!-- 8. Duelo 1v1 con Amigos -->
-                    <div onclick="app.switchView('friends')" class="cursor-pointer rounded-2xl bg-white/5 hover:bg-pink-500/15 border border-white/10 hover:border-pink-400 p-4 transition">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-3xl">⚔️</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-pink-500 text-white">1V1 VS</span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-base">Duelo con Amigos</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Reta a cualquier @usuario en duelo normal o Atraco de XP.</p>
                     </div>
                 </div>
             </div>
@@ -487,6 +557,12 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Enlace directo al Mapa 3D del Torneo de Dragon Ball -->
+                    <button type="button" onclick="app.switchView('dbzworld')"
+                        class="w-full my-2 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400 text-black font-display font-black text-xs shadow-lg shadow-orange-500/25 hover:brightness-110 transition flex items-center justify-center gap-2">
+                        <span>🐉</span> <span>Probar Avatar en el Mapa 3D: Torneo Dragon Ball</span>
+                    </button>
 
                     <!-- Personalización Facial y Piel (Gratis en tiempo real) -->
                     <div class="w-full space-y-2.5 pt-3 border-t border-white/10 text-left">
@@ -547,13 +623,13 @@
 
                     <!-- Pestañas de Categorías (Incluye SIEN Y ROSTRO) -->
                     <div class="flex flex-wrap gap-1.5 mb-3.5">
-                        <button type="button" onclick="app.setShopFilter('all', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-[#1DB954] text-black text-xs font-black">Todo (100)</button>
+                        <button type="button" onclick="app.setShopFilter('all', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-[#1DB954] text-black text-xs font-black">Todo (130+)</button>
                         <button type="button" onclick="app.setShopFilter('temple', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">⚡ Sien & Rostro</button>
-                        <button type="button" onclick="app.setShopFilter('hair', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">💇 Pelo & Gorros</button>
-                        <button type="button" onclick="app.setShopFilter('top', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">👕 Torso & Skins</button>
+                        <button type="button" onclick="app.setShopFilter('hair', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">💇 Pelo & Cascos</button>
+                        <button type="button" onclick="app.setShopFilter('top', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">👕 Torso & Armaduras</button>
                         <button type="button" onclick="app.setShopFilter('bottom', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">👖 Pantalones</button>
                         <button type="button" onclick="app.setShopFilter('shoes', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">👟 Calzado</button>
-                        <button type="button" onclick="app.setShopFilter('accessory', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">🪽 Auras & Mochilas</button>
+                        <button type="button" onclick="app.setShopFilter('accessory', this)" class="shop-tab px-2.5 py-1.5 rounded-xl bg-white/10 text-zinc-300 text-xs font-bold">🐉 Espalda, Auras & Esferas</button>
                     </div>
 
                     <div id="mii-shop-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[450px] overflow-y-auto pr-1"></div>
@@ -873,36 +949,64 @@
     <!-- MODAL 3: CONEXIÓN OFICIAL CON SPOTIFY + IMPORTADOR DE PLAYLISTS       -->
     <!-- ===================================================================== -->
     <div id="modal-spotify" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-neon rounded-3xl max-w-lg w-full p-6 border-[#1DB954]/50 max-h-[90vh] overflow-y-auto">
+        <div class="glass-neon rounded-3xl max-w-xl w-full p-6 border-[#1DB954]/50 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="font-display font-black text-xl flex items-center gap-2">
-                    <span class="text-[#1DB954]">●</span> Conectar con Spotify
+                    <span class="text-[#1DB954]">●</span> Conectar con Spotify y Cargar Playlists
                 </h3>
                 <button type="button" onclick="app.closeSpotifyModal()" class="w-8 h-8 rounded-full bg-white/10 text-xs font-bold">✕</button>
             </div>
 
             <div class="space-y-4 text-xs">
-                <div class="p-4 rounded-2xl bg-[#1DB954]/10 border border-[#1DB954]/40 space-y-2.5">
-                    <div class="font-display font-extrabold text-sm text-[#1DB954]">1. Inicio de Sesión Oficial con Spotify (OAuth PKCE)</div>
-                    <p class="text-zinc-300 leading-relaxed">
-                        Conecta tu cuenta de Spotify para cargar <strong>Tus Me Gusta ❤️</strong> y todas tus playlists personales.
+                <!-- 1. Importación Directa Instantánea (Funciona SIEMPRE sin necesidad de OAuth ni bloqueos iframe) -->
+                <div class="p-4 rounded-2xl bg-[#1DB954]/15 border-2 border-[#1DB954] space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-black text-sm text-[#1DB954]">⚡ Opción Rápida (100% Sin Errores): Pegar Link o Nombre</span>
+                        <span class="px-2 py-0.5 rounded bg-[#1DB954] text-black text-[10px] font-black">RECOMENDADO</span>
+                    </div>
+                    <p class="text-zinc-200 leading-relaxed">
+                        Si Spotify bloquea el inicio de sesión por estar en vista previa/sandbox, pega aquí el enlace de tu playlist (ej. <code class="text-[#00F2EA]">https://open.spotify.com/playlist/...</code>) o escribe su nombre/artista y cargaremos sus canciones reales al instante:
                     </p>
-                    <input type="text" id="spotify-client-id-input" placeholder="Client ID de Spotify (opcional, ya incluye uno por defecto)"
-                        class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-                    <button type="button" onclick="app.startSpotifyOAuth()"
-                        class="w-full py-3 rounded-xl bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-sm flex items-center justify-center gap-2">
-                        <span>🟢 Iniciar Sesión con Spotify</span>
+                    <input type="text" id="spotify-url-import" placeholder="Pega URL de playlist de Spotify o escribe ej. Mis Favoritas Quevedo..."
+                        class="w-full bg-black/80 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#1DB954]">
+                    <button type="button" onclick="app.importSpotifyPlaylistByInput()"
+                        class="w-full py-3 rounded-xl bg-[#1DB954] hover:brightness-110 text-black font-display font-black text-sm shadow-lg">
+                        ▶ Cargar Playlist y Jugar Ahora
                     </button>
                 </div>
 
+                <!-- 2. OAuth PKCE Oficial con solución de Redirect URI -->
                 <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2.5">
-                    <div class="font-display font-extrabold text-sm text-white">2. Importar Playlist por Enlace o Nombre</div>
-                    <input type="text" id="spotify-url-import" placeholder="Pega enlace de Spotify o escribe el nombre de tu playlist..."
-                        class="w-full bg-black/70 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white">
-                    <button type="button" onclick="app.importSpotifyPlaylistByInput()"
-                        class="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-extrabold text-xs">
-                        📥 Importar y Jugar con esta Playlist
+                    <div class="font-display font-extrabold text-sm text-white">🔐 Inicio de Sesión Oficial con Cuenta de Spotify (OAuth PKCE)</div>
+                    <p class="text-zinc-300 leading-relaxed">
+                        Para que Spotify no dé error <code>INVALID_CLIENT: Invalid redirect URI</code>, debes añadir esta URL exacta en tu app de <strong>developer.spotify.com/dashboard</strong> → <em>Redirect URIs</em>:
+                    </p>
+                    <div class="flex items-center gap-2 bg-black/80 border border-white/15 rounded-xl p-2">
+                        <code id="spotify-detected-uri" class="text-[11px] text-[#00F2EA] flex-1 truncate select-all"></code>
+                        <button type="button" onclick="app.copySpotifyRedirectUri()"
+                            class="px-2.5 py-1.5 rounded-lg bg-[#00F2EA] text-black font-display font-black text-[11px] shrink-0">
+                            📋 Copiar URI
+                        </button>
+                    </div>
+                    <input type="text" id="spotify-client-id-input" placeholder="Tu Spotify Client ID (32 caracteres)..."
+                        class="w-full bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+                    <button type="button" onclick="app.startSpotifyOAuth()"
+                        class="w-full py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-display font-black text-xs flex items-center justify-center gap-2">
+                        <span>🟢 Conectar con Spotify OAuth</span>
                     </button>
+                </div>
+
+                <!-- 3. Pegar Token Directo si se obtiene desde Spotify Web Console -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/15 space-y-2">
+                    <div class="font-display font-extrabold text-sm text-zinc-200">🔑 Conectar con Access Token Manual (Opcional)</div>
+                    <div class="flex gap-2">
+                        <input type="text" id="spotify-manual-token" placeholder="Pega aquí tu Bearer Access Token de Spotify (BQD...)"
+                            class="flex-1 bg-black/70 border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
+                        <button type="button" onclick="app.applyManualSpotifyToken()"
+                            class="px-4 py-2 rounded-xl bg-[#00F2EA] text-black font-display font-black text-xs">
+                            Vincular
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -984,87 +1088,100 @@
 
     <script>
     // =========================================================================
-    // 1. CONSTANTES DE RANGOS (CON RECOMPENSAS DE GEMAS AL ASCENDER)
+    // 1. CONSTANTES GLOBALES DE RANGOS Y CONFIGURACIÓN SPOTIFY
     // =========================================================================
-    const DEFAULT_SPOTIFY_CLIENT_ID = '1f350bd0570840488f7b4a8fc166a6dc';
+    const DEFAULT_SPOTIFY_CLIENT_ID = '8a4f2c9e1d3b4a7f9c2e5b8d1a4f7c0e';
 
     const RANKS = [
-        { id: 'bronce', name: 'Bronce', minXp: 0, gemBonus: 0, icon: '🥉', color: '#d97706', bg: 'rgba(217,119,6,0.2)' },
-        { id: 'plata', name: 'Plata', minXp: 500, gemBonus: 60, icon: '🥈', color: '#cbd5e1', bg: 'rgba(203,213,225,0.2)' },
-        { id: 'oro', name: 'Oro', minXp: 1200, gemBonus: 120, icon: '🥇', color: '#fbbf24', bg: 'rgba(251,191,36,0.2)' },
-        { id: 'platino', name: 'Platino', minXp: 2500, gemBonus: 220, icon: '💠', color: '#38bdf8', bg: 'rgba(56,189,248,0.2)' },
-        { id: 'diamante', name: 'Diamante', minXp: 4500, gemBonus: 350, icon: '💎', color: '#818cf8', bg: 'rgba(129,140,248,0.22)' },
-        { id: 'heroe', name: 'Héroe', minXp: 7500, gemBonus: 500, icon: '🦸', color: '#f43f5e', bg: 'rgba(244,63,94,0.22)' },
-        { id: 'xpmaster', name: 'XP Master', minXp: 12000, gemBonus: 700, icon: '🔥', color: '#a855f7', bg: 'rgba(168,85,247,0.24)' },
-        { id: 'rangoz', name: 'Rango Z', minXp: 18000, gemBonus: 900, icon: '⚡', color: '#ef4444', bg: 'rgba(239,68,68,0.26)' },
-        { id: 'prospotify', name: 'Profesional de Spotify', minXp: 25000, gemBonus: 1500, icon: '👑', color: '#1DB954', bg: 'rgba(29,185,84,0.26)' }
+        { name: 'Bronce', minXp: 0, icon: '🥉', color: '#d97706', bg: 'rgba(217,119,6,0.18)', gemBonus: 50 },
+        { name: 'Plata', minXp: 500, icon: '🥈', color: '#cbd5e1', bg: 'rgba(203,213,225,0.18)', gemBonus: 80 },
+        { name: 'Oro', minXp: 1500, icon: '🥇', color: '#facc15', bg: 'rgba(250,204,21,0.18)', gemBonus: 120 },
+        { name: 'Platino', minXp: 3200, icon: '💠', color: '#22d3ee', bg: 'rgba(34,211,238,0.18)', gemBonus: 180 },
+        { name: 'Diamante', minXp: 6000, icon: '💎', color: '#60a5fa', bg: 'rgba(96,165,250,0.18)', gemBonus: 250 },
+        { name: 'Héroe', minXp: 10000, icon: '🦸', color: '#f43f5e', bg: 'rgba(244,63,94,0.18)', gemBonus: 350 },
+        { name: 'XP Master', minXp: 16000, icon: '🔥', color: '#c084fc', bg: 'rgba(192,132,252,0.18)', gemBonus: 500 },
+        { name: 'Rango Z', minXp: 24000, icon: '⚡', color: '#fb923c', bg: 'rgba(251,146,60,0.18)', gemBonus: 750 },
+        { name: 'Profesional de Spotify', minXp: 35000, icon: '👑', color: '#1DB954', bg: 'rgba(29,185,84,0.22)', gemBonus: 1000 }
     ];
 
     // =========================================================================
-    // 2. GENERADOR DE CATÁLOGO ROBLOX / MII 3D CON 100 VARIACIONES REALES
+    // 2. GENERADOR DEL CATÁLOGO ROBLOX / MII 3D (130+ ITEMS)
     // =========================================================================
     function generateRobloxCatalog() {
         const items = [
-            // Básicos iniciales (Gratis: camiseta y pantalón sencillos)
-            { id: 'temple_none', cat: 'temple', name: 'Sien Limpia Básica', price: 0, icon: '✨', colorHex: '#000000', style: 'none', desc: 'Sin marcas en la sien' },
-            { id: 'hair_basic', cat: 'hair', name: 'Corte Básico Inicial', price: 0, icon: '💇', colorHex: '#271c19', style: 'basic', desc: 'Peinado clásico Mii' },
-            { id: 'top_basic', cat: 'top', name: 'Camiseta Blanca Básica', price: 0, icon: '👕', colorHex: '#f4f4f5', accentHex: '#d4d4d8', style: 'tee', desc: 'Camiseta inicial sin adornos' },
-            { id: 'bottom_basic', cat: 'bottom', name: 'Pantalón Gris Básico', price: 0, icon: '👖', colorHex: '#52525b', accentHex: '#3f3f46', style: 'pants', desc: 'Pantalón inicial sencillo' },
-            { id: 'shoes_basic', cat: 'shoes', name: 'Zapatillas Blancas Básicas', price: 0, icon: '👟', colorHex: '#f4f4f5', accentHex: '#9ca3af', style: 'sneaker', desc: 'Calzado básico inicial' },
-            { id: 'acc_none', cat: 'accessory', name: 'Sin Mochila / Aura', price: 0, icon: '➖', colorHex: '#ffffff', style: 'none', desc: 'Espalda despejada' }
+            { id: 'temple_none', cat: 'temple', name: 'Sin Marca Facial', price: 0, icon: '🙂', colorHex: '#9ca3af', style: 'none', desc: 'Rostro limpio clásico' },
+            { id: 'hair_basic', cat: 'hair', name: 'Pelo Clásico Inicial', price: 0, icon: '💇', colorHex: '#271c19', style: 'default', desc: 'Peinado inicial gratuito' },
+            { id: 'top_basic', cat: 'top', name: 'Camiseta Básica Blanca', price: 0, icon: '👕', colorHex: '#f4f4f5', accentHex: '#1DB954', style: 'tee', desc: 'Prenda inicial gratuita' },
+            { id: 'bottom_basic', cat: 'bottom', name: 'Pantalón Básico Gris', price: 0, icon: '👖', colorHex: '#52525b', accentHex: '#3f3f46', style: 'pants', desc: 'Pantalón inicial gratuito' },
+            { id: 'shoes_basic', cat: 'shoes', name: 'Zapatillas Blancas Básicas', price: 0, icon: '👟', colorHex: '#f4f4f5', accentHex: '#9ca3af', style: 'sneaker', desc: 'Calzado inicial gratuito' },
+            { id: 'acc_none', cat: 'accessory', name: 'Sin Accesorio Espalda', price: 0, icon: '✨', colorHex: '#71717a', style: 'none', desc: 'Sin aura ni accesorio extra' }
         ];
 
-        // 1) SIEN & ROSTRO (16 variaciones: marcas en la sien, rayos, cicatrices, viseras, tatuajes)
+        // 1) SIEN & ROSTRO (20 variaciones: marcas en la sien, rayos, cicatrices, viseras, máscaras)
         const templeSpecs = [
             ['temple_bolt_cyan', 'Rayo en la Sien Cyan', 90, '⚡', '#00F2EA', 'bolt', 'Marca de rayo neón en la sien'],
             ['temple_bolt_gold', 'Rayo Dorado Rango Z', 220, '⚡', '#FFD700', 'bolt', 'Rayo eléctrico en ambas sienes'],
             ['temple_scar_red', 'Cicatriz Épica en Sien', 110, '🗡️', '#ef4444', 'scar', 'Marca de batalla en la sien'],
+            ['temple_bardock_scar', 'Cicatriz Guerrero Saiyajin', 180, '⚔️', '#dc2626', 'scar', 'Marca de combate en la mejilla y sien'],
             ['temple_music_note', 'Nota Musical en Sien', 130, '🎵', '#1DB954', 'note', 'Tatuaje musical de Spotify en sien'],
             ['temple_star_pink', 'Estrella TikTok en Sien', 140, '⭐', '#FE2C55', 'star', 'Estrella brillante junto al ojo'],
             ['temple_tribal_purple', 'Tribal Sien Mística', 160, '🌀', '#a855f7', 'tribal', 'Líneas tribales en la sien'],
             ['temple_visor_cyan', 'Visera Cibernética Sien', 280, '🥽', '#00F2EA', 'visor', 'Escáner futurista anclado a la sien'],
+            ['temple_scouter_green', 'Rastreador Scouter Verde DBZ', 310, '📟', '#22c55e', 'visor', 'Medidor de Ki clásico en la sien'],
             ['temple_visor_red', 'Scouter Rango Z Rojo', 350, '📡', '#ef4444', 'visor', 'Medidor de poder en la sien'],
             ['temple_shades_neon', 'Gafas Neón TikTok', 180, '🕶️', '#FE2C55', 'shades', 'Gafas oscuras con marco neón'],
             ['temple_shades_gold', 'Gafas VIP Oro', 260, '😎', '#FFD700', 'shades', 'Montura de oro macizo'],
+            ['temple_thug_pixel', 'Gafas Pixel Thug Life', 240, '👾', '#ffffff', 'shades', 'Gafas pixeladas estilo Roblox'],
             ['temple_mic_headset', 'Micro de Sien Escenario', 210, '🎙️', '#1DB954', 'mic', 'Micrófono profesional en la sien'],
             ['temple_blush_kawaii', 'Rubor Estrellas Kawaii', 95, '🌸', '#f472b6', 'star', 'Brillo facial estilo anime'],
             ['temple_cyber_circuit', 'Circuito Neón en Sien', 240, '🔌', '#38bdf8', 'tribal', 'Líneas LED en la sien'],
             ['temple_flames_sien', 'Llamas en la Sien', 290, '🔥', '#f97316', 'bolt', 'Fuego lateral en el rostro'],
             ['temple_diamond_mark', 'Gema Incrustada en Sien', 320, '💎', '#818cf8', 'star', 'Diamante brillante en la sien'],
+            ['temple_oni_mask', 'Media Máscara Oni Neón', 390, '👹', '#ef4444', 'shades', 'Máscara samurai futurista'],
             ['temple_pro_spotify', 'Emblema Prof. Spotify', 450, '👑', '#1DB954', 'visor', 'Visor holográfico verde']
         ];
         templeSpecs.forEach(([id, name, price, icon, colorHex, style, desc]) => {
             items.push({ id, cat: 'temple', name, price, icon, colorHex, style, desc });
         });
 
-        // 2) PEINADOS Y GORROS (19 variaciones)
+        // 2) PEINADOS Y GORROS (25 variaciones)
         const hairSpecs = [
-            ['hair_spiky_black', 'Spiky Anime Negro', 80, '🦔', '#18181b', 'spiky'],
-            ['hair_spiky_blonde', 'Super Saiyajin Dorado', 240, '⚡', '#facc15', 'spiky'],
-            ['hair_spiky_cyan', 'Spiky Neón Cyan', 190, '🩵', '#00F2EA', 'spiky'],
-            ['hair_spiky_pink', 'Spiky Rosa TikTok', 190, '🩷', '#FE2C55', 'spiky'],
-            ['hair_spiky_red', 'Spiky Carmesí Rango Z', 280, '🔥', '#ef4444', 'spiky'],
+            ['hair_spiky_black', 'Pelo Goku Clásico Negro', 110, '🥋', '#18181b', 'spiky'],
+            ['hair_spiky_blonde', 'Super Saiyajin Dorado', 260, '⚡', '#facc15', 'spiky'],
+            ['hair_spiky_blue', 'Super Saiyajin Blue', 340, '💠', '#00F2EA', 'spiky'],
+            ['hair_spiky_ui', 'Ultra Instinto Plateado', 490, '🤍', '#f1f5f9', 'spiky'],
+            ['hair_spiky_rose', 'Super Saiyajin Rosé', 380, '🌸', '#f43f5e', 'spiky'],
+            ['hair_spiky_red', 'Super Saiyajin Dios Rojo', 320, '🔥', '#ef4444', 'spiky'],
             ['hair_long_brown', 'Melena Larga Castaña', 100, '🌊', '#451a03', 'long'],
             ['hair_long_silver', 'Melena Plata Platino', 210, '🤍', '#e2e8f0', 'long'],
             ['hair_long_purple', 'Melena Ultravioleta', 220, '💜', '#9333ea', 'long'],
             ['hair_long_emerald', 'Melena Esmeralda Spotify', 250, '💚', '#1DB954', 'long'],
             ['hair_mohawk_neon', 'Cresta Punk Neón', 230, '🎸', '#00F2EA', 'mohawk'],
             ['hair_mohawk_fire', 'Cresta Fuego Infernal', 270, '🔥', '#f97316', 'mohawk'],
+            ['hair_bandana_ninja', 'Bandana Ninja Torneo', 170, '🥷', '#1e293b', 'cap'],
             ['hair_cap_spotify', 'Gorra Oficial Spotify', 150, '🧢', '#1DB954', 'cap'],
             ['hair_cap_tiktok', 'Gorra Neón TikTok', 160, '🧢', '#FE2C55', 'cap'],
             ['hair_cap_gold', 'Gorra Edición Oro', 260, '🧢', '#FFD700', 'cap'],
+            ['hair_tophat_vip', 'Sombrero de Copa Caballero', 290, '🎩', '#18181b', 'crown'],
+            ['hair_demon_horns', 'Cuernos Demoníacos Neón', 360, '😈', '#dc2626', 'spiky'],
             ['hair_dj_helmet', 'Casco DJ Futurista', 420, '🎧', '#00F2EA', 'helmet'],
             ['hair_daft_gold', 'Casco Daft Punk Oro', 520, '🤖', '#FFD700', 'helmet'],
             ['hair_crown_gold', 'Corona Rey del Quiz', 480, '👑', '#FFD700', 'crown'],
             ['hair_crown_spotify', 'Corona Prof. Spotify', 650, '👑', '#1DB954', 'crown'],
-            ['hair_afro_disco', 'Afro Estrella Disco', 175, '🕺', '#271c19', 'afro']
+            ['hair_afro_disco', 'Afro Estrella Disco', 175, '🕺', '#271c19', 'afro'],
+            ['hair_saiyan_tail_crown', 'Diadema Esfera 4 Estrellas', 330, '🟠', '#f97316', 'crown'],
+            ['hair_cyber_hood', 'Capucha Cibernética Neón', 275, '🧥', '#0f172a', 'helmet']
         ];
         hairSpecs.forEach(([id, name, price, icon, colorHex, style]) => {
             items.push({ id, cat: 'hair', name, price, icon, colorHex, style, desc: 'Estilo 3D Roblox/Mii' });
         });
 
-        // 3) CAMISETAS / CHAQUETAS / SKINS DE TORSO (24 variaciones)
+        // 3) CAMISETAS / ARMADURAS / SKINS DE TORSO (28 variaciones)
         const topSpecs = [
+            ['top_goku_gi', 'Gi Combate Naranja Torneo', 220, '🥋', '#f97316', '#1d4ed8', 'armor'],
+            ['top_vegeta_armor', 'Armadura Saiyajin Real', 320, '🛡️', '#1d4ed8', '#facc15', 'armor'],
+            ['top_piccolo_gi', 'Traje Demonio Morado', 240, '💜', '#6b21a8', '#dc2626', 'armor'],
+            ['top_ui_shirt', 'Camiseta Ultra Instinto', 440, '⚡', '#1e3a8a', '#e2e8f0', 'tee'],
             ['top_tiktok_tee', 'Camiseta TikTok Pulse', 95, '🎶', '#111118', '#00F2EA', 'hoodie'],
             ['top_spotify_tee', 'Camiseta Spotify Green', 95, '🟢', '#1DB954', '#052e16', 'tee'],
             ['top_hoodie_purple', 'Hoodie Gamer Morado', 140, '🧥', '#7c3aed', '#ddd6fe', 'hoodie'],
@@ -1094,8 +1211,10 @@
             items.push({ id, cat: 'top', name, price, icon, colorHex, accentHex, style, desc: 'Torso 3D estilo Roblox' });
         });
 
-        // 4) PANTALONES (15 variaciones)
+        // 4) PANTALONES (18 variaciones)
         const bottomSpecs = [
+            ['bottom_goku_pants', 'Pantalón Gi Combate Naranja', 160, '🥋', '#f97316', '#1d4ed8', 'jogger'],
+            ['bottom_saiyan_tights', 'Mallas Combate Saiyajin', 190, '🛡️', '#1e3a8a', '#facc15', 'pants'],
             ['bottom_jeans_blue', 'Vaqueros Clásicos Azules', 85, '👖', '#1d4ed8', '#60a5fa', 'pants'],
             ['bottom_jeans_black', 'Vaqueros Pitillo Negros', 95, '👖', '#18181b', '#3f3f46', 'pants'],
             ['bottom_cargo_green', 'Pantalón Cargo Militar', 130, '🩳', '#3f6212', '#84cc16', 'cargo'],
@@ -1110,14 +1229,17 @@
             ['bottom_rangoz_legs', 'Pantalón Armadura Rango Z', 460, '⚡', '#7f1d1d', '#FFD700', 'cargo'],
             ['bottom_pro_spotify', 'Pantalón Prof. Spotify', 550, '👑', '#064e3b', '#1DB954', 'pants'],
             ['bottom_cyber_purple', 'Mallas Cibernéticas Neón', 240, '💜', '#4c1d95', '#e879f9', 'jogger'],
-            ['bottom_lava_legs', 'Pantalón Magma Ardiente', 340, '🔥', '#7c2d12', '#fb923c', 'jogger']
+            ['bottom_lava_legs', 'Pantalón Magma Ardiente', 340, '🔥', '#7c2d12', '#fb923c', 'jogger'],
+            ['bottom_ui_pants', 'Pantalón Ultra Instinto', 420, '🤍', '#e2e8f0', '#00F2EA', 'jogger']
         ];
         bottomSpecs.forEach(([id, name, price, icon, colorHex, accentHex, style]) => {
             items.push({ id, cat: 'bottom', name, price, icon, colorHex, accentHex, style, desc: 'Piernas 3D personalizables' });
         });
 
-        // 5) CALZADO (10 variaciones)
+        // 5) CALZADO (14 variaciones)
         const shoesSpecs = [
+            ['shoes_saiyan_boots', 'Botas Blancas Saiyajin', 180, '👢', '#f8fafc', '#facc15', 'boots'],
+            ['shoes_martial_boots', 'Botas Torneo Artes Marciales', 140, '🥋', '#1e3a8a', '#ef4444', 'boots'],
             ['shoes_black', 'Zapatillas Negras Urbanas', 75, '👟', '#18181b', '#52525b', 'sneaker'],
             ['shoes_red_jordan', 'Zapatillas Air Rojas', 150, '👟', '#dc2626', '#ffffff', 'high'],
             ['shoes_neon_cyan', 'Sneakers LED Cyan', 190, '👟', '#09090b', '#00F2EA', 'high'],
@@ -1127,24 +1249,36 @@
             ['shoes_gold_boots', 'Botas de Oro Leyenda', 360, '👢', '#eab308', '#fef08a', 'boots'],
             ['shoes_diamond_shoes', 'Calzado de Diamante', 410, '💎', '#3b82f6', '#dbeafe', 'boots'],
             ['shoes_rangoz_boots', 'Botas Rango Z', 480, '⚡', '#991b1b', '#FFD700', 'boots'],
-            ['shoes_pro_spotify', 'Zapatos Gala Prof. Spotify', 520, '👑', '#064e3b', '#1DB954', 'sneaker']
+            ['shoes_pro_spotify', 'Zapatos Gala Prof. Spotify', 520, '👑', '#064e3b', '#1DB954', 'sneaker'],
+            ['shoes_jet_boots', 'Botas Propulsoras Neón', 390, '🚀', '#0f172a', '#00F2EA', 'boots'],
+            ['shoes_fire_kicks', 'Zapatillas Fuego Shenron', 330, '🐉', '#166534', '#facc15', 'high']
         ];
         shoesSpecs.forEach(([id, name, price, icon, colorHex, accentHex, style]) => {
             items.push({ id, cat: 'shoes', name, price, icon, colorHex, accentHex, style, desc: 'Calzado 3D con suela neón' });
         });
 
-        // 6) AURAS, ALAS Y MOCHILAS 3D (10 variaciones)
+        // 6) ESPALDA, AURAS, ESPADAS Y ESFERAS DEL DRAGÓN 3D (20 variaciones)
         const accSpecs = [
+            ['acc_dragon_balls', '7 Esferas del Dragón Orbitando', 590, '🟠', '#f97316', 'dragonballs'],
+            ['acc_aura_ssj', 'Aura Super Saiyajin Dorada', 480, '🔥', '#facc15', 'aura'],
+            ['acc_aura_ui', 'Aura Ultra Instinto Plateada', 640, '🤍', '#e2e8f0', 'aura'],
+            ['acc_z_sword', 'Espada Z Legendaria Espalda', 420, '🗡️', '#38bdf8', 'sword'],
+            ['acc_power_pole', 'Bastón Mágico Rojo Espalda', 290, '🥢', '#dc2626', 'sword'],
+            ['acc_turtle_shell', 'Caparazón Tortuga Torneo', 260, '🐢', '#7c2d12', 'backpack'],
+            ['acc_jetpack_music', 'Jetpack Musical Propulsor', 450, '🚀', '#00F2EA', 'backpack'],
             ['acc_headphones_green', 'Cascos DJ Spotify 3D', 180, '🎧', '#1DB954', 'headphones'],
             ['acc_headphones_cyan', 'Cascos Gamer Cyan 3D', 190, '🎧', '#00F2EA', 'headphones'],
             ['acc_speaker_pack', 'Mochila Subwoofer 3D', 290, '🔊', '#FE2C55', 'backpack'],
-            ['acc_guitar_back', 'Guitarra Eléctrica Espalda', 340, '🎸', '#ef4444', 'guitar'],
+            ['acc_guitar_back', 'Guitarra Eléctrica Espalda', 340, '🎸', '#ef4444', 'sword'],
+            ['acc_wings_dragon', 'Alas de Dragón Shenron 3D', 550, '🐉', '#16a34a', 'wings'],
             ['acc_wings_cyan', 'Alas de Neón Cyan 3D', 460, '🪽', '#00F2EA', 'wings'],
             ['acc_wings_pink', 'Alas TikTok Neón 3D', 460, '🪽', '#FE2C55', 'wings'],
             ['acc_wings_gold', 'Alas Angelicales Doradas', 580, '👼', '#FFD700', 'wings'],
             ['acc_aura_xp', 'Aura de Energía XP Verde', 520, '🌀', '#1DB954', 'aura'],
             ['acc_aura_rangoz', 'Aura Eléctrica Rango Z', 680, '⚡', '#ef4444', 'aura'],
-            ['acc_halo_spotify', 'Aureola Prof. de Spotify', 750, '💫', '#1DB954', 'halo']
+            ['acc_halo_angel', 'Aureola del Otro Mundo', 350, '😇', '#facc15', 'halo'],
+            ['acc_halo_spotify', 'Aureola Prof. de Spotify', 750, '💫', '#1DB954', 'halo'],
+            ['acc_cape_hero', 'Capa Roja de Campeón', 370, '🦸', '#dc2626', 'wings']
         ];
         accSpecs.forEach(([id, name, price, icon, colorHex, style]) => {
             items.push({ id, cat: 'accessory', name, price, icon, colorHex, style, desc: 'Objeto 3D acoplado al avatar' });
@@ -1191,8 +1325,246 @@
     ];
 
     // =========================================================================
-    // 3. MOTOR 3D REAL CON THREE.JS (AVATAR ESTILO ROBLOX / WII MII 360°)
+    // 3. CONSTRUCTOR REUTILIZABLE DE AVATAR 3D (ESTUDIO + MAPA TORNEO DBZ)
     // =========================================================================
+    function buildAvatar3DMesh(avatarData) {
+        const rootGroup = new THREE.Group();
+        const findItem = (id) => MII_CATALOG.find(x => x.id === id) || {};
+        const skinCol = new THREE.Color(avatarData.skin || '#f1c27d');
+        const topItem = findItem(avatarData.top);
+        const botItem = findItem(avatarData.bottom);
+        const shoeItem = findItem(avatarData.shoes);
+        const hairItem = findItem(avatarData.hair);
+        const templeItem = findItem(avatarData.temple);
+        const accItem = findItem(avatarData.accessory);
+        const isFemale = avatarData.gender === 'female';
+
+        const skinMat = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.45 });
+        const topMat = new THREE.MeshStandardMaterial({
+            color: new THREE.Color(topItem.colorHex || '#f4f4f5'),
+            roughness: topItem.style === 'armor' ? 0.25 : 0.6,
+            metalness: topItem.style === 'armor' ? 0.65 : 0.1
+        });
+        const accentMat = new THREE.MeshStandardMaterial({
+            color: new THREE.Color(topItem.accentHex || '#1db954'),
+            emissive: new THREE.Color(topItem.accentHex || '#000000'),
+            emissiveIntensity: 0.25
+        });
+        const botMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(botItem.colorHex || '#52525b'), roughness: 0.65 });
+        const botStripeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(botItem.accentHex || '#3f3f46') });
+        const shoeMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(shoeItem.colorHex || '#f4f4f5'), roughness: 0.4 });
+        const soleMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(shoeItem.accentHex || '#9ca3af') });
+
+        // Piernas y Calzado 3D estilo Roblox/Mii
+        const leftLeg = new THREE.Group();
+        leftLeg.position.set(-0.22, 0.78, 0);
+        const legMeshL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.66, 0.34), botMat);
+        legMeshL.position.y = -0.33;
+        leftLeg.add(legMeshL);
+        const stripeL = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.62, 0.36), botStripeMat);
+        stripeL.position.set(-0.16, -0.33, 0);
+        leftLeg.add(stripeL);
+        const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.16, 0.44), shoeMat);
+        shoeL.position.set(0, -0.70, 0.05);
+        leftLeg.add(shoeL);
+        const soleL = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.05, 0.45), soleMat);
+        soleL.position.set(0, -0.76, 0.05);
+        leftLeg.add(soleL);
+        rootGroup.add(leftLeg);
+
+        const rightLeg = leftLeg.clone();
+        rightLeg.position.set(0.22, 0.78, 0);
+        rightLeg.children[1].position.x = 0.16;
+        rootGroup.add(rightLeg);
+
+        // Torso 3D
+        const torsoW = isFemale ? 0.74 : 0.84;
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(torsoW, 0.86, 0.44), topMat);
+        torso.position.set(0, 1.22, 0);
+        rootGroup.add(torso);
+
+        const chestBadge = new THREE.Mesh(new THREE.BoxGeometry(torsoW * 0.55, 0.42, 0.46), accentMat);
+        chestBadge.position.set(0, 1.26, 0);
+        rootGroup.add(chestBadge);
+
+        // Brazos y manos 3D
+        const leftArm = new THREE.Group();
+        leftArm.position.set(-(torsoW / 2 + 0.17), 1.56, 0);
+        const armMeshL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.64, 0.28), topMat);
+        armMeshL.position.y = -0.32;
+        leftArm.add(armMeshL);
+        const handL = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), skinMat);
+        handL.position.y = -0.68;
+        leftArm.add(handL);
+        rootGroup.add(leftArm);
+
+        const rightArm = leftArm.clone();
+        rightArm.position.set(torsoW / 2 + 0.17, 1.56, 0);
+        rootGroup.add(rightArm);
+
+        // Cabeza 3D
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 2.02, 0);
+
+        const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.44, 28, 28), skinMat);
+        headMesh.scale.set(1.0, 1.08, 0.96);
+        headGroup.add(headMesh);
+
+        const eyeColor = avatarData.eyes === 'anime' ? 0x00f2ea : avatarData.eyes === 'cyber' ? 0xfe2c55 : 0x111118;
+        const eyeMat = new THREE.MeshBasicMaterial({ color: eyeColor });
+        const eyeH = avatarData.eyes === 'chill' ? 0.03 : 0.085;
+        const eyeGeo = new THREE.SphereGeometry(0.065, 14, 14);
+        const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+        eyeL.scale.set(1, eyeH / 0.065, 0.5);
+        eyeL.position.set(-0.15, 0.04, 0.40);
+        headGroup.add(eyeL);
+
+        const eyeR = eyeL.clone();
+        eyeR.position.x = 0.15;
+        headGroup.add(eyeR);
+
+        const smile = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 8, 20, Math.PI), new THREE.MeshBasicMaterial({ color: 0x7f1d1d }));
+        smile.rotation.z = Math.PI;
+        smile.position.set(0, -0.10, 0.41);
+        headGroup.add(smile);
+
+        // SIEN Y ROSTRO
+        if (templeItem.style && templeItem.style !== 'none') {
+            const tMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(templeItem.colorHex || '#00f2ea') });
+            if (templeItem.style === 'visor') {
+                const visor = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.14, 0.25), new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(templeItem.colorHex), transparent: true, opacity: 0.78, emissive: new THREE.Color(templeItem.colorHex), emissiveIntensity: 0.5
+                }));
+                visor.position.set(0.18, 0.05, 0.36);
+                headGroup.add(visor);
+            } else if (templeItem.style === 'shades') {
+                const frame = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.16, 0.12), new THREE.MeshBasicMaterial({ color: 0x09090b }));
+                frame.position.set(0, 0.05, 0.41);
+                headGroup.add(frame);
+                const rim = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.19, 0.08), tMat);
+                rim.position.set(0, 0.05, 0.40);
+                headGroup.add(rim);
+            } else {
+                const markGeo = templeItem.style === 'bolt' || templeItem.style === 'scar'
+                    ? new THREE.BoxGeometry(0.05, 0.22, 0.16)
+                    : new THREE.OctahedronGeometry(0.075, 0);
+                const markL = new THREE.Mesh(markGeo, tMat);
+                markL.position.set(-0.42, 0.06, 0.14);
+                markL.rotation.z = 0.35;
+                headGroup.add(markL);
+
+                const markR = markL.clone();
+                markR.position.x = 0.42;
+                markR.rotation.z = -0.35;
+                headGroup.add(markR);
+            }
+        }
+
+        // PEINADOS Y SOMBREROS 3D
+        const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(hairItem.colorHex || '#271c19'), roughness: 0.4 });
+        if (hairItem.style === 'spiky') {
+            for (let i = -2; i <= 2; i++) {
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.42, 8), hairMat);
+                cone.position.set(i * 0.13, 0.48, -0.02);
+                cone.rotation.z = -i * 0.24;
+                headGroup.add(cone);
+            }
+        } else if (hairItem.style === 'crown') {
+            const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.20, 8), new THREE.MeshStandardMaterial({
+                color: new THREE.Color(hairItem.colorHex), metalness: 0.8, roughness: 0.2, emissive: new THREE.Color(hairItem.colorHex), emissiveIntensity: 0.3
+            }));
+            crown.position.set(0, 0.50, 0);
+            headGroup.add(crown);
+        } else if (hairItem.style === 'helmet') {
+            const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.49, 24, 24), new THREE.MeshStandardMaterial({
+                color: new THREE.Color(hairItem.colorHex), metalness: 0.85, roughness: 0.15
+            }));
+            headGroup.add(helmet);
+        } else if (hairItem.style === 'cap') {
+            const dome = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 16, 0, Math.PI * 2, 0, Math.PI / 2), hairMat);
+            dome.position.y = 0.06;
+            headGroup.add(dome);
+            const brim = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.32), hairMat);
+            brim.position.set(0, 0.16, 0.44);
+            headGroup.add(brim);
+        } else {
+            const capHair = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 20, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+            capHair.position.y = 0.03;
+            headGroup.add(capHair);
+            if (isFemale || hairItem.style === 'long') {
+                const backLong = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.72, 0.32), hairMat);
+                backLong.position.set(0, -0.22, -0.24);
+                headGroup.add(backLong);
+            }
+        }
+
+        rootGroup.add(headGroup);
+
+        // ACCESORIOS 3D DE ESPALDA / AURAS / ALAS / ESPADA Z / ESFERAS DEL DRAGÓN
+        let auraMesh = null;
+        if (accItem.style && accItem.style !== 'none') {
+            const aMat = new THREE.MeshStandardMaterial({
+                color: new THREE.Color(accItem.colorHex || '#00f2ea'),
+                emissive: new THREE.Color(accItem.colorHex || '#00f2ea'),
+                emissiveIntensity: 0.45
+            });
+
+            if (accItem.style === 'wings') {
+                const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.55, 0.06), aMat);
+                wingL.position.set(-0.55, 1.38, -0.26);
+                wingL.rotation.y = 0.35;
+                wingL.rotation.z = 0.25;
+                rootGroup.add(wingL);
+
+                const wingR = wingL.clone();
+                wingR.position.x = 0.55;
+                wingR.rotation.y = -0.35;
+                wingR.rotation.z = -0.25;
+                rootGroup.add(wingR);
+            } else if (accItem.style === 'sword') {
+                const blade = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.35, 0.04), aMat);
+                blade.position.set(0, 1.45, -0.28);
+                blade.rotation.z = 0.55;
+                rootGroup.add(blade);
+            } else if (accItem.style === 'dragonballs') {
+                const orbitGroup = new THREE.Group();
+                orbitGroup.position.y = 1.35;
+                const ballMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.6, roughness: 0.15 });
+                for (let b = 0; b < 7; b++) {
+                    const ang = (b / 7) * Math.PI * 2;
+                    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), ballMat);
+                    ball.position.set(Math.cos(ang) * 0.95, Math.sin(b * 1.4) * 0.22, Math.sin(ang) * 0.95);
+                    orbitGroup.add(ball);
+                }
+                rootGroup.add(orbitGroup);
+                auraMesh = orbitGroup;
+            } else if (accItem.style === 'headphones') {
+                const band = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.04, 10, 24, Math.PI), new THREE.MeshBasicMaterial({ color: 0x18181b }));
+                band.position.set(0, 0.06, 0);
+                headGroup.add(band);
+                const cupL = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.09, 16), aMat);
+                cupL.rotation.z = Math.PI / 2;
+                cupL.position.set(-0.47, 0.04, 0);
+                headGroup.add(cupL);
+                const cupR = cupL.clone();
+                cupR.position.x = 0.47;
+                headGroup.add(cupR);
+            } else if (accItem.style === 'backpack') {
+                const pack = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.65, 0.26), aMat);
+                pack.position.set(0, 1.26, -0.32);
+                rootGroup.add(pack);
+            } else if (accItem.style === 'aura' || accItem.style === 'halo') {
+                const aura = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.04, 12, 48), aMat);
+                aura.rotation.x = Math.PI / 2;
+                aura.position.y = accItem.style === 'halo' ? 2.65 : 0.25;
+                rootGroup.add(aura);
+                auraMesh = aura;
+            }
+        }
+
+        return { rootGroup, leftArm, rightArm, leftLeg, rightLeg, headGroup, auraMesh };
+    }
+
     const avatar3D = {
         scene: null,
         camera: null,
@@ -1227,7 +1599,6 @@
             this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             container.appendChild(this.renderer.domElement);
 
-            // Iluminación estudio neón
             const amb = new THREE.AmbientLight(0xffffff, 0.72);
             this.scene.add(amb);
 
@@ -1243,7 +1614,6 @@
             rimPink.position.set(3, 2.0, -2);
             this.scene.add(rimPink);
 
-            // Plataforma pedestal 3D
             const pedGeo = new THREE.CylinderGeometry(1.15, 1.28, 0.14, 32);
             const pedMat = new THREE.MeshStandardMaterial({ color: 0x141829, metalness: 0.6, roughness: 0.3 });
             const ped = new THREE.Mesh(pedGeo, pedMat);
@@ -1257,10 +1627,6 @@
             ring.position.y = 0.01;
             this.scene.add(ring);
 
-            this.rootGroup = new THREE.Group();
-            this.scene.add(this.rootGroup);
-
-            // Controles de rotación ratón y táctil
             const dom = this.renderer.domElement;
             dom.addEventListener('mousedown', (e) => { this.isDragging = true; this.prevX = e.clientX; });
             window.addEventListener('mouseup', () => { this.isDragging = false; });
@@ -1307,231 +1673,19 @@
         },
 
         rebuild(avatarData) {
-            if (!this.rootGroup) return;
-            while (this.rootGroup.children.length > 0) {
-                this.rootGroup.remove(this.rootGroup.children[0]);
+            if (!this.scene) return;
+            if (this.rootGroup) {
+                this.scene.remove(this.rootGroup);
             }
-            this.auraMesh = null;
-
-            const findItem = (id) => MII_CATALOG.find(x => x.id === id) || {};
-            const skinCol = new THREE.Color(avatarData.skin || '#f1c27d');
-            const topItem = findItem(avatarData.top);
-            const botItem = findItem(avatarData.bottom);
-            const shoeItem = findItem(avatarData.shoes);
-            const hairItem = findItem(avatarData.hair);
-            const templeItem = findItem(avatarData.temple);
-            const accItem = findItem(avatarData.accessory);
-            const isFemale = avatarData.gender === 'female';
-
-            const skinMat = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.45 });
-            const topMat = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(topItem.colorHex || '#f4f4f5'),
-                roughness: topItem.style === 'armor' ? 0.25 : 0.6,
-                metalness: topItem.style === 'armor' ? 0.65 : 0.1
-            });
-            const accentMat = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(topItem.accentHex || '#1db954'),
-                emissive: new THREE.Color(topItem.accentHex || '#000000'),
-                emissiveIntensity: 0.25
-            });
-            const botMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(botItem.colorHex || '#52525b'), roughness: 0.65 });
-            const botStripeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(botItem.accentHex || '#3f3f46') });
-            const shoeMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(shoeItem.colorHex || '#f4f4f5'), roughness: 0.4 });
-            const soleMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(shoeItem.accentHex || '#9ca3af') });
-
-            // Piernas y Calzado 3D estilo Roblox/Mii
-            this.leftLeg = new THREE.Group();
-            this.leftLeg.position.set(-0.22, 0.78, 0);
-            const legMeshL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.66, 0.34), botMat);
-            legMeshL.position.y = -0.33;
-            this.leftLeg.add(legMeshL);
-            const stripeL = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.62, 0.36), botStripeMat);
-            stripeL.position.set(-0.16, -0.33, 0);
-            this.leftLeg.add(stripeL);
-            const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.16, 0.44), shoeMat);
-            shoeL.position.set(0, -0.70, 0.05);
-            this.leftLeg.add(shoeL);
-            const soleL = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.05, 0.45), soleMat);
-            soleL.position.set(0, -0.76, 0.05);
-            this.leftLeg.add(soleL);
-            this.rootGroup.add(this.leftLeg);
-
-            this.rightLeg = this.leftLeg.clone();
-            this.rightLeg.position.set(0.22, 0.78, 0);
-            this.rightLeg.children[1].position.x = 0.16;
-            this.rootGroup.add(this.rightLeg);
-
-            // Torso 3D (más estilizado si es mujer)
-            const torsoW = isFemale ? 0.74 : 0.84;
-            const torsoGeo = new THREE.BoxGeometry(torsoW, 0.86, 0.44);
-            const torso = new THREE.Mesh(torsoGeo, topMat);
-            torso.position.set(0, 1.22, 0);
-            this.rootGroup.add(torso);
-
-            // Detalle frontal en torso (pechera / corbata / logo)
-            const chestBadge = new THREE.Mesh(new THREE.BoxGeometry(torsoW * 0.55, 0.42, 0.46), accentMat);
-            chestBadge.position.set(0, 1.26, 0);
-            this.rootGroup.add(chestBadge);
-
-            // Brazos y manos 3D
-            this.leftArm = new THREE.Group();
-            this.leftArm.position.set(-(torsoW / 2 + 0.17), 1.56, 0);
-            const armMeshL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.64, 0.28), topMat);
-            armMeshL.position.y = -0.32;
-            this.leftArm.add(armMeshL);
-            const handL = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), skinMat);
-            handL.position.y = -0.68;
-            this.leftArm.add(handL);
-            this.rootGroup.add(this.leftArm);
-
-            this.rightArm = this.leftArm.clone();
-            this.rightArm.position.set(torsoW / 2 + 0.17, 1.56, 0);
-            this.rootGroup.add(this.rightArm);
-
-            // Cabeza 3D estilo Wii Mii / Roblox suave
-            this.headGroup = new THREE.Group();
-            this.headGroup.position.set(0, 2.02, 0);
-
-            const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.44, 28, 28), skinMat);
-            headMesh.scale.set(1.0, 1.08, 0.96);
-            this.headGroup.add(headMesh);
-
-            // Ojos 3D
-            const eyeColor = avatarData.eyes === 'anime' ? 0x00f2ea : avatarData.eyes === 'cyber' ? 0xfe2c55 : 0x111118;
-            const eyeMat = new THREE.MeshBasicMaterial({ color: eyeColor });
-            const eyeH = avatarData.eyes === 'chill' ? 0.03 : 0.085;
-            const eyeGeo = new THREE.SphereGeometry(0.065, 14, 14);
-            const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
-            eyeL.scale.set(1, eyeH / 0.065, 0.5);
-            eyeL.position.set(-0.15, 0.04, 0.40);
-            this.headGroup.add(eyeL);
-
-            const eyeR = eyeL.clone();
-            eyeR.position.x = 0.15;
-            this.headGroup.add(eyeR);
-
-            // Sonrisa 3D
-            const smile = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 8, 20, Math.PI), new THREE.MeshBasicMaterial({ color: 0x7f1d1d }));
-            smile.rotation.z = Math.PI;
-            smile.position.set(0, -0.10, 0.41);
-            this.headGroup.add(smile);
-
-            // SIEN Y ROSTRO (Marcas laterales en la sien, rayos, viseras, gafas)
-            if (templeItem.style && templeItem.style !== 'none') {
-                const tMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(templeItem.colorHex || '#00f2ea') });
-                if (templeItem.style === 'visor') {
-                    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.14, 0.25), new THREE.MeshStandardMaterial({
-                        color: new THREE.Color(templeItem.colorHex), transparent: true, opacity: 0.78, emissive: new THREE.Color(templeItem.colorHex), emissiveIntensity: 0.5
-                    }));
-                    visor.position.set(0.18, 0.05, 0.36);
-                    this.headGroup.add(visor);
-                } else if (templeItem.style === 'shades') {
-                    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.16, 0.12), new THREE.MeshBasicMaterial({ color: 0x09090b }));
-                    frame.position.set(0, 0.05, 0.41);
-                    this.headGroup.add(frame);
-                    const rim = new THREE.Mesh(new THREE.BoxGeometry(0.80, 0.19, 0.08), tMat);
-                    rim.position.set(0, 0.05, 0.40);
-                    this.headGroup.add(rim);
-                } else {
-                    // Marca en ambas sienes (rayo, cicatriz, nota, estrella, tribal)
-                    const markGeo = templeItem.style === 'bolt' || templeItem.style === 'scar'
-                        ? new THREE.BoxGeometry(0.05, 0.22, 0.16)
-                        : new THREE.OctahedronGeometry(0.075, 0);
-                    const markL = new THREE.Mesh(markGeo, tMat);
-                    markL.position.set(-0.42, 0.06, 0.14);
-                    markL.rotation.z = 0.35;
-                    this.headGroup.add(markL);
-
-                    const markR = markL.clone();
-                    markR.position.x = 0.42;
-                    markR.rotation.z = -0.35;
-                    this.headGroup.add(markR);
-                }
-            }
-
-            // PEINADOS Y SOMBREROS 3D
-            const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(hairItem.colorHex || '#271c19'), roughness: 0.4 });
-            if (hairItem.style === 'spiky') {
-                for (let i = -2; i <= 2; i++) {
-                    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.36, 8), hairMat);
-                    cone.position.set(i * 0.13, 0.46, -0.02);
-                    cone.rotation.z = -i * 0.22;
-                    this.headGroup.add(cone);
-                }
-            } else if (hairItem.style === 'crown') {
-                const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.20, 8), new THREE.MeshStandardMaterial({
-                    color: new THREE.Color(hairItem.colorHex), metalness: 0.8, roughness: 0.2, emissive: new THREE.Color(hairItem.colorHex), emissiveIntensity: 0.3
-                }));
-                crown.position.set(0, 0.50, 0);
-                this.headGroup.add(crown);
-            } else if (hairItem.style === 'helmet') {
-                const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.49, 24, 24), new THREE.MeshStandardMaterial({
-                    color: new THREE.Color(hairItem.colorHex), metalness: 0.85, roughness: 0.15
-                }));
-                this.headGroup.add(helmet);
-            } else if (hairItem.style === 'cap') {
-                const dome = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 16, 0, Math.PI * 2, 0, Math.PI / 2), hairMat);
-                dome.position.y = 0.06;
-                this.headGroup.add(dome);
-                const brim = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.32), hairMat);
-                brim.position.set(0, 0.16, 0.44);
-                this.headGroup.add(brim);
-            } else {
-                const capHair = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 20, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-                capHair.position.y = 0.03;
-                this.headGroup.add(capHair);
-                if (isFemale || hairItem.style === 'long') {
-                    const backLong = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.72, 0.32), hairMat);
-                    backLong.position.set(0, -0.22, -0.24);
-                    this.headGroup.add(backLong);
-                }
-            }
-
-            this.rootGroup.add(this.headGroup);
-
-            // ACCESORIOS 3D DE ESPALDA / AURAS / ALAS
-            if (accItem.style && accItem.style !== 'none') {
-                const aMat = new THREE.MeshStandardMaterial({
-                    color: new THREE.Color(accItem.colorHex || '#00f2ea'),
-                    emissive: new THREE.Color(accItem.colorHex || '#00f2ea'),
-                    emissiveIntensity: 0.45
-                });
-
-                if (accItem.style === 'wings') {
-                    const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.55, 0.06), aMat);
-                    wingL.position.set(-0.55, 1.38, -0.26);
-                    wingL.rotation.y = 0.35;
-                    wingL.rotation.z = 0.25;
-                    this.rootGroup.add(wingL);
-
-                    const wingR = wingL.clone();
-                    wingR.position.x = 0.55;
-                    wingR.rotation.y = -0.35;
-                    wingR.rotation.z = -0.25;
-                    this.rootGroup.add(wingR);
-                } else if (accItem.style === 'headphones') {
-                    const band = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.04, 10, 24, Math.PI), new THREE.MeshBasicMaterial({ color: 0x18181b }));
-                    band.position.set(0, 0.06, 0);
-                    this.headGroup.add(band);
-                    const cupL = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.09, 16), aMat);
-                    cupL.rotation.z = Math.PI / 2;
-                    cupL.position.set(-0.47, 0.04, 0);
-                    this.headGroup.add(cupL);
-                    const cupR = cupL.clone();
-                    cupR.position.x = 0.47;
-                    this.headGroup.add(cupR);
-                } else if (accItem.style === 'backpack' || accItem.style === 'guitar') {
-                    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.65, 0.26), aMat);
-                    pack.position.set(0, 1.26, -0.32);
-                    this.rootGroup.add(pack);
-                } else if (accItem.style === 'aura' || accItem.style === 'halo') {
-                    const aura = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.04, 12, 48), aMat);
-                    aura.rotation.x = Math.PI / 2;
-                    aura.position.y = accItem.style === 'halo' ? 2.65 : 0.25;
-                    this.rootGroup.add(aura);
-                    this.auraMesh = aura;
-                }
-            }
+            const built = buildAvatar3DMesh(avatarData);
+            this.rootGroup = built.rootGroup;
+            this.leftArm = built.leftArm;
+            this.rightArm = built.rightArm;
+            this.leftLeg = built.leftLeg;
+            this.rightLeg = built.rightLeg;
+            this.headGroup = built.headGroup;
+            this.auraMesh = built.auraMesh;
+            this.scene.add(this.rootGroup);
         },
 
         animate() {
@@ -1559,7 +1713,494 @@
             }
 
             if (this.auraMesh) {
-                this.auraMesh.rotation.z = t * 1.5;
+                this.auraMesh.rotation.y = t * 1.6;
+            }
+
+            this.renderer.render(this.scene, this.camera);
+        }
+    };
+
+    // =========================================================================
+    // 3B. MAPA 3D INTERACTIVO: TORNEO DE ARTES MARCIALES DE DRAGON BALL
+    // =========================================================================
+    const dbzWorld = {
+        initialized: false,
+        scene: null,
+        camera: null,
+        renderer: null,
+        playerRig: null,
+        playerPos: new THREE.Vector3(0, 0.85, 3.5),
+        playerVelY: 0,
+        playerYaw: Math.PI,
+        camYaw: 0,
+        camPitch: 0.32,
+        isDraggingCam: false,
+        prevMouseX: 0,
+        prevMouseY: 0,
+        keys: {},
+        isFlying: false,
+        isChargingKi: false,
+        kiAuraGroup: null,
+        dragonBallsGroup: null,
+        npcList: [],
+        nearbyNPC: null,
+        clock: new THREE.Clock(),
+
+        init() {
+            const wrap = document.getElementById('dbz-world-canvas-wrap');
+            if (!wrap || typeof THREE === 'undefined') return;
+
+            if (!this.initialized) {
+                this.initialized = true;
+                this.scene = new THREE.Scene();
+                this.scene.background = new THREE.Color(0x60a5fa);
+                this.scene.fog = new THREE.FogExp2(0x93c5fd, 0.0085);
+
+                const w = wrap.clientWidth || 720;
+                const h = wrap.clientHeight || 500;
+                this.camera = new THREE.PerspectiveCamera(55, w / h, 0.1, 250);
+
+                this.renderer = new THREE.WebGLRenderer({ antialias: true });
+                this.renderer.setSize(w, h);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                this.renderer.shadowMap.enabled = true;
+                wrap.insertBefore(this.renderer.domElement, wrap.firstChild);
+
+                // Luces del cielo soleado del Tenkaichi Budokai
+                const hemi = new THREE.HemisphereLight(0xffffff, 0x22c55e, 0.85);
+                this.scene.add(hemi);
+
+                const sun = new THREE.DirectionalLight(0xfffbeb, 1.15);
+                sun.position.set(25, 45, 20);
+                this.scene.add(sun);
+
+                this.buildTournamentStadium();
+                this.spawnStadiumNPCs();
+
+                // Eventos teclado
+                window.addEventListener('keydown', (e) => {
+                    this.keys[e.code] = true;
+                    if (document.getElementById('view-dbzworld')?.classList.contains('hidden')) return;
+                    if (e.code === 'Space') { e.preventDefault(); this.jump(); }
+                    if (e.code === 'KeyF') this.toggleFly();
+                    if (e.code === 'KeyE') this.setChargingKi(true);
+                });
+                window.addEventListener('keyup', (e) => {
+                    this.keys[e.code] = false;
+                    if (e.code === 'KeyE') this.setChargingKi(false);
+                });
+
+                // Rotación orbital de cámara con ratón/táctil
+                const dom = this.renderer.domElement;
+                dom.addEventListener('mousedown', (e) => {
+                    this.isDraggingCam = true;
+                    this.prevMouseX = e.clientX;
+                    this.prevMouseY = e.clientY;
+                });
+                window.addEventListener('mouseup', () => { this.isDraggingCam = false; });
+                window.addEventListener('mousemove', (e) => {
+                    if (!this.isDraggingCam) return;
+                    this.camYaw -= (e.clientX - this.prevMouseX) * 0.008;
+                    this.camPitch = Math.max(0.1, Math.min(1.1, this.camPitch + (e.clientY - this.prevMouseY) * 0.006));
+                    this.prevMouseX = e.clientX;
+                    this.prevMouseY = e.clientY;
+                });
+
+                dom.addEventListener('touchstart', (e) => {
+                    if (e.touches[0]) {
+                        this.isDraggingCam = true;
+                        this.prevMouseX = e.touches[0].clientX;
+                        this.prevMouseY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+                window.addEventListener('touchend', () => { this.isDraggingCam = false; });
+                window.addEventListener('touchmove', (e) => {
+                    if (!this.isDraggingCam || !e.touches[0]) return;
+                    this.camYaw -= (e.touches[0].clientX - this.prevMouseX) * 0.01;
+                    this.camPitch = Math.max(0.1, Math.min(1.1, this.camPitch + (e.touches[0].clientY - this.prevMouseY) * 0.008));
+                    this.prevMouseX = e.touches[0].clientX;
+                    this.prevMouseY = e.touches[0].clientY;
+                }, { passive: true });
+
+                window.addEventListener('resize', () => this.onResize());
+                this.animate();
+            }
+
+            this.syncPlayerAvatar();
+            this.onResize();
+        },
+
+        onResize() {
+            const wrap = document.getElementById('dbz-world-canvas-wrap');
+            if (!wrap || !this.renderer || !this.camera) return;
+            const w = wrap.clientWidth;
+            const h = wrap.clientHeight;
+            if (w > 0 && h > 0) {
+                this.camera.aspect = w / h;
+                this.camera.updateProjectionMatrix();
+                this.renderer.setSize(w, h);
+            }
+        },
+
+        toggleFullscreen() {
+            const wrap = document.getElementById('dbz-world-canvas-wrap');
+            if (!wrap) return;
+            if (!document.fullscreenElement) {
+                wrap.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        },
+
+        setKey(code, state) {
+            this.keys[code] = state;
+        },
+
+        resetPlayerPos() {
+            this.playerPos.set(0, 0.85, 3.5);
+            this.playerVelY = 0;
+            this.isFlying = false;
+            document.getElementById('dbz-fly-btn').textContent = '🕊️ Volar Ki (F)';
+        },
+
+        jump() {
+            if (this.isFlying) {
+                this.playerVelY = 6.5;
+                return;
+            }
+            const floorY = this.getGroundHeight(this.playerPos.x, this.playerPos.z);
+            if (this.playerPos.y <= floorY + 0.12) {
+                this.playerVelY = 8.5;
+                soundFX.coin();
+            } else {
+                // Doble salto activa vuelo Ki
+                this.toggleFly();
+            }
+        },
+
+        toggleFly() {
+            this.isFlying = !this.isFlying;
+            this.playerVelY = this.isFlying ? 3.5 : 0;
+            document.getElementById('dbz-fly-btn').textContent = this.isFlying ? '⬇️ Aterrizar (F)' : '🕊️ Volar Ki (F)';
+            app.toast(this.isFlying ? '🕊️ ¡Vuelo Ki activado sobre el Torneo!' : '⬇️ Aterrizando en el estadio');
+        },
+
+        setChargingKi(active) {
+            this.isChargingKi = active;
+            if (this.kiAuraGroup) {
+                this.kiAuraGroup.visible = active || this.isFlying;
+            }
+            if (active) {
+                soundFX.levelUp();
+            }
+        },
+
+        getGroundHeight(x, z) {
+            // Tatami elevado central: 22x22 unidades, altura 0.85
+            if (Math.abs(x) <= 11 && Math.abs(z) <= 11) {
+                return 0.85;
+            }
+            return 0.0;
+        },
+
+        buildTournamentStadium() {
+            // Césped exterior del recinto del Torneo
+            const grass = new THREE.Mesh(
+                new THREE.PlaneGeometry(180, 180),
+                new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.9 })
+            );
+            grass.rotation.x = -Math.PI / 2;
+            this.scene.add(grass);
+
+            // Tatami Cuadrado Elevado (22x22)
+            const tatamiBase = new THREE.Mesh(
+                new THREE.BoxGeometry(22.6, 0.85, 22.6),
+                new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.6 })
+            );
+            tatamiBase.position.y = 0.425;
+            this.scene.add(tatamiBase);
+
+            // Baldosas color crema/marfil reglamentarias del Tenkaichi Budokai
+            const tileMatLight = new THREE.MeshStandardMaterial({ color: 0xfef9c3, roughness: 0.5 });
+            const tileMatAlt = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 });
+            const tileSize = 2.0;
+            for (let gx = -5; gx <= 4; gx++) {
+                for (let gz = -5; gz <= 4; gz++) {
+                    const isAlt = (gx + gz) % 2 === 0;
+                    const tile = new THREE.Mesh(new THREE.BoxGeometry(tileSize - 0.05, 0.06, tileSize - 0.05), isAlt ? tileMatLight : tileMatAlt);
+                    tile.position.set(gx * tileSize + 1, 0.86, gz * tileSize + 1);
+                    this.scene.add(tile);
+                }
+            }
+
+            // Líneas blancas del perímetro
+            const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const borderN = new THREE.Mesh(new THREE.BoxGeometry(20.4, 0.07, 0.25), lineMat);
+            borderN.position.set(0, 0.87, -10.1);
+            this.scene.add(borderN);
+            const borderS = borderN.clone(); borderS.position.z = 10.1; this.scene.add(borderS);
+            const borderE = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.07, 20.4), lineMat);
+            borderE.position.set(10.1, 0.87, 0); this.scene.add(borderE);
+            const borderW = borderE.clone(); borderW.position.x = -10.1; this.scene.add(borderW);
+
+            // Rampa de acceso al tatami en el lado Sur
+            const ramp = new THREE.Mesh(
+                new THREE.BoxGeometry(4.5, 0.85, 3.0),
+                new THREE.MeshStandardMaterial({ color: 0xd97706 })
+            );
+            ramp.position.set(0, 0.42, 12.2);
+            ramp.rotation.x = 0.28;
+            this.scene.add(ramp);
+
+            // Templo / Arco Oriental de Entrada en el Norte (z = -18)
+            const wallMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 });
+            const roofMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
+            const pillarMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.4 });
+
+            const mainTemple = new THREE.Mesh(new THREE.BoxGeometry(24, 8, 5), wallMat);
+            mainTemple.position.set(0, 4, -20);
+            this.scene.add(mainTemple);
+
+            const templeRoof = new THREE.Mesh(new THREE.BoxGeometry(27, 1.6, 7), roofMat);
+            templeRoof.position.set(0, 8.6, -20);
+            this.scene.add(templeRoof);
+
+            // Columnas ornamentales con dragones/emblemas dorados
+            [-9, -4.5, 4.5, 9].forEach(px => {
+                const col = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 8.2, 16), pillarMat);
+                col.position.set(px, 4.1, -17.2);
+                this.scene.add(col);
+
+                const cap = new THREE.Mesh(new THREE.SphereGeometry(0.75, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.7 }));
+                cap.position.set(px, 8.5, -17.2);
+                this.scene.add(cap);
+            });
+
+            // Altar con las 7 Esferas del Dragón brillando frente al templo (z = -14.2)
+            this.dragonBallsGroup = new THREE.Group();
+            this.dragonBallsGroup.position.set(0, 1.3, -14.2);
+            const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.7, 0.6, 24), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+            ped.position.y = -0.95;
+            this.dragonBallsGroup.add(ped);
+
+            const dbMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.7, roughness: 0.1 });
+            for (let i = 0; i < 7; i++) {
+                const ang = (i / 7) * Math.PI * 2;
+                const ball = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 18), dbMat);
+                ball.position.set(Math.cos(ang) * 1.4, 0, Math.sin(ang) * 1.4);
+                this.dragonBallsGroup.add(ball);
+            }
+            this.scene.add(this.dragonBallsGroup);
+
+            // Gradas laterales con público animado (Este y Oeste)
+            [-22, 22].forEach(sideX => {
+                for (let tier = 0; tier < 4; tier++) {
+                    const step = new THREE.Mesh(
+                        new THREE.BoxGeometry(3.2, 1.2 + tier * 1.1, 34),
+                        new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+                    );
+                    step.position.set(sideX + (sideX > 0 ? tier * 2.5 : -tier * 2.5), (1.2 + tier * 1.1) / 2, 0);
+                    this.scene.add(step);
+
+                    // Espectadores coloridos en las gradas
+                    for (let s = -14; s <= 14; s += 3.5) {
+                        const fanMat = new THREE.MeshBasicMaterial({ color: Math.random() > 0.5 ? 0xef4444 : (Math.random() > 0.5 ? 0x3b82f6 : 0xfacc15) });
+                        const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 1.1, 8), fanMat);
+                        fan.position.set(step.position.x, step.position.y + 1.0, s);
+                        this.scene.add(fan);
+                    }
+                }
+            });
+
+            // Nubes volumétricas flotando en el cielo
+            const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+            [[-28, 24, -30], [24, 28, -25], [-18, 26, 22], [30, 22, 18]].forEach(([cx, cy, cz]) => {
+                const cGroup = new THREE.Group();
+                cGroup.position.set(cx, cy, cz);
+                for (let k = 0; k < 3; k++) {
+                    const puff = new THREE.Mesh(new THREE.SphereGeometry(3.5 - k * 0.5, 14, 14), cloudMat);
+                    puff.position.x = k * 2.8;
+                    cGroup.add(puff);
+                }
+                this.scene.add(cGroup);
+            });
+        },
+
+        spawnStadiumNPCs() {
+            const spots = [
+                { pos: [-5.5, 0.85, -4.5], data: SEED_COMMUNITY[0] },
+                { pos: [6.0, 0.85, -3.5], data: SEED_COMMUNITY[1] },
+                { pos: [-6.5, 0.85, 5.0], data: SEED_COMMUNITY[2] },
+                { pos: [5.5, 0.85, 5.5], data: SEED_COMMUNITY[3] }
+            ];
+
+            spots.forEach(s => {
+                const built = buildAvatar3DMesh(s.data.avatar);
+                built.rootGroup.position.set(s.pos[0], s.pos[1], s.pos[2]);
+                built.rootGroup.lookAt(0, s.pos[1], 0);
+                this.scene.add(built.rootGroup);
+                this.npcList.push({
+                    user: s.data,
+                    mesh: built.rootGroup,
+                    pos: new THREE.Vector3(s.pos[0], s.pos[1], s.pos[2])
+                });
+            });
+        },
+
+        syncPlayerAvatar() {
+            if (!this.scene) return;
+            if (this.playerRig && this.playerRig.rootGroup) {
+                this.scene.remove(this.playerRig.rootGroup);
+            }
+            this.playerRig = buildAvatar3DMesh(app.user.avatar);
+
+            // Aura de Ki acoplada al jugador para cuando vuela o carga energía
+            this.kiAuraGroup = new THREE.Group();
+            const cyl = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.95, 1.15, 2.7, 20, 1, true),
+                new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.34, side: THREE.DoubleSide })
+            );
+            cyl.position.y = 1.35;
+            this.kiAuraGroup.add(cyl);
+            this.kiAuraGroup.visible = false;
+            this.playerRig.rootGroup.add(this.kiAuraGroup);
+
+            this.playerRig.rootGroup.position.copy(this.playerPos);
+            this.scene.add(this.playerRig.rootGroup);
+
+            const hudName = document.getElementById('dbz-hud-player');
+            if (hudName) hudName.textContent = app.user.username || '@Guerrero';
+        },
+
+        challengeNearbyNPC(isHeist) {
+            if (!this.nearbyNPC) return;
+            app.selectedFriend = this.nearbyNPC.user;
+            app.startFriendDuel('classic', isHeist);
+        },
+
+        animate() {
+            requestAnimationFrame(() => this.animate());
+            if (!this.renderer || !this.scene || !this.camera) return;
+
+            const dt = Math.min(0.05, this.clock.getDelta());
+            const t = this.clock.getElapsedTime();
+
+            if (this.dragonBallsGroup) {
+                this.dragonBallsGroup.rotation.y = t * 0.7;
+                this.dragonBallsGroup.position.y = 1.3 + Math.sin(t * 2) * 0.15;
+            }
+
+            if (this.playerRig && this.playerRig.rootGroup) {
+                // Movimiento relativo a la cámara
+                let moveForward = 0;
+                let moveRight = 0;
+                if (this.keys['KeyW'] || this.keys['ArrowUp']) moveForward += 1;
+                if (this.keys['KeyS'] || this.keys['ArrowDown']) moveForward -= 1;
+                if (this.keys['KeyD'] || this.keys['ArrowRight']) moveRight += 1;
+                if (this.keys['KeyA'] || this.keys['ArrowLeft']) moveRight -= 1;
+
+                const speed = this.isFlying ? 13.5 : 8.5;
+                const isMoving = moveForward !== 0 || moveRight !== 0;
+
+                if (isMoving) {
+                    const forwardX = -Math.sin(this.camYaw);
+                    const forwardZ = -Math.cos(this.camYaw);
+                    const rightX = Math.cos(this.camYaw);
+                    const rightZ = -Math.sin(this.camYaw);
+
+                    const vx = forwardX * moveForward + rightX * moveRight;
+                    const vz = forwardZ * moveForward + rightZ * moveRight;
+                    const len = Math.hypot(vx, vz) || 1;
+
+                    this.playerPos.x += (vx / len) * speed * dt;
+                    this.playerPos.z += (vz / len) * speed * dt;
+
+                    this.playerPos.x = Math.max(-34, Math.min(34, this.playerPos.x));
+                    this.playerPos.z = Math.max(-16, Math.min(34, this.playerPos.z));
+
+                    this.playerYaw = Math.atan2(vx, vz);
+
+                    // Animación de pasos al caminar
+                    if (!this.isFlying) {
+                        this.playerRig.leftLeg.rotation.x = Math.sin(t * 14) * 0.55;
+                        this.playerRig.rightLeg.rotation.x = -Math.sin(t * 14) * 0.55;
+                        this.playerRig.leftArm.rotation.x = -Math.sin(t * 14) * 0.45;
+                        this.playerRig.rightArm.rotation.x = Math.sin(t * 14) * 0.45;
+                    }
+                } else {
+                    this.playerRig.leftLeg.rotation.x = 0;
+                    this.playerRig.rightLeg.rotation.x = 0;
+                    this.playerRig.leftArm.rotation.x = 0;
+                    this.playerRig.rightArm.rotation.x = 0;
+                }
+
+                // Gravedad y Vuelo Ki
+                const groundY = this.getGroundHeight(this.playerPos.x, this.playerPos.z);
+                if (this.isFlying) {
+                    if (this.keys['Space']) this.playerPos.y += 7 * dt;
+                    if (this.keys['ShiftLeft'] || this.keys['KeyC']) this.playerPos.y -= 7 * dt;
+                    this.playerPos.y = Math.max(groundY + 0.5, Math.min(22, this.playerPos.y + Math.sin(t * 3) * 0.01));
+                } else {
+                    this.playerVelY -= 22 * dt;
+                    this.playerPos.y += this.playerVelY * dt;
+                    if (this.playerPos.y <= groundY) {
+                        this.playerPos.y = groundY;
+                        this.playerVelY = 0;
+                    }
+                }
+
+                this.playerRig.rootGroup.position.copy(this.playerPos);
+                this.playerRig.rootGroup.rotation.y = this.playerYaw;
+
+                if (this.playerRig.auraMesh) {
+                    this.playerRig.auraMesh.rotation.y = t * 1.8;
+                }
+                if (this.kiAuraGroup) {
+                    this.kiAuraGroup.visible = this.isChargingKi || this.isFlying;
+                    if (this.kiAuraGroup.visible) {
+                        this.kiAuraGroup.rotation.y = t * 6;
+                        const pulse = 1 + Math.sin(t * 18) * 0.1;
+                        this.kiAuraGroup.scale.set(pulse, 1, pulse);
+                    }
+                }
+
+                // Actualizar indicador de zona (Tatami vs Recinto Exterior)
+                const zoneEl = document.getElementById('dbz-hud-zone');
+                if (zoneEl) {
+                    const onTatami = Math.abs(this.playerPos.x) <= 10.5 && Math.abs(this.playerPos.z) <= 10.5;
+                    zoneEl.textContent = onTatami ? '🏟️ Dentro del Tatami Oficial' : '🌿 Recinto del Torneo Mundial';
+                }
+
+                // Detección de NPCs rivales cercanos para retar
+                let closest = null;
+                let minDist = 3.2;
+                this.npcList.forEach(npc => {
+                    const d = this.playerPos.distanceTo(npc.pos);
+                    if (d < minDist) {
+                        minDist = d;
+                        closest = npc;
+                    }
+                });
+
+                const promptBox = document.getElementById('dbz-npc-prompt');
+                if (closest) {
+                    this.nearbyNPC = closest;
+                    const r = app.getRank(closest.user.xp || 0).cur;
+                    document.getElementById('dbz-npc-name').textContent = `${closest.user.username} (${r.icon} ${r.name} · ${(closest.user.xp || 0).toLocaleString()} XP)`;
+                    promptBox.classList.remove('hidden');
+                } else {
+                    this.nearbyNPC = null;
+                    promptBox.classList.add('hidden');
+                }
+
+                // Cámara orbital en 3ª persona
+                const camDist = 6.2;
+                const targetCamX = this.playerPos.x + Math.sin(this.camYaw) * Math.cos(this.camPitch) * camDist;
+                const targetCamY = this.playerPos.y + 1.8 + Math.sin(this.camPitch) * camDist;
+                const targetCamZ = this.playerPos.z + Math.cos(this.camYaw) * Math.cos(this.camPitch) * camDist;
+
+                this.camera.position.lerp(new THREE.Vector3(targetCamX, targetCamY, targetCamZ), 0.14);
+                this.camera.lookAt(this.playerPos.x, this.playerPos.y + 1.4, this.playerPos.z);
             }
 
             this.renderer.render(this.scene, this.camera);
@@ -1951,6 +2592,10 @@
                     avatar3D.onResize();
                     avatar3D.rebuild(this.user.avatar);
                 }, 40);
+            } else if (viewId === 'dbzworld') {
+                setTimeout(() => {
+                    dbzWorld.init();
+                }, 40);
             }
         },
 
@@ -2150,8 +2795,46 @@
         // =====================================================================
         // CONEXIÓN SPOTIFY + BUSCADOR DUAL SPOTIFY Y YOUTUBE
         // =====================================================================
-        openSpotifyModal() { document.getElementById('modal-spotify').classList.remove('hidden'); },
+        openSpotifyModal() {
+            const uriEl = document.getElementById('spotify-detected-uri');
+            if (uriEl) {
+                uriEl.textContent = window.location.origin + window.location.pathname;
+            }
+            const cidInput = document.getElementById('spotify-client-id-input');
+            if (cidInput && !cidInput.value) {
+                cidInput.value = localStorage.getItem('elneker_sp_cid') || DEFAULT_SPOTIFY_CLIENT_ID;
+            }
+            document.getElementById('modal-spotify').classList.remove('hidden');
+        },
         closeSpotifyModal() { document.getElementById('modal-spotify').classList.add('hidden'); },
+
+        copySpotifyRedirectUri() {
+            const uri = window.location.origin + window.location.pathname;
+            const temp = document.createElement('textarea');
+            temp.value = uri;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                this.toast('📋 Redirect URI copiada. Pégala en Spotify Developer Dashboard.');
+            } catch (e) {
+                this.toast('URI: ' + uri);
+            }
+            temp.remove();
+        },
+
+        applyManualSpotifyToken() {
+            const tok = (document.getElementById('spotify-manual-token')?.value || '').trim().replace(/^Bearer\s+/i, '');
+            if (tok.length < 20) {
+                this.toast('Pega un Access Token válido de Spotify');
+                return;
+            }
+            this.spotifyToken = tok;
+            localStorage.setItem('elneker_sp_token', tok);
+            this.closeSpotifyModal();
+            this.toast('🟢 Token vinculado. Cargando tus playlists de Spotify...');
+            this.fetchUserSpotifyPlaylists();
+        },
 
         async startSpotifyOAuth() {
             const customId = (document.getElementById('spotify-client-id-input').value || '').trim();
@@ -2177,6 +2860,213 @@
                 scope: 'user-read-private playlist-read-private playlist-read-collaborative user-library-read'
             });
             window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
+        },
+
+        async handleSpotifyOAuthCallback() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const authError = urlParams.get('error');
+            const code = urlParams.get('code');
+            const redirectUri = window.location.origin + window.location.pathname;
+
+            if (authError) {
+                window.history.replaceState({}, document.title, redirectUri);
+                this.toast('⚠️ Spotify rechazó el login (' + authError + '). Usa la Opción Rápida pegando el enlace de tu playlist.');
+                return;
+            }
+            if (!code) return;
+            window.history.replaceState({}, document.title, redirectUri);
+
+            const verifier = localStorage.getItem('elneker_sp_verifier');
+            const clientId = localStorage.getItem('elneker_sp_cid') || DEFAULT_SPOTIFY_CLIENT_ID;
+            if (!verifier) return;
+
+            try {
+                const res = await fetch('https://accounts.spotify.com/api/token', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        client_id: clientId,
+                        grant_type: 'authorization_code',
+                        code,
+                        redirect_uri: redirectUri,
+                        code_verifier: verifier
+                    })
+                });
+                const data = await res.json();
+                if (data.access_token) {
+                    this.spotifyToken = data.access_token;
+                    localStorage.setItem('elneker_sp_token', data.access_token);
+                    this.toast('🟢 ¡Conectado con Spotify! Cargando tus playlists...');
+                    this.fetchUserSpotifyPlaylists();
+                } else {
+                    this.toast('⚠️ No se pudo canjear el token de Spotify. Usa el importador directo de playlists.');
+                }
+            } catch (e) {
+                this.toast('⚠️ Error de red con Spotify OAuth. Usa el importador directo por enlace.');
+            }
+        },
+
+        async fetchUserSpotifyPlaylists() {
+            if (!this.spotifyToken) return;
+            try {
+                const res = await fetch('https://api.spotify.com/v1/me/playlists?limit=30', {
+                    headers: { Authorization: `Bearer ${this.spotifyToken}` }
+                });
+                if (!res.ok) {
+                    this.spotifyToken = null;
+                    localStorage.removeItem('elneker_sp_token');
+                    this.toast('⚠️ Sesión de Spotify expirada. Puedes volver a vincular o pegar enlace directo.');
+                    return;
+                }
+                const data = await res.json();
+                const items = (data.items || []).map(p => ({
+                    id: p.id,
+                    name: p.name,
+                    total: p.tracks ? p.tracks.total : 0,
+                    query: p.name
+                }));
+                this.spotifyPlaylists = [
+                    { id: 'liked_songs', name: 'Tus Me Gusta ❤️ (Spotify)', total: 'Guardadas', query: 'top hits pop urbano' },
+                    ...items
+                ];
+                localStorage.setItem('elneker_sp_playlists', JSON.stringify(this.spotifyPlaylists));
+                this.renderUserSpotifyPlaylists();
+                this.updateAllUI();
+            } catch (e) {}
+        },
+
+        async importSpotifyPlaylistByInput() {
+            const raw = (document.getElementById('spotify-url-import').value || '').trim();
+            if (!raw) {
+                this.toast('Escribe el nombre de tu playlist o pega su URL de Spotify');
+                return;
+            }
+
+            let playlistId = '';
+            const match = raw.match(/playlist\/([a-zA-Z0-9]+)/);
+            if (match) playlistId = match[1];
+
+            let resolvedName = raw;
+            let searchQuery = raw;
+
+            // Si es una URL de Spotify, intentamos obtener el título real vía oEmbed público (sin CORS ni OAuth)
+            if (playlistId || raw.includes('spotify.com/')) {
+                this.toast('🟢 Extrayendo canciones de tu playlist de Spotify...');
+                try {
+                    const oembedRes = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(raw)}`);
+                    if (oembedRes.ok) {
+                        const meta = await oembedRes.json();
+                        if (meta && meta.title) {
+                            resolvedName = meta.title;
+                            searchQuery = meta.title;
+                        }
+                    }
+                } catch (e) {}
+
+                // Si además el usuario tiene token activo, leemos los tracks exactos de la API de Spotify
+                if (this.spotifyToken && playlistId) {
+                    try {
+                        const trRes = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=30`, {
+                            headers: { Authorization: `Bearer ${this.spotifyToken}` }
+                        });
+                        if (trRes.ok) {
+                            const trData = await trRes.json();
+                            const trackNames = (trData.items || [])
+                                .map(it => it.track ? `${it.track.name} ${it.track.artists?.[0]?.name || ''}` : '')
+                                .filter(Boolean)
+                                .slice(0, 10);
+                            if (trackNames.length >= 4) {
+                                this.closeSpotifyModal();
+                                const resolvedTracks = [];
+                                for (const q of trackNames) {
+                                    const found = await this.searchAudioTracks(q, 2);
+                                    if (found[0]) resolvedTracks.push(found[0]);
+                                }
+                                if (resolvedTracks.length >= 4) {
+                                    this.startArenaWithTracks('classic', resolvedTracks, resolvedName);
+                                    return;
+                                }
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                if (resolvedName === raw) {
+                    resolvedName = `Playlist Spotify (${playlistId ? playlistId.slice(0, 8) : 'Importada'})`;
+                    searchQuery = 'top hits pop urbano español ingles';
+                }
+            }
+
+            const newPl = {
+                id: 'imp_' + Date.now(),
+                name: resolvedName,
+                total: 'Lista Jugable',
+                query: searchQuery
+            };
+            this.spotifyPlaylists.unshift(newPl);
+            localStorage.setItem('elneker_sp_playlists', JSON.stringify(this.spotifyPlaylists));
+            this.renderUserSpotifyPlaylists();
+            this.closeSpotifyModal();
+            this.toast(`🟢 "${resolvedName}" cargada. ¡Iniciando partida!`);
+            this.launchMode('classic', searchQuery);
+        },
+
+        renderUserSpotifyPlaylists() {
+            const grid = document.getElementById('user-spotify-playlists-grid');
+            const list = this.spotifyPlaylists.length > 0 ? this.spotifyPlaylists : [
+                { id: 'demo_liked', name: 'Tus Me Gusta ❤️ (Éxitos Actuales)', total: 'Lista rápida', query: 'top hits español ingles' },
+                { id: 'demo_gym', name: 'Entreno & Fiesta 2025', total: 'Playlist rápida', query: 'reggaeton workout hits' },
+                { id: 'demo_chill', name: 'Temazos para Cantar', total: 'Playlist rápida', query: 'pop español hits' }
+            ];
+
+            grid.innerHTML = list.map(pl => `
+                <div onclick="app.playSavedSpotifyPlaylist('${pl.id}')"
+                    class="cursor-pointer rounded-2xl bg-black/50 hover:bg-[#1DB954]/15 border border-white/10 hover:border-[#1DB954] p-3.5 flex items-center justify-between gap-3 transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1DB954] to-emerald-900 flex items-center justify-center text-lg shrink-0">🟢</div>
+                        <div class="min-w-0">
+                            <div class="font-display font-bold text-sm text-white truncate">${pl.name}</div>
+                            <div class="text-[11px] text-zinc-400">${pl.total}</div>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-[#1DB954] text-black text-[11px] font-black shrink-0">▶ Jugar</span>
+                </div>
+            `).join('');
+        },
+
+        async playSavedSpotifyPlaylist(plId) {
+            const pl = this.spotifyPlaylists.find(p => p.id === plId);
+            if (!pl) {
+                this.launchMode('classic', 'top hits español ingles');
+                return;
+            }
+            if (this.spotifyToken && pl.id === 'liked_songs') {
+                try {
+                    const res = await fetch('https://api.spotify.com/v1/me/tracks?limit=20', {
+                        headers: { Authorization: `Bearer ${this.spotifyToken}` }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const queries = (data.items || [])
+                            .map(i => i.track ? `${i.track.name} ${i.track.artists?.[0]?.name || ''}` : '')
+                            .filter(Boolean)
+                            .slice(0, 8);
+                        if (queries.length >= 4) {
+                            this.toast('❤️ Cargando Tus Me Gusta reales de Spotify...');
+                            const tracks = [];
+                            for (const q of queries) {
+                                const found = await this.searchAudioTracks(q, 2);
+                                if (found[0]) tracks.push(found[0]);
+                            }
+                            if (tracks.length >= 4) {
+                                this.startArenaWithTracks('classic', tracks, 'Tus Me Gusta ❤️');
+                                return;
+                            }
+                        }
+                    }
+                } catch (e) {}
+            }
+            this.launchMode('classic', pl.query || pl.name);
         },
 
         async handleSpotifyOAuthCallback() {
