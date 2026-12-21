@@ -629,7 +629,7 @@
                     <span class="mode-tag">VERSUS</span>
                     <div class="mode-icon">🎤⚔️</div>
                     <div class="mode-name">Duelo de Artistas</div>
-                    <div class="mode-desc">Enfrenta 2 artistas cara a cara y adivina de quién es cada tema.</div>
+                    <div class="mode-desc">Elige qué canción prefieres de cada artista y mira quién gana al final.</div>
                 </div>
             </div>
 
@@ -1670,8 +1670,8 @@ const app = {
         }
         this.showToast(`🎤⚔️ Cargando duelo: ${a1} vs ${a2}...`);
         const [res1, res2] = await Promise.all([
-            this.fetchItunesJSONP(a1, 18),
-            this.fetchItunesJSONP(a2, 18)
+            this.fetchItunesJSONP(a1, 20),
+            this.fetchItunesJSONP(a2, 20)
         ]);
 
         const mapTracks = (list, sideLabel) => list
@@ -1686,22 +1686,48 @@ const app = {
                 previewUrl: r.previewUrl
             }));
 
-        const t1 = mapTracks(res1, a1);
-        const t2 = mapTracks(res2, a2);
+        const t1 = mapTracks(res1, a1).sort(() => Math.random() - 0.5);
+        const t2 = mapTracks(res2, a2).sort(() => Math.random() - 0.5);
         if (t1.length < 2 || t2.length < 2) {
             this.showToast('⚠️ No se encontraron suficientes canciones para uno de los artistas.');
             return;
         }
 
-        const mixed = [];
-        const maxLen = Math.max(t1.length, t2.length);
-        for (let i = 0; i < maxLen; i++) {
-            if (t1[i]) mixed.push(t1[i]);
-            if (t2[i]) mixed.push(t2[i]);
+        const roundsCount = Math.min(8, t1.length, t2.length);
+        const pairs = [];
+        for (let i = 0; i < roundsCount; i++) {
+            pairs.push({ left: t1[i], right: t2[i] });
         }
 
         this.state.selectedMode = 'artist_duel';
-        this.startArenaWithQueue(`${a1} ⚔️ ${a2}`, mixed, false);
+        this.startArtistDuelArena(a1, a2, pairs);
+    },
+
+    startArtistDuelArena(artist1, artist2, pairs) {
+        this.session = {
+            active: true,
+            mode: 'artist_duel',
+            playlistName: `${artist1} ⚔️ ${artist2}`,
+            artist1,
+            artist2,
+            pairs,
+            round: 0,
+            maxRounds: pairs.length,
+            votes1: 0,
+            votes2: 0,
+            score: 0,
+            xpEarned: 0,
+            audio: new Audio(),
+            timer: null,
+            answered: false
+        };
+        const banner = document.getElementById('steal-rival-banner');
+        if (banner) {
+            banner.style.display = 'block';
+            banner.textContent = `🎤⚔️ ${artist1} (0)  VS  (0) ${artist2}`;
+        }
+        this.switchView('arena');
+        this.nextRound();
     },
 
     /* ==================== SPOTIFY OAUTH PKCE ==================== */
@@ -2131,6 +2157,51 @@ const app = {
         clearInterval(s.timer);
         if (s.audio) s.audio.pause();
 
+        if (s.mode === 'artist_duel') {
+            if (s.round >= s.maxRounds) {
+                this.finishSession();
+                return;
+            }
+            const pair = s.pairs[s.round];
+            s.round++;
+            s.answered = false;
+            s.currentTrack = pair.left;
+
+            document.getElementById('next-round-btn').style.display = 'none';
+            document.getElementById('neckerquiz-input-wrap').style.display = 'none';
+            document.getElementById('arena-playlist-name').textContent = s.playlistName;
+            document.getElementById('arena-round-badge').textContent = `Ronda ${s.round}/${s.maxRounds}`;
+            document.getElementById('arena-score-badge').textContent = `${s.votes1} - ${s.votes2}`;
+            document.getElementById('arena-timer-badge').textContent = '⚔️ Vota';
+            document.getElementById('arena-cover-img').src = pair.left.cover;
+            document.getElementById('arena-cover-img').style.filter = 'none';
+            document.getElementById('arena-prompt-text').textContent = `¿Qué canción prefieres en esta ronda?`;
+
+            const optionsBox = document.getElementById('arena-options-box');
+            optionsBox.innerHTML = `
+                <div class="option-btn" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+                    <img src="${pair.left.cover}" style="width:92px;height:92px;border-radius:14px;object-fit:cover;">
+                    <div style="font-size:11px;font-weight:900;color:var(--neon-cyan);text-transform:uppercase;">${s.artist1}</div>
+                    <div style="font-weight:900;font-size:14px;">${pair.left.title}</div>
+                    <div style="display:flex;gap:6px;width:100%;margin-top:4px;">
+                        <button type="button" class="btn-neon dark" style="flex:1;padding:8px;font-size:12px;" onclick="event.stopPropagation(); app.playDuelPreview('${pair.left.previewUrl.replace(/'/g, "\\'")}', '${pair.left.cover.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+                        <button type="button" class="btn-neon cyan" style="flex:1;padding:8px;font-size:12px;" onclick="app.voteArtistDuel(1)">👍 Elegir</button>
+                    </div>
+                </div>
+                <div class="option-btn" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+                    <img src="${pair.right.cover}" style="width:92px;height:92px;border-radius:14px;object-fit:cover;">
+                    <div style="font-size:11px;font-weight:900;color:var(--neon-gold);text-transform:uppercase;">${s.artist2}</div>
+                    <div style="font-weight:900;font-size:14px;">${pair.right.title}</div>
+                    <div style="display:flex;gap:6px;width:100%;margin-top:4px;">
+                        <button type="button" class="btn-neon dark" style="flex:1;padding:8px;font-size:12px;" onclick="event.stopPropagation(); app.playDuelPreview('${pair.right.previewUrl.replace(/'/g, "\\'")}', '${pair.right.cover.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+                        <button type="button" class="btn-neon gold" style="flex:1;padding:8px;font-size:12px;" onclick="app.voteArtistDuel(2)">👍 Elegir</button>
+                    </div>
+                </div>
+            `;
+            this.playDuelPreview(pair.left.previewUrl, pair.left.cover);
+            return;
+        }
+
         if (s.round >= s.maxRounds || s.poolIndex >= s.pool.length) {
             this.finishSession();
             return;
@@ -2194,6 +2265,86 @@ const app = {
 
     replayAudio() {
         this.playCurrentTrackAudio();
+    },
+
+    playDuelPreview(url, coverUrl) {
+        const s = this.session;
+        if (!s || !s.audio || !url) return;
+        s.audio.pause();
+        s.audio.src = url;
+        s.audio.currentTime = 0;
+        s.audio.play().catch(() => {});
+        const coverImg = document.getElementById('arena-cover-img');
+        if (coverImg && coverUrl) coverImg.src = coverUrl;
+    },
+
+    voteArtistDuel(side) {
+        const s = this.session;
+        if (!s || s.mode !== 'artist_duel' || s.answered) return;
+        s.answered = true;
+        if (side === 1) {
+            s.votes1++;
+            this.showToast(`🔥 Punto para ${s.artist1} (${s.votes1} - ${s.votes2})`);
+        } else {
+            s.votes2++;
+            this.showToast(`🔥 Punto para ${s.artist2} (${s.votes1} - ${s.votes2})`);
+        }
+        s.xpEarned += 30;
+        document.getElementById('arena-score-badge').textContent = `${s.votes1} - ${s.votes2}`;
+        const banner = document.getElementById('steal-rival-banner');
+        if (banner) {
+            banner.textContent = `🎤⚔️ ${s.artist1} (${s.votes1})  VS  (${s.votes2}) ${s.artist2}`;
+        }
+
+        if (s.round >= s.maxRounds) {
+            this.showArtistDuelStats();
+        } else {
+            setTimeout(() => this.nextRound(), 450);
+        }
+    },
+
+    showArtistDuelStats() {
+        const s = this.session;
+        if (s.audio) s.audio.pause();
+        s.active = false;
+
+        const total = Math.max(1, s.votes1 + s.votes2);
+        const pct1 = Math.round((s.votes1 / total) * 100);
+        const pct2 = 100 - pct1;
+        const winner = s.votes1 > s.votes2
+            ? `🏆 GANADOR: ${s.artist1}`
+            : (s.votes2 > s.votes1 ? `🏆 GANADOR: ${s.artist2}` : '🤝 ¡EMPATE PERFECTO!');
+
+        const gemsWon = 25;
+        this.state.xp += s.xpEarned;
+        this.state.gems += gemsWon;
+        this.saveState();
+        this.updateHUD();
+
+        document.getElementById('arena-prompt-text').textContent = winner;
+        document.getElementById('arena-options-box').innerHTML = `
+            <div style="grid-column:1/-1;background:var(--bg-elevated);border:1px solid rgba(0,245,212,0.35);border-radius:16px;padding:16px;">
+                <div style="font-size:13px;font-weight:900;color:var(--neon-cyan);margin-bottom:10px;text-align:center;">📊 ESTADÍSTICAS DEL DUELO DE PREFERENCIAS</div>
+                <div style="margin-bottom:10px;">
+                    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px;margin-bottom:4px;">
+                        <span>${s.artist1}</span>
+                        <span style="color:var(--neon-cyan);">${s.votes1} elecciones (${pct1}%)</span>
+                    </div>
+                    <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct1}%;background:var(--neon-cyan);"></div></div>
+                </div>
+                <div style="margin-bottom:12px;">
+                    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px;margin-bottom:4px;">
+                        <span>${s.artist2}</span>
+                        <span style="color:var(--neon-gold);">${s.votes2} elecciones (${pct2}%)</span>
+                    </div>
+                    <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct2}%;background:var(--neon-gold);"></div></div>
+                </div>
+                <div style="text-align:center;font-size:12.5px;font-weight:800;color:var(--neon-green);margin-bottom:12px;">
+                    +${s.xpEarned} XP y +${gemsWon} 💎 ganados por completar el duelo
+                </div>
+                <button type="button" class="btn-neon btn-full" onclick="app.exitArena()">Volver al Inicio</button>
+            </div>
+        `;
     },
 
     renderQuestionUI(track) {
