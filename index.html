@@ -8,7 +8,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Fuente Inter y Plus Jakarta Sans para acabado editorial moderno -->
+  <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
@@ -37,17 +37,12 @@
             }
           },
           animation: {
-            'enter': 'fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-            'pulse-glow': 'pulseGlow 2.5s infinite'
+            'enter': 'fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards'
           },
           keyframes: {
             fadeSlideUp: {
-              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' }
-            },
-            pulseGlow: {
-              '0%, 100%': { boxShadow: '0 0 0 0 rgba(29, 185, 84, 0.35)' },
-              '50%': { boxShadow: '0 0 0 10px rgba(29, 185, 84, 0)' }
             }
           }
         }
@@ -56,10 +51,7 @@
   </script>
 
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
       background-color: #0c0c0e;
@@ -69,25 +61,21 @@
       color: #ffffff;
       overflow-x: hidden;
     }
-
     h1, h2, h3, .font-display {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       letter-spacing: -0.02em;
     }
-
     .glass-panel {
-      background: rgba(20, 20, 23, 0.78);
+      background: rgba(20, 20, 23, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
     }
-
     .eq-bar {
       border-radius: 9999px;
       transition: height 0.11s ease-out;
     }
-
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -96,7 +84,6 @@
       border-radius: 9999px;
       cursor: pointer;
     }
-
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -104,33 +91,17 @@
       height: 14px;
       border-radius: 50%;
       background: #1DB954;
-      box-shadow: 0 0 10px rgba(29, 185, 84, 0.6);
       cursor: pointer;
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0c0c0e;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272a;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3f3f46;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-spotify-black text-white selection:bg-spotify-green selection:text-black">
 
-  <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
-  <header class="sticky top-0 z-40 bg-spotify-black/80 backdrop-blur-xl border-b border-white/[0.07]">
+  <!-- BARRA SUPERIOR -->
+  <header class="sticky top-0 z-40 bg-spotify-black/85 backdrop-blur-xl border-b border-white/[0.07]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Logo, Marca y Firma del Desarrollador ElNeker -->
       <div class="flex items-center gap-3 shrink-0">
-        <button onclick="app.goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <button type="button" onclick="app.goHome(false)" class="flex items-center gap-3 text-left group focus:outline-none">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-spotify-green to-emerald-600 text-black flex items-center justify-center text-base font-black shadow-lg shadow-spotify-green/25 group-hover:scale-105 transition-transform">
             <i class="fa-solid fa-play ml-0.5"></i>
           </div>
@@ -150,34 +121,25 @@
         </button>
       </div>
 
-      <!-- Enlaces Internos y Racha Diaria -->
       <nav class="flex items-center gap-1.5 sm:gap-3">
-        <!-- Mini-enlace interno a Estadísticas y Rachas -->
-        <a href="#estadisticas" onclick="app.navigateToStats(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-white transition-all" title="Ver tus estadísticas y rachas">
+        <a href="#estadisticas" onclick="app.navigateToStats(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-white transition-all">
           <i class="fa-solid fa-fire text-orange-400"></i>
           <span id="header-streak-count">0</span>
           <span class="hidden sm:inline text-spotify-subtle font-medium ml-0.5">· Estadísticas</span>
         </a>
 
-        <!-- Badge de Estado -->
-        <span id="mode-badge" class="hidden lg:inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-spotify-subtle border border-white/10">
-          Acceso Público
-        </span>
-
-        <!-- Perfil de usuario conectado -->
         <div id="spotify-user-pill" class="hidden items-center gap-2 bg-spotify-dark border border-white/10 pl-1.5 pr-3 py-1 rounded-full">
           <img id="spotify-user-avatar" src="" alt="Avatar" class="hidden w-6 h-6 rounded-full object-cover" />
           <div id="spotify-user-icon" class="w-6 h-6 rounded-full bg-spotify-green/20 text-spotify-green flex items-center justify-center text-xs">
             <i class="fa-solid fa-user"></i>
           </div>
           <span id="spotify-user-name" class="text-xs font-bold text-white max-w-[90px] truncate">Usuario</span>
-          <button onclick="app.logoutSpotify()" title="Cerrar sesión de Spotify" class="text-spotify-subtle hover:text-red-400 text-xs ml-1">
+          <button type="button" onclick="app.logoutSpotify()" title="Cerrar sesión" class="text-spotify-subtle hover:text-red-400 text-xs ml-1">
             <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
 
-        <!-- Botón Conectar Spotify -->
-        <button onclick="app.openSpotifyModal()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs px-3.5 sm:px-4 py-2 rounded-full transition-all flex items-center gap-1.5 shadow-lg shadow-spotify-green/20 hover:shadow-spotify-green/35 active:scale-95 shrink-0">
+        <button type="button" onclick="app.openSpotifyModal()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs px-3.5 sm:px-4 py-2 rounded-full transition-all flex items-center gap-1.5 shadow-lg shadow-spotify-green/20 active:scale-95 shrink-0">
           <i class="fa-brands fa-spotify text-sm"></i>
           <span id="btn-spotify-label">Conectar Spotify</span>
         </button>
@@ -188,45 +150,42 @@
   <!-- CONTENEDOR PRINCIPAL -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:py-10">
 
-    <!-- ==================== VISTA 1: INICIO (MODOS + PLAYLISTS + ESTADÍSTICAS) ==================== -->
+    <!-- ==================== VISTA 1: INICIO ==================== -->
     <section id="view-home" class="space-y-10 sm:space-y-12 animate-enter">
 
-      <!-- Hero Banner Editorial -->
+      <!-- Hero Banner -->
       <div class="relative overflow-hidden rounded-3xl glass-panel p-6 sm:p-11">
-        <!-- Glow decorativo -->
         <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-spotify-green/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-purple-600/10 blur-3xl"></div>
-
         <div class="relative max-w-2xl space-y-5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-spotify-green/10 border border-spotify-green/25 text-spotify-green text-xs font-bold">
             <i class="fa-solid fa-wave-square"></i>
-            <span>6 Modos · Buscador Infinito · Multijugador</span>
+            <span>6 Modos de Juego · Buscador Global · Multijugador</span>
           </div>
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
             Pon a prueba tu oído con <span class="bg-gradient-to-r from-spotify-green to-emerald-300 bg-clip-text text-transparent">tu música real</span>
           </h1>
           <p class="text-spotify-subtle text-sm sm:text-base leading-relaxed">
-            Busca <strong class="text-white">cualquier artista, género o canción</strong> para jugar gratis al instante sin cuenta, o conecta tu Spotify para jugar con <strong class="text-white">Tus Me Gusta ❤️</strong>.
+            Busca <strong class="text-white">cualquier artista, grupo o género</strong> para jugar gratis al instante sin cuenta, o conecta tu Spotify para jugar con <strong class="text-white">Tus Me Gusta ❤️</strong>.
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-3">
-            <button onclick="app.startSpotifyAuth()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-lg shadow-spotify-green/25 hover:shadow-spotify-green/40 active:scale-95 inline-flex items-center gap-2">
-              <i class="fa-brands fa-spotify text-base"></i> Conectar Spotify en 1 Clic
+            <button type="button" onclick="app.startSpotifyAuth()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full transition-all shadow-lg shadow-spotify-green/25 active:scale-95 inline-flex items-center gap-2">
+              <i class="fa-brands fa-spotify text-base"></i> Conectar Spotify
             </button>
-            <button onclick="app.openFriendsModal()" class="bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-purple-200 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all inline-flex items-center gap-2">
+            <button type="button" onclick="app.openFriendsModal()" class="bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-purple-200 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-all inline-flex items-center gap-2">
               <i class="fa-solid fa-users"></i> Jugar con Amigos
             </button>
             <a href="#estadisticas" class="bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-all inline-flex items-center gap-2">
-              <i class="fa-solid fa-chart-simple text-spotify-green"></i> Mis Estadísticas
+              <i class="fa-solid fa-chart-simple text-spotify-green"></i> Estadísticas
             </a>
           </div>
         </div>
       </div>
 
-      <!-- PASO 1: SELECCIONAR MODO DE JUEGO -->
+      <!-- PASO 1: LOS 6 MODOS DE JUEGO -->
       <div class="space-y-4">
         <div class="flex items-end justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-widest text-spotify-green">Paso 01</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-spotify-green">Paso 01 · 6 Modos Disponibles</span>
             <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Elige tu modo de juego</h2>
           </div>
           <span id="selected-mode-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-spotify-green/15 text-spotify-green border border-spotify-green/30">
@@ -235,11 +194,11 @@
         </div>
 
         <div id="modes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <!-- Se renderiza dinámicamente desde JS -->
+          <!-- Renderizado dinámico con los 6 modos completos -->
         </div>
       </div>
 
-      <!-- PASO 2: ELEGIR PLAYLIST O BUSCAR CUALQUIER ARTISTA/GÉNERO EN VIVO -->
+      <!-- PASO 2: BUSCADOR UNIVERSAL + PLAYLISTS -->
       <div id="seccion-playlists" class="space-y-4 scroll-mt-20">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
@@ -247,37 +206,35 @@
             <h2 id="playlists-section-title" class="text-xl sm:text-2xl font-extrabold mt-0.5">Busca cualquier artista o elige una lista</h2>
           </div>
 
-          <!-- Filtro rápido de listas guardadas -->
           <div class="flex items-center gap-2 w-full md:w-auto">
             <div class="relative flex-1 md:w-60">
               <i class="fa-solid fa-filter text-spotify-subtle text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input id="playlist-search-input" type="text" oninput="app.filterPlaylists(this.value)" placeholder="Filtrar mis listas..." class="w-full bg-spotify-dark border border-white/10 focus:border-spotify-green rounded-full pl-9 pr-4 py-2 text-xs text-white outline-none transition-colors" />
             </div>
-            <button onclick="app.playRandomPlaylist()" title="Elegir playlist aleatoria" class="bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-white text-xs font-bold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0 transition-colors">
+            <button type="button" onclick="app.playRandomPlaylist()" title="Playlist aleatoria" class="bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-white text-xs font-bold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 shrink-0">
               <i class="fa-solid fa-shuffle text-spotify-green"></i>
               <span class="hidden sm:inline">Aleatorio</span>
             </button>
           </div>
         </div>
 
-        <!-- BUSCADOR EN VIVO DE ARTISTAS, CANCIONES Y GÉNEROS (PÚBLICO PARA TODO EL MUNDO) -->
-        <div class="bg-gradient-to-r from-spotify-dark via-neutral-900/90 to-spotify-dark border border-spotify-green/30 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+        <!-- BUSCADOR EN VIVO (SIN FORMULARIO PARA EVITAR RECARGAS EN MÓVIL) -->
+        <div class="bg-gradient-to-r from-spotify-dark via-neutral-900/90 to-spotify-dark border border-spotify-green/35 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
           <div class="flex flex-col sm:flex-row gap-2.5">
             <div class="relative flex-1">
               <i class="fa-solid fa-magnifying-glass text-spotify-green text-sm absolute left-4 top-1/2 -translate-y-1/2"></i>
-              <input id="global-music-search" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();app.searchPublicMusic();}" placeholder="Escribe un artista, grupo o estilo (ej: Quevedo, Bad Bunny, Queen, Anime...)" class="w-full bg-black/60 border border-white/15 focus:border-spotify-green rounded-full pl-11 pr-4 py-3 text-xs sm:text-sm text-white outline-none transition-colors" />
+              <input id="global-music-search" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();app.searchPublicMusic();}" placeholder="Escribe un artista o estilo (ej: Blessd, Quevedo, Bad Bunny, Queen...)" class="w-full bg-black/60 border border-white/15 focus:border-spotify-green rounded-full pl-11 pr-4 py-3 text-xs sm:text-sm text-white outline-none transition-colors" />
             </div>
             <button id="btn-global-search" type="button" onclick="app.searchPublicMusic()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full transition-transform active:scale-95 inline-flex items-center justify-center gap-2 shrink-0">
               <i class="fa-solid fa-play"></i> Generar Partida
             </button>
           </div>
 
-          <!-- Sugerencias rápidas en 1 toque -->
           <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
             <span class="text-spotify-subtle font-semibold mr-1">Tendencias:</span>
             <button type="button" onclick="app.quickSearchTopic('Quevedo')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Quevedo</button>
             <button type="button" onclick="app.quickSearchTopic('Bad Bunny')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Bad Bunny</button>
-            <button type="button" onclick="app.quickSearchTopic('Taylor Swift')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Taylor Swift</button>
+            <button type="button" onclick="app.quickSearchTopic('Blessd')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Blessd</button>
             <button type="button" onclick="app.quickSearchTopic('Rosalía')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Rosalía</button>
             <button type="button" onclick="app.quickSearchTopic('Queen')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Queen</button>
             <button type="button" onclick="app.quickSearchTopic('Reggaeton Hits')" class="px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-spotify-green hover:text-black text-white font-semibold transition-colors">Reggaeton</button>
@@ -292,11 +249,11 @@
         </div>
 
         <div id="playlists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- Se renderiza dinámicamente desde JS -->
+          <!-- Playlists -->
         </div>
       </div>
 
-      <!-- APARTADO DE ESTADÍSTICAS, LOGROS Y RACHAS (ANCLA INTERNA #estadisticas) -->
+      <!-- ESTADÍSTICAS Y RACHAS -->
       <div id="estadisticas" class="scroll-mt-24 pt-2">
         <div class="rounded-3xl glass-panel p-6 sm:p-8 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
@@ -309,12 +266,11 @@
                 <p class="text-xs sm:text-sm text-spotify-subtle">Tu progreso se guarda automáticamente en este dispositivo.</p>
               </div>
             </div>
-            <button onclick="app.confirmResetStats()" class="self-start sm:self-auto text-xs font-semibold text-spotify-subtle hover:text-red-400 px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 transition-colors">
+            <button type="button" onclick="app.confirmResetStats()" class="self-start sm:self-auto text-xs font-semibold text-spotify-subtle hover:text-red-400 px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10">
               <i class="fa-solid fa-rotate-left mr-1"></i> Reiniciar
             </button>
           </div>
 
-          <!-- Tarjetas de métricas principales -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div class="bg-black/35 border border-white/[0.08] rounded-2xl p-4 space-y-1.5">
               <div class="flex items-center justify-between text-xs text-spotify-subtle font-semibold">
@@ -331,7 +287,7 @@
                 <i class="fa-solid fa-bolt text-yellow-400 text-base"></i>
               </div>
               <p id="stat-best-combo" class="text-2xl sm:text-3xl font-extrabold text-spotify-green">0</p>
-              <p class="text-[11px] text-spotify-subtle">Aciertos seguidos sin fallar</p>
+              <p class="text-[11px] text-spotify-subtle">Aciertos seguidos</p>
             </div>
 
             <div class="bg-black/35 border border-white/[0.08] rounded-2xl p-4 space-y-1.5">
@@ -353,30 +309,23 @@
             </div>
           </div>
 
-          <!-- Logros Desbloqueables -->
           <div class="space-y-3">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-spotify-subtle">Insignias y Logros</h3>
-            <div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <!-- Se rellena desde JS -->
-            </div>
+            <div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
           </div>
 
-          <!-- Desglose por modo de juego -->
           <div class="space-y-3">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-spotify-subtle">Actividad por Modo de Juego</h3>
-            <div id="stats-modes-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              <!-- Se rellena desde JS -->
-            </div>
+            <div id="stats-modes-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
         </div>
       </div>
 
     </section>
 
-    <!-- ==================== VISTA 2: PANTALLA DE JUEGO ==================== -->
+    <!-- ==================== VISTA 2: JUEGO ==================== -->
     <section id="view-game" class="hidden max-w-3xl mx-auto space-y-5 sm:space-y-6 animate-enter">
 
-      <!-- Banner de Turno Multijugador (Solo visible en modo Amigos) -->
       <div id="multiplayer-turn-banner" class="hidden bg-gradient-to-r from-purple-900/50 via-indigo-900/40 to-purple-900/50 border border-purple-500/35 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-purple-500 text-white font-black flex items-center justify-center text-sm shadow">
@@ -387,14 +336,11 @@
             <p id="mp-current-player-name" class="font-extrabold text-sm sm:text-base text-white">Jugador 1</p>
           </div>
         </div>
-        <div id="mp-scoreboard-pills" class="flex flex-wrap items-center gap-1.5">
-          <!-- Marcadores por jugador -->
-        </div>
+        <div id="mp-scoreboard-pills" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
 
-      <!-- Barra superior de la partida -->
       <div class="flex items-center justify-between gap-2 glass-panel px-4 py-3.5 rounded-2xl">
-        <button onclick="app.confirmQuitGame()" class="text-xs font-bold text-spotify-subtle hover:text-white flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10 transition-colors">
+        <button type="button" onclick="app.confirmQuitGame()" class="text-xs font-bold text-spotify-subtle hover:text-white flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-white/10">
           <i class="fa-solid fa-arrow-left"></i> <span class="hidden sm:inline">Salir</span>
         </button>
 
@@ -404,12 +350,10 @@
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Racha en partida -->
           <div id="game-streak-pill" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-orange-500/20 border border-orange-500/30 text-orange-400 text-xs font-extrabold">
             <i class="fa-solid fa-fire"></i>
             <span id="game-streak-value">0</span>
           </div>
-          <!-- Puntos -->
           <div class="bg-black/50 border border-white/10 px-3 py-1 rounded-full text-xs font-extrabold">
             <span class="text-spotify-subtle mr-1">Pts:</span>
             <span id="game-score" class="text-spotify-green">0</span>
@@ -417,10 +361,7 @@
         </div>
       </div>
 
-      <!-- Tarjeta Central de Reproducción / Reto -->
       <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
-
-        <!-- Cabecera del Reto -->
         <div id="challenge-header" class="text-center space-y-2">
           <span id="challenge-badge" class="inline-block text-[11px] font-bold px-3.5 py-1 rounded-full bg-white/[0.07] border border-white/10 text-spotify-subtle">
             Escucha con atención
@@ -430,50 +371,40 @@
           </h2>
         </div>
 
-        <!-- Reproductor Visual -->
         <div id="standard-player-box" class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 bg-black/40 border border-white/[0.08] rounded-2xl p-4 sm:p-5">
-          <!-- Carátula Misteriosa / Revelada -->
           <div class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-spotify-card border border-white/10 shrink-0 shadow-2xl flex items-center justify-center">
-            <!-- Estado Oculto -->
             <div id="mystery-cover" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-neutral-800 to-neutral-950 p-3 text-center">
               <i class="fa-solid fa-compact-disc text-3xl sm:text-4xl text-spotify-green animate-spin" style="animation-duration: 6s;"></i>
               <span class="text-[10px] font-bold text-spotify-subtle mt-2 uppercase tracking-wider">Pista Oculta</span>
             </div>
 
-            <!-- Badge Temporizador -->
             <div id="timer-badge" class="absolute top-2 right-2 bg-black/85 backdrop-blur-md border border-white/15 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">
               20s
             </div>
 
-            <!-- Estado Revelado -->
             <div id="revealed-cover" class="hidden absolute inset-0 w-full h-full">
               <img id="revealed-cover-img" src="" alt="Portada" class="w-full h-full object-cover" />
               <div id="revealed-cover-art" class="hidden w-full h-full flex items-center justify-center text-5xl"></div>
-              <a id="revealed-spotify-link" href="https://open.spotify.com" target="_blank" rel="noopener" class="absolute bottom-2 left-2 right-2 bg-black/85 hover:bg-spotify-green hover:text-black text-white text-[10px] font-bold py-1 px-2 rounded-full flex items-center justify-center gap-1 transition-colors backdrop-blur-md">
+              <a id="revealed-spotify-link" href="https://open.spotify.com" target="_blank" rel="noopener" class="absolute bottom-2 left-2 right-2 bg-black/85 hover:bg-spotify-green hover:text-black text-white text-[10px] font-bold py-1 px-2 rounded-full flex items-center justify-center gap-1 transition-colors">
                 <i class="fa-brands fa-spotify text-spotify-green"></i> Escuchar
               </a>
             </div>
           </div>
 
-          <!-- Controles de Audio y Ecualizador -->
           <div class="flex-1 w-full space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <div id="equalizer-bars" class="h-12 sm:h-14 flex items-end gap-1.5 px-1">
-                <!-- Barras generadas por JS -->
-              </div>
+              <div id="equalizer-bars" class="h-12 sm:h-14 flex items-end gap-1.5 px-1"></div>
               <span id="audio-engine-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-spotify-green/15 text-spotify-green border border-spotify-green/30 shrink-0">
                 <i class="fa-solid fa-music mr-1"></i> Audio Original
               </span>
             </div>
 
-            <!-- Barra de progreso -->
             <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
               <div id="timer-bar" class="bg-gradient-to-r from-spotify-green to-emerald-300 h-full w-full transition-all duration-100"></div>
             </div>
 
-            <!-- Botones Play / Volumen -->
             <div class="flex items-center justify-between gap-3">
-              <button id="btn-toggle-audio" onclick="app.togglePlayPause()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs px-4 py-2.5 rounded-full inline-flex items-center gap-2 transition-transform active:scale-95 shadow-md shadow-spotify-green/20">
+              <button id="btn-toggle-audio" type="button" onclick="app.togglePlayPause()" class="bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs px-4 py-2.5 rounded-full inline-flex items-center gap-2 transition-transform active:scale-95">
                 <i id="play-pause-icon" class="fa-solid fa-pause"></i>
                 <span id="play-pause-text">Pausar audio</span>
               </button>
@@ -486,7 +417,7 @@
           </div>
         </div>
 
-        <!-- Visor de Videoclip Oficial (Exclusivo del modo "Elige una Canción") -->
+        <!-- Visor de Videoclip Oficial (Modo Elige una Canción) -->
         <div id="choose-song-video-box" class="hidden rounded-2xl overflow-hidden bg-black/60 border border-white/10 p-4 space-y-3 animate-enter">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -506,12 +437,8 @@
           </div>
         </div>
 
-        <!-- Opciones de Respuesta -->
-        <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- Se renderiza dinámicamente según el modo -->
-        </div>
+        <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-        <!-- Feedback Post-Respuesta -->
         <div id="round-feedback" class="hidden rounded-2xl p-4 border flex flex-col sm:flex-row items-center justify-between gap-4 animate-enter">
           <div class="flex items-center gap-3 text-center sm:text-left">
             <div id="feedback-icon" class="w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0"></div>
@@ -520,18 +447,17 @@
               <p id="feedback-subtitle" class="text-xs text-spotify-subtle"></p>
             </div>
           </div>
-          <button onclick="app.nextRound()" class="w-full sm:w-auto bg-white hover:bg-neutral-200 text-black font-extrabold text-xs px-5 py-3 rounded-full transition-transform active:scale-95 shrink-0">
+          <button type="button" onclick="app.nextRound()" class="w-full sm:w-auto bg-white hover:bg-neutral-200 text-black font-extrabold text-xs px-5 py-3 rounded-full transition-transform active:scale-95 shrink-0">
             Siguiente ronda <i class="fa-solid fa-arrow-right ml-1"></i>
           </button>
         </div>
-
       </div>
     </section>
 
-    <!-- ==================== VISTA 3: RESULTADOS FINALES ==================== -->
+    <!-- ==================== VISTA 3: RESULTADOS ==================== -->
     <section id="view-results" class="hidden max-w-2xl mx-auto space-y-6 animate-enter">
       <div class="glass-panel rounded-3xl p-6 sm:p-10 text-center space-y-6">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-spotify-green/15 border border-spotify-green/30 text-spotify-green flex items-center justify-center text-3xl sm:text-4xl mx-auto shadow-lg shadow-spotify-green/10">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-spotify-green/15 border border-spotify-green/30 text-spotify-green flex items-center justify-center text-3xl sm:text-4xl mx-auto">
           <i class="fa-solid fa-trophy"></i>
         </div>
 
@@ -541,7 +467,6 @@
           <p id="results-subtitle" class="text-xs sm:text-sm text-spotify-subtle">Has completado el reto y actualizado tu racha.</p>
         </div>
 
-        <!-- Podio Multijugador (Solo en modo Amigos) -->
         <div id="results-mp-podium" class="hidden bg-purple-950/30 border border-purple-500/30 rounded-2xl p-4 text-left space-y-2.5">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
             <i class="fa-solid fa-crown text-yellow-400"></i> Clasificación de Amigos
@@ -549,7 +474,6 @@
           <div id="results-mp-list" class="space-y-2"></div>
         </div>
 
-        <!-- Resumen de puntos y racha -->
         <div id="results-solo-summary" class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-black/40 border border-white/[0.08] rounded-2xl p-4">
           <div>
             <span class="text-[11px] text-spotify-subtle block">Puntuación</span>
@@ -565,23 +489,19 @@
           </div>
         </div>
 
-        <!-- Lista de canciones jugadas -->
         <div class="text-left space-y-2.5">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-spotify-subtle">Canciones de esta partida</h3>
-          <div id="results-tracks-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-            <!-- Se rellena desde JS -->
-          </div>
+          <div id="results-tracks-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- Acciones finales -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
-          <button onclick="app.restartSameGame()" class="w-full sm:w-auto bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full transition-transform active:scale-95">
+          <button type="button" onclick="app.restartSameGame()" class="w-full sm:w-auto bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full">
             <i class="fa-solid fa-rotate-right mr-1.5"></i> Jugar otra vez
           </button>
-          <button onclick="app.shareScore()" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors">
+          <button type="button" onclick="app.shareScore()" class="w-full sm:w-auto bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-full">
             <i class="fa-solid fa-share-nodes mr-1.5"></i> Retar a un amigo
           </button>
-          <button onclick="app.goHome(true)" class="w-full sm:w-auto bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition-colors">
+          <button type="button" onclick="app.goHome(true)" class="w-full sm:w-auto bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full">
             <i class="fa-solid fa-chart-simple mr-1.5 text-spotify-green"></i> Estadísticas
           </button>
         </div>
@@ -590,52 +510,52 @@
 
   </main>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR PARA MÓVILES (ESTILO APP NATIVA) -->
+  <!-- NAVEGACIÓN INFERIOR MÓVIL -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-spotify-dark/95 backdrop-blur-xl border-t border-white/10 px-2 py-1.5">
     <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-      <button onclick="app.goHome(false)" class="flex flex-col items-center justify-center py-1 text-white hover:text-spotify-green transition-colors">
+      <button type="button" onclick="app.goHome(false)" class="flex flex-col items-center justify-center py-1 text-white hover:text-spotify-green">
         <i class="fa-solid fa-play text-sm"></i>
         <span class="text-[10px] font-bold mt-0.5">Jugar</span>
       </button>
-      <button onclick="app.openFriendsModal()" class="flex flex-col items-center justify-center py-1 text-purple-300 hover:text-purple-200 transition-colors">
+      <button type="button" onclick="app.openFriendsModal()" class="flex flex-col items-center justify-center py-1 text-purple-300 hover:text-purple-200">
         <i class="fa-solid fa-users text-sm"></i>
         <span class="text-[10px] font-bold mt-0.5">Amigos</span>
       </button>
-      <a href="#estadisticas" onclick="app.navigateToStats(event)" class="flex flex-col items-center justify-center py-1 text-orange-400 hover:text-orange-300 transition-colors">
+      <a href="#estadisticas" onclick="app.navigateToStats(event)" class="flex flex-col items-center justify-center py-1 text-orange-400 hover:text-orange-300">
         <i class="fa-solid fa-fire text-sm"></i>
         <span class="text-[10px] font-bold mt-0.5">Rachas</span>
       </a>
-      <button onclick="app.openSpotifyModal()" class="flex flex-col items-center justify-center py-1 text-spotify-green hover:text-spotify-greenHover transition-colors">
+      <button type="button" onclick="app.openSpotifyModal()" class="flex flex-col items-center justify-center py-1 text-spotify-green hover:text-spotify-greenHover">
         <i class="fa-brands fa-spotify text-sm"></i>
         <span class="text-[10px] font-bold mt-0.5">Spotify</span>
       </button>
     </div>
   </nav>
 
-  <!-- FOOTER PROFESIONAL CON FIRMA DE ELNEKER Y CUMPLIMIENTO SPOTIFY -->
+  <!-- FOOTER -->
   <footer class="border-t border-white/[0.08] bg-spotify-dark/70 backdrop-blur-md mb-14 md:mb-0">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-spotify-subtle">
       <div class="flex items-center gap-3 text-center sm:text-left">
         <i class="fa-brands fa-spotify text-spotify-green text-xl shrink-0"></i>
         <p>
-          Metadata, portadas y fragmentos proporcionados por <strong class="text-white">Spotify</strong>. Proyecto independiente desarrollado por
+          Metadata, portadas y fragmentos proporcionados por <strong class="text-white">Spotify</strong>. Desarrollado por
           <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.07] text-white font-extrabold border border-white/10 ml-0.5">
             <i class="fa-solid fa-code text-spotify-green text-[10px]"></i> ElNeker
           </span>.
         </p>
       </div>
       <div class="flex items-center gap-3 shrink-0">
-        <button onclick="app.openPolicyModal()" class="hover:text-white underline underline-offset-4 transition-colors">
+        <button type="button" onclick="app.openPolicyModal()" class="hover:text-white underline underline-offset-4">
           Normas Spotify & Monetización
         </button>
-        <a href="https://open.spotify.com" target="_blank" rel="noopener" class="bg-white/[0.08] hover:bg-white/[0.15] text-white font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 transition-colors">
+        <a href="https://open.spotify.com" target="_blank" rel="noopener" class="bg-white/[0.08] hover:bg-white/[0.15] text-white font-bold px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
           <i class="fa-brands fa-spotify text-spotify-green"></i> Abrir Spotify
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL 1: CONECTAR SPOTIFY PKCE ==================== -->
+  <!-- MODAL CONECTAR SPOTIFY -->
   <div id="spotify-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 animate-enter max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -645,10 +565,10 @@
           </div>
           <div>
             <h3 class="font-extrabold text-lg text-white">Conectar con Spotify</h3>
-            <p class="text-xs text-spotify-subtle">Carga Tus Me Gusta ❤️ y tus playlists privadas al instante</p>
+            <p class="text-xs text-spotify-subtle">Carga Tus Me Gusta ❤️ y tus playlists privadas</p>
           </div>
         </div>
-        <button onclick="app.closeSpotifyModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+        <button type="button" onclick="app.closeSpotifyModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -658,7 +578,7 @@
           <i class="fa-solid fa-circle-check text-spotify-green"></i> Aplicación vinculada automáticamente
         </p>
         <p>
-          Pulsa el botón verde de abajo para autorizar tu cuenta de Spotify en 1 clic. Si aún no tienes cuenta conectada o no estás en la lista de invitados, puedes usar el <strong class="text-white">Buscador Global</strong> de la portada sin límites.
+          Pulsa el botón verde para autorizar tu cuenta de Spotify en 1 clic. Si no tienes cuenta vinculada, usa el <strong class="text-white">Buscador Global</strong> de la portada gratis y sin límites.
         </p>
       </div>
 
@@ -673,171 +593,106 @@
           </div>
           <div>
             <label for="spotify-client-id-input" class="block text-[11px] font-bold text-white mb-1">Spotify Client ID</label>
-            <input id="spotify-client-id-input" type="text" value="1f350bd0570840488f7b4a8fc166a6dc" class="w-full bg-black/50 border border-white/15 focus:border-spotify-green rounded-xl px-3.5 py-2 text-xs text-white outline-none transition-colors" />
+            <input id="spotify-client-id-input" type="text" value="1f350bd0570840488f7b4a8fc166a6dc" class="w-full bg-black/50 border border-white/15 focus:border-spotify-green rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
           </div>
         </div>
       </details>
 
       <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-        <button onclick="app.startSpotifyAuth()" class="flex-1 bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold py-3 rounded-full text-sm transition-transform active:scale-95 flex items-center justify-center gap-2">
+        <button type="button" onclick="app.startSpotifyAuth()" class="flex-1 bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold py-3 rounded-full text-sm flex items-center justify-center gap-2">
           <i class="fa-brands fa-spotify"></i> Iniciar sesión con Spotify
         </button>
-        <button onclick="app.closeSpotifyModal()" class="bg-white/10 hover:bg-white/15 text-white font-bold py-3 px-5 rounded-full text-sm">
+        <button type="button" onclick="app.closeSpotifyModal()" class="bg-white/10 hover:bg-white/15 text-white font-bold py-3 px-5 rounded-full text-sm">
           Usar Buscador Gratis
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: NORMAS SPOTIFY DEVELOPER & MONETIZACIÓN ==================== -->
+  <!-- MODAL NORMAS -->
   <div id="policy-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 animate-enter max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-full bg-spotify-green/20 text-spotify-green flex items-center justify-center text-lg">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-lg text-white">Spotify Policy & Monetización</h3>
-            <p class="text-xs text-spotify-subtle">Cómo cumplir las normas y monetizar legalmente</p>
-          </div>
-        </div>
-        <button onclick="app.closePolicyModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+        <h3 class="font-extrabold text-lg text-white">Spotify Policy & Monetización</h3>
+        <button type="button" onclick="app.closePolicyModal()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
-      <div class="space-y-3 text-xs sm:text-sm text-spotify-subtle leading-relaxed">
-        <div class="bg-black/45 p-4 rounded-2xl border border-white/10 space-y-1.5">
-          <h4 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-check-circle text-spotify-green"></i> 1. Lo que SÍ permite Spotify para ganar dinero</h4>
-          <p>Puedes monetizar tu web mediante <strong>publicidad display (Google AdSense / Ezoic)</strong> alrededor del juego, enlaces de afiliado o donaciones opcionales, siempre que el acceso a las funciones de Spotify sea gratuito y no vendas los datos de Spotify.</p>
-        </div>
-
-        <div class="bg-black/45 p-4 rounded-2xl border border-white/10 space-y-1.5">
-          <h4 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-ban text-red-400"></i> 2. Prohibiciones estrictas de Spotify Developer</h4>
-          <ul class="list-disc list-inside space-y-1 text-xs">
-            <li><strong>Nunca</strong> cobres suscripción por desbloquear playlists o audio de Spotify.</li>
-            <li><strong>Nunca</strong> pongas anuncios de audio antes, durante o después del fragmento musical de Spotify.</li>
-            <li><strong>Siempre</strong> enlaza cada canción de vuelta a Spotify y muestra el logotipo oficial sin alterar sus colores.</li>
-          </ul>
-        </div>
-
-        <div class="bg-black/45 p-4 rounded-2xl border border-white/10 space-y-1.5">
-          <h4 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-rocket text-purple-400"></i> 3. Acceso Público Global sin límites</h4>
-          <p class="text-xs">El buscador integrado permite a cualquier usuario del mundo jugar al instante con millones de canciones oficiales sin necesidad de iniciar sesión, mientras que el acceso con cuenta de Spotify está disponible para ti y tus amigos invitados.</p>
-        </div>
+      <div class="space-y-3 text-xs text-spotify-subtle leading-relaxed">
+        <p>Puedes monetizar tu web con publicidad display (Google AdSense) alrededor del juego manteniendo el acceso musical gratuito y respetando los enlaces y logotipos oficiales de Spotify.</p>
       </div>
-
-      <button onclick="app.closePolicyModal()" class="w-full bg-spotify-green hover:bg-spotify-greenHover text-black font-extrabold py-3 rounded-full text-sm">
-        Entendido
-      </button>
+      <button type="button" onclick="app.closePolicyModal()" class="w-full bg-spotify-green text-black font-extrabold py-3 rounded-full text-sm">Entendido</button>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: CONFIRMAR SALIR DE PARTIDA ==================== -->
+  <!-- MODAL SALIR -->
   <div id="quit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-sm w-full p-6 text-center space-y-4 animate-enter">
-      <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xl mx-auto">
-        <i class="fa-solid fa-door-open"></i>
-      </div>
       <h3 class="font-extrabold text-lg">¿Abandonar partida actual?</h3>
       <p class="text-xs text-spotify-subtle">Perderás el progreso de las rondas de esta partida.</p>
       <div class="flex gap-2.5 pt-2">
-        <button onclick="app.closeQuitModal()" class="flex-1 bg-white/10 hover:bg-white/15 text-white font-bold py-2.5 rounded-full text-xs">
-          Continuar jugando
-        </button>
-        <button onclick="app.quitGameConfirmed()" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-extrabold py-2.5 rounded-full text-xs">
-          Salir
-        </button>
+        <button type="button" onclick="app.closeQuitModal()" class="flex-1 bg-white/10 text-white font-bold py-2.5 rounded-full text-xs">Seguir</button>
+        <button type="button" onclick="app.quitGameConfirmed()" class="flex-1 bg-red-500 text-white font-extrabold py-2.5 rounded-full text-xs">Salir</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: CONFIRMAR REINICIAR ESTADÍSTICAS ==================== -->
+  <!-- MODAL REINICIAR STATS -->
   <div id="reset-stats-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-sm w-full p-6 text-center space-y-4 animate-enter">
-      <div class="w-12 h-12 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center text-xl mx-auto">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-      </div>
       <h3 class="font-extrabold text-lg">¿Reiniciar tus estadísticas?</h3>
-      <p class="text-xs text-spotify-subtle">Se pondrán a cero tus rachas, récord de puntos y precisión guardada.</p>
+      <p class="text-xs text-spotify-subtle">Se pondrán a cero tus rachas, récord de puntos y precisión.</p>
       <div class="flex gap-2.5 pt-2">
-        <button onclick="app.closeResetStatsModal()" class="flex-1 bg-white/10 hover:bg-white/15 text-white font-bold py-2.5 rounded-full text-xs">
-          Cancelar
-        </button>
-        <button onclick="app.resetStatsConfirmed()" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-extrabold py-2.5 rounded-full text-xs">
-          Sí, reiniciar
-        </button>
+        <button type="button" onclick="app.closeResetStatsModal()" class="flex-1 bg-white/10 text-white font-bold py-2.5 rounded-full text-xs">Cancelar</button>
+        <button type="button" onclick="app.resetStatsConfirmed()" class="flex-1 bg-red-500 text-white font-extrabold py-2.5 rounded-full text-xs">Reiniciar</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: CONFIGURAR PARTIDA CON AMIGOS ==================== -->
+  <!-- MODAL AMIGOS -->
   <div id="friends-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 animate-enter max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-users"></i>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-lg text-white">Jugar con Amigos</h3>
-            <p class="text-xs text-spotify-subtle">Duelo por turnos o enlace de reto compartido</p>
-          </div>
+        <div>
+          <h3 class="font-extrabold text-lg text-white">Jugar con Amigos</h3>
+          <p class="text-xs text-spotify-subtle">Duelo por turnos o enlace de reto compartido</p>
         </div>
-        <button onclick="app.closeFriendsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+        <button type="button" onclick="app.closeFriendsModal()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- Opción A: Jugar juntos por turnos en este móvil/PC -->
       <div class="bg-black/45 border border-white/10 rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-purple-300">1. Partida en grupo (Por turnos)</h4>
-          <button onclick="app.addFriendInput()" class="text-xs font-bold text-spotify-green hover:underline">
-            + Añadir jugador
-          </button>
+          <button type="button" onclick="app.addFriendInput()" class="text-xs font-bold text-spotify-green hover:underline">+ Añadir jugador</button>
         </div>
         <div id="friends-inputs-list" class="space-y-2">
-          <input type="text" value="ElNeker" placeholder="Nombre del Jugador 1" class="friend-name-input w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-purple-400" />
-          <input type="text" value="Amigo 2" placeholder="Nombre del Jugador 2" class="friend-name-input w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-purple-400" />
+          <input type="text" value="ElNeker" placeholder="Jugador 1" class="friend-name-input w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
+          <input type="text" value="Amigo 2" placeholder="Jugador 2" class="friend-name-input w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none" />
         </div>
         <div class="space-y-1.5 pt-1">
           <label class="block text-[11px] font-bold text-spotify-subtle">Elige la playlist para el duelo:</label>
-          <select id="friends-playlist-select" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-purple-400">
-            <!-- Se rellena desde JS -->
-          </select>
+          <select id="friends-playlist-select" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none"></select>
         </div>
-        <button onclick="app.startFriendsGame()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-extrabold py-3 rounded-full text-xs sm:text-sm transition-transform active:scale-95">
+        <button type="button" onclick="app.startFriendsGame()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-extrabold py-3 rounded-full text-xs sm:text-sm">
           <i class="fa-solid fa-play mr-1.5"></i> Empezar Duelo de Amigos
         </button>
       </div>
 
-      <!-- Opción B: Compartir enlace con amigos -->
       <div class="bg-black/45 border border-white/10 rounded-2xl p-4 space-y-2.5">
         <h4 class="text-xs font-extrabold uppercase tracking-wider text-spotify-green">2. Retar a distancia (Por enlace)</h4>
-        <p class="text-xs text-spotify-subtle leading-relaxed">
-          Envía el enlace de tu sala a tus amigos para que entren desde su móvil, busquen su artista favorito y comparéis vuestras puntuaciones.
-        </p>
-        <button onclick="app.copyInviteLink()" class="w-full bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 rounded-full text-xs flex items-center justify-center gap-2">
-          <i class="fa-solid fa-link text-spotify-green"></i> Copiar enlace de invitación para amigos
+        <button type="button" onclick="app.copyInviteLink()" class="w-full bg-white/10 hover:bg-white/20 text-white font-bold py-2.5 rounded-full text-xs flex items-center justify-center gap-2">
+          <i class="fa-solid fa-link text-spotify-green"></i> Copiar enlace de invitación
         </button>
       </div>
     </div>
   </div>
 
-  <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+  <!-- TOASTS -->
   <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== LÓGICA COMPLETA DE LA APLICACIÓN ==================== -->
   <script>
-    /**
-     * Motor de Audio Real Automático:
-     * 1) Si la canción ya trae previewUrl oficial de Spotify o de búsqueda pública, lo reproduce directamente.
-     * 2) Si no tiene previewUrl, consulta automáticamente la API pública de iTunes / Apple Music
-     *    para obtener el fragmento MP3 oficial de 30s con la voz y música original real.
-     * 3) Solo usa el sintetizador Web Audio API en el modo "Reto Synth 8-Bit" o sin conexión.
-     */
     class SoundEngine {
       constructor() {
         this.htmlAudio = new Audio();
@@ -863,9 +718,9 @@
 
       itunesJsonpSearch(term, entity = 'song', limit = 25) {
         return new Promise((resolve) => {
-          const cbName = `__itunesCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+          const cbName = `__itCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
           const script = document.createElement('script');
-          let finished = false;
+          let done = false;
 
           const cleanup = () => {
             if (script.parentNode) script.parentNode.removeChild(script);
@@ -873,29 +728,15 @@
           };
 
           const timer = setTimeout(() => {
-            if (!finished) {
-              finished = true;
-              cleanup();
-              resolve(null);
-            }
+            if (!done) { done = true; cleanup(); resolve(null); }
           }, 8000);
 
           window[cbName] = (data) => {
-            if (!finished) {
-              finished = true;
-              clearTimeout(timer);
-              cleanup();
-              resolve(data);
-            }
+            if (!done) { done = true; clearTimeout(timer); cleanup(); resolve(data); }
           };
 
           script.onerror = () => {
-            if (!finished) {
-              finished = true;
-              clearTimeout(timer);
-              cleanup();
-              resolve(null);
-            }
+            if (!done) { done = true; clearTimeout(timer); cleanup(); resolve(null); }
           };
 
           script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=${entity}&limit=${limit}&callback=${cbName}`;
@@ -907,7 +748,7 @@
         return new Promise((resolve) => {
           const cbName = `__dzCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
           const script = document.createElement('script');
-          let finished = false;
+          let done = false;
 
           const cleanup = () => {
             if (script.parentNode) script.parentNode.removeChild(script);
@@ -915,29 +756,15 @@
           };
 
           const timer = setTimeout(() => {
-            if (!finished) {
-              finished = true;
-              cleanup();
-              resolve(null);
-            }
+            if (!done) { done = true; cleanup(); resolve(null); }
           }, 8000);
 
           window[cbName] = (data) => {
-            if (!finished) {
-              finished = true;
-              clearTimeout(timer);
-              cleanup();
-              resolve(data);
-            }
+            if (!done) { done = true; clearTimeout(timer); cleanup(); resolve(data); }
           };
 
           script.onerror = () => {
-            if (!finished) {
-              finished = true;
-              clearTimeout(timer);
-              cleanup();
-              resolve(null);
-            }
+            if (!done) { done = true; clearTimeout(timer); cleanup(); resolve(null); }
           };
 
           script.src = `https://api.deezer.com/search?q=${encodeURIComponent(term)}&limit=${limit}&output=jsonp&callback=${cbName}`;
@@ -946,25 +773,26 @@
       }
 
       setVolume(val) {
-// ... existing code ... -->
+        this.volume = parseFloat(val);
+        this.htmlAudio.volume = this.volume;
+      }
+
+      initAudioContext() {
+        if (!this.audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) this.audioCtx = new AudioContextClass();
+        }
+        if (this.audioCtx && this.audioCtx.state === 'suspended') {
+          this.audioCtx.resume();
+        }
+      }
+
       async fetchRealAudioPreview(track) {
         if (track.previewUrl) return track.previewUrl;
         const cacheKey = `aud::${track.title}::${track.artist}`.toLowerCase();
-        if (this.previewCache.has(cacheKey)) {
-          return this.previewCache.get(cacheKey);
-        }
+        if (this.previewCache.has(cacheKey)) return this.previewCache.get(cacheKey);
+
         try {
-          const data = await this.itunesJsonpSearch(`${track.title} ${track.artist}`, 'song', 3);
-          if (data && Array.isArray(data.results) && data.results.length > 0) {
-            const match = data.results.find((r) => r.previewUrl) || data.results[0];
-            if (match && match.previewUrl) {
-              if (!track.coverUrl && match.artworkUrl100) {
-                track.coverUrl = match.artworkUrl100.replace('100x100bb', '300x300bb');
-              }
-              this.previewCache.set(cacheKey, match.previewUrl);
-              return match.previewUrl;
-            }
-          }
           const dzData = await this.deezerJsonpSearch(`${track.title} ${track.artist}`, 3);
           if (dzData && Array.isArray(dzData.data) && dzData.data.length > 0) {
             const dzMatch = dzData.data.find((r) => r.preview) || dzData.data[0];
@@ -976,19 +804,614 @@
               return dzMatch.preview;
             }
           }
+
+          const itData = await this.itunesJsonpSearch(`${track.title} ${track.artist}`, 'song', 3);
+          if (itData && Array.isArray(itData.results) && itData.results.length > 0) {
+            const match = itData.results.find((r) => r.previewUrl) || itData.results[0];
+            if (match && match.previewUrl) {
+              if (!track.coverUrl && match.artworkUrl100) {
+                track.coverUrl = match.artworkUrl100.replace('100x100bb', '300x300bb');
+              }
+              this.previewCache.set(cacheKey, match.previewUrl);
+              return match.previewUrl;
+            }
+          }
         } catch (err) {}
+
         this.previewCache.set(cacheKey, null);
         return null;
       }
 
+      async fetchMusicVideoPreview(track) {
+        const cacheKey = `vid::${track.title}::${track.artist}`.toLowerCase();
+        if (this.videoCache.has(cacheKey)) return this.videoCache.get(cacheKey);
+
+        try {
+          const data = await this.itunesJsonpSearch(`${track.title} ${track.artist}`, 'musicVideo', 3);
+          if (data && Array.isArray(data.results) && data.results.length > 0) {
+            const videoMatch = data.results.find((r) => r.previewUrl && r.previewUrl.includes('.m4v')) || data.results[0];
+            if (videoMatch && videoMatch.previewUrl) {
+              this.videoCache.set(cacheKey, videoMatch.previewUrl);
+              return videoMatch.previewUrl;
+            }
+          }
+        } catch (err) {}
+
+        this.videoCache.set(cacheKey, null);
+        return null;
+      }
+
       startEqualizer() {
-// ... existing code ... -->
+        this.stopEqualizer();
+        const bars = document.querySelectorAll('.eq-bar');
+        this.eqInterval = setInterval(() => {
+          bars.forEach((bar) => {
+            bar.style.height = `${Math.floor(Math.random() * 82) + 18}%`;
+          });
+        }, 125);
+      }
+
+      stopEqualizer() {
+        if (this.eqInterval) {
+          clearInterval(this.eqInterval);
+          this.eqInterval = null;
+        }
+        document.querySelectorAll('.eq-bar').forEach((bar) => {
+          bar.style.height = '20%';
+        });
+      }
+
+      async playTrack(track, forceSynth = false) {
+        this.stop();
+        const currentReq = ++this.playRequestId;
+        this.isPlaying = true;
+        this.startEqualizer();
+
+        const badge = document.getElementById('audio-engine-badge');
+
+        if (!forceSynth) {
+          if (badge) badge.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Cargando audio...';
+          const realUrl = await this.fetchRealAudioPreview(track);
+          if (currentReq !== this.playRequestId) return;
+
+          if (realUrl) {
+            try {
+              this.htmlAudio.src = realUrl;
+              this.htmlAudio.volume = this.volume;
+              await this.htmlAudio.play();
+              if (badge) badge.innerHTML = '<i class="fa-solid fa-music mr-1"></i> Audio Original';
+              return;
+            } catch (err) {}
+          }
+        }
+
+        if (badge) {
+          badge.innerHTML = forceSynth
+            ? '<i class="fa-solid fa-wave-square mr-1"></i> Synth 8-Bit'
+            : '<i class="fa-solid fa-wave-square mr-1"></i> Modo Melodía';
+        }
+        this.initAudioContext();
+        const notes = track.notes || [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+        let step = 0;
+
+        const playNote = () => {
+          if (!this.isPlaying || !this.audioCtx) return;
+          const now = this.audioCtx.currentTime;
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(Math.max(0.01, this.volume * 0.25), now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+          osc.connect(gain);
+          gain.connect(this.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+          step++;
+        };
+
+        playNote();
+        this.synthInterval = setInterval(playNote, 360);
+      }
+
+      async playOfficialVideoPreview(track) {
+        const videoBox = document.getElementById('choose-song-video-box');
+        const videoPlayer = document.getElementById('choose-song-video-player');
+        const fallbackBox = document.getElementById('choose-song-video-fallback');
+        const fallbackCover = document.getElementById('video-fallback-cover');
+        const fallbackText = document.getElementById('video-fallback-text');
+        const boxTitle = document.getElementById('video-box-title');
+        const spotifyLink = document.getElementById('video-box-spotify-link');
+
+        if (!videoBox || !videoPlayer) return;
+        const reqId = ++this.videoRequestId;
+
+        videoBox.classList.remove('hidden');
+        if (boxTitle) boxTitle.textContent = `${track.title} — ${track.artist}`;
+        if (spotifyLink) spotifyLink.href = track.spotifyUrl || 'https://open.spotify.com';
+
+        videoPlayer.pause();
+        videoPlayer.removeAttribute('src');
+        videoPlayer.classList.add('hidden');
+        fallbackBox.classList.remove('hidden');
+        fallbackText.textContent = 'Buscando videoclip oficial...';
+
+        if (track.coverUrl) {
+          fallbackCover.src = track.coverUrl;
+          fallbackCover.classList.remove('hidden');
+        } else {
+          fallbackCover.classList.add('hidden');
+        }
+
+        const videoUrl = await this.fetchMusicVideoPreview(track);
+        if (reqId !== this.videoRequestId) return;
+
+        if (videoUrl) {
+          fallbackBox.classList.add('hidden');
+          videoPlayer.classList.remove('hidden');
+          videoPlayer.src = videoUrl;
+          videoPlayer.volume = this.volume;
+          videoPlayer.play().catch(() => {});
+          return;
+        }
+
+        fallbackText.textContent = 'Reproduciendo fragmento oficial de audio';
+        await this.playTrack(track, false);
+      }
+
+      stopVideo() {
+        this.videoRequestId++;
+        const videoBox = document.getElementById('choose-song-video-box');
+        const videoPlayer = document.getElementById('choose-song-video-player');
+        if (videoPlayer) {
+          videoPlayer.pause();
+          videoPlayer.removeAttribute('src');
+        }
+        if (videoBox) videoBox.classList.add('hidden');
+      }
+
+      stop() {
+        this.playRequestId++;
+        this.isPlaying = false;
+        this.htmlAudio.pause();
+        if (this.synthInterval) {
+          clearInterval(this.synthInterval);
+          this.synthInterval = null;
+        }
+        this.stopEqualizer();
+      }
+    }
+
+    const GAME_MODES = [
+      {
+        id: 'guess-song',
+        title: 'Adivina la Canción',
+        badge: 'Clásico',
+        icon: 'fa-music',
+        duration: 20,
+        description: 'Escucha el fragmento oficial y acierta el título entre 4 opciones.'
+      },
+      {
+        id: 'choose-song',
+        title: 'Elige una Canción',
+        badge: 'Videoclip',
+        icon: 'fa-film',
+        duration: 0,
+        description: 'Elige el tema que más te guste y reproduce su videoclip oficial al instante.'
+      },
+      {
+        id: 'guess-artist',
+        title: 'Adivina el Artista',
+        badge: 'Oído Fino',
+        icon: 'fa-microphone-lines',
+        duration: 20,
+        description: 'Identifica quién canta o produce el tema antes de que acabe el tiempo.'
+      },
+      {
+        id: 'fast-10s',
+        title: 'Contrarreloj 10s',
+        badge: 'Puntos x2',
+        icon: 'fa-bolt',
+        duration: 10,
+        description: 'Solo 10 segundos para reconocer el tema con puntuación doble.'
+      },
+      {
+        id: 'synth-challenge',
+        title: 'Reto Synth 8-Bit',
+        badge: 'Arcade',
+        icon: 'fa-gamepad',
+        duration: 20,
+        description: 'Adivina la canción por su melodía sintetizada estilo retro.'
+      },
+      {
+        id: 'friends-duel',
+        title: 'Duelo con Amigos',
+        badge: 'Multijugador',
+        icon: 'fa-users',
+        duration: 20,
+        description: 'Juega por turnos con tus amigos en el mismo dispositivo y ved quién gana.'
+      }
+    ];
+
+    const ACHIEVEMENTS_LIST = [
+      { id: 'first-game', title: 'Primera Nota', desc: 'Completa tu primera partida', icon: 'fa-play', check: (s) => s.gamesPlayed >= 1 },
+      { id: 'streak-3', title: 'En Racha', desc: '3 aciertos seguidos', icon: 'fa-fire', check: (s) => s.bestCombo >= 3 },
+      { id: 'score-1000', title: 'Melómano Pro', desc: 'Supera 1.000 puntos', icon: 'fa-trophy', check: (s) => s.highScore >= 1000 },
+      { id: 'daily-2', title: 'Fiel al Ritmo', desc: '2 días seguidos jugando', icon: 'fa-calendar-check', check: (s) => s.dailyStreak >= 2 }
+    ];
+
+    const DEMO_PLAYLISTS = [
+      {
+        id: 'liked-songs',
+        name: 'Tus Me Gusta ❤️',
+        description: 'Tus canciones favoritas guardadas para jugar al instante.',
+        gradient: 'from-indigo-600 via-purple-600 to-pink-500',
+        icon: 'fa-heart',
+        tracks: [
+          { id: 'lk1', title: 'Blinding Lights', artist: 'The Weeknd', spotifyUrl: 'https://open.spotify.com/search/Blinding%20Lights%20The%20Weeknd', emoji: '🌃', notes: [349.23, 349.23, 311.13, 349.23, 392.0, 261.63, 311.13] },
+          { id: 'lk2', title: 'As It Was', artist: 'Harry Styles', spotifyUrl: 'https://open.spotify.com/search/As%20It%20Was%20Harry%20Styles', emoji: '🕺', notes: [440.0, 392.0, 329.63, 293.66, 329.63, 392.0, 440.0] },
+          { id: 'lk3', title: 'Tití Me Preguntó', artist: 'Bad Bunny', spotifyUrl: 'https://open.spotify.com/search/Titi%20Me%20Pregunto%20Bad%20Bunny', emoji: '🌴', notes: [293.66, 349.23, 392.0, 440.0, 392.0, 349.23] },
+          { id: 'lk4', title: 'Bzrp Music Sessions, Vol. 52', artist: 'Bizarrap & Quevedo', spotifyUrl: 'https://open.spotify.com/search/Quevedo%20Bzrp%2052', emoji: '🎧', notes: [329.63, 392.0, 440.0, 493.88, 440.0, 392.0] },
+          { id: 'lk5', title: 'Flowers', artist: 'Miley Cyrus', spotifyUrl: 'https://open.spotify.com/search/Flowers%20Miley%20Cyrus', emoji: '💐', notes: [261.63, 293.66, 329.63, 349.23, 392.0, 440.0] },
+          { id: 'lk6', title: 'Despechá', artist: 'Rosalía', spotifyUrl: 'https://open.spotify.com/search/Despecha%20Rosalia', emoji: '💃', notes: [392.0, 440.0, 493.88, 523.25, 493.88, 440.0] }
+        ]
+      },
+      {
+        id: 'pop-hits',
+        name: 'Éxitos Pop Internacional',
+        description: 'Los himnos pop más reconocibles de la última década.',
+        gradient: 'from-emerald-500 via-teal-600 to-cyan-700',
+        icon: 'fa-headphones',
+        tracks: [
+          { id: 'p1', title: 'Levitating', artist: 'Dua Lipa', spotifyUrl: 'https://open.spotify.com/search/Levitating%20Dua%20Lipa', emoji: '🪩', notes: [329.63, 392.0, 493.88, 440.0, 392.0, 329.63] },
+          { id: 'p2', title: 'Cruel Summer', artist: 'Taylor Swift', spotifyUrl: 'https://open.spotify.com/search/Cruel%20Summer%20Taylor%20Swift', emoji: '☀️', notes: [440.0, 493.88, 554.37, 493.88, 440.0, 369.99] },
+          { id: 'p3', title: 'Starboy', artist: 'The Weeknd & Daft Punk', spotifyUrl: 'https://open.spotify.com/search/Starboy%20The%20Weeknd', emoji: '⚡', notes: [261.63, 329.63, 392.0, 493.88, 440.0, 392.0] },
+          { id: 'p4', title: 'Shape of You', artist: 'Ed Sheeran', spotifyUrl: 'https://open.spotify.com/search/Shape%20of%20You%20Ed%20Sheeran', emoji: '🎸', notes: [277.18, 329.63, 277.18, 369.99, 329.63, 277.18] },
+          { id: 'p5', title: 'Uptown Funk', artist: 'Mark Ronson & Bruno Mars', spotifyUrl: 'https://open.spotify.com/search/Uptown%20Funk%20Bruno%20Mars', emoji: '🕶️', notes: [293.66, 293.66, 349.23, 392.0, 440.0, 523.25] }
+        ]
+      },
+      {
+        id: 'urbano-latino',
+        name: 'Fiesta Latina & Urbano',
+        description: 'Reggaeton, trap latino y temazos que suenan en todas partes.',
+        gradient: 'from-orange-500 via-red-600 to-rose-700',
+        icon: 'fa-fire',
+        tracks: [
+          { id: 'u1', title: 'PROVENZA', artist: 'KAROL G', spotifyUrl: 'https://open.spotify.com/search/Provenza%20Karol%20G', emoji: '🌺', notes: [392.0, 440.0, 392.0, 329.63, 293.66, 329.63] },
+          { id: 'u2', title: 'Columbia', artist: 'Quevedo', spotifyUrl: 'https://open.spotify.com/search/Columbia%20Quevedo', emoji: '🌊', notes: [311.13, 349.23, 392.0, 466.16, 392.0, 349.23] },
+          { id: 'u3', title: 'Pepas', artist: 'Farruko', spotifyUrl: 'https://open.spotify.com/search/Pepas%20Farruko', emoji: '🎉', notes: [349.23, 392.0, 440.0, 523.25, 587.33, 523.25] },
+          { id: 'u4', title: 'LUNA', artist: 'Feid & ATL Jacob', spotifyUrl: 'https://open.spotify.com/search/Luna%20Feid', emoji: '🌙', notes: [293.66, 349.23, 440.0, 392.0, 349.23, 329.63] },
+          { id: 'u5', title: 'Gasolina', artist: 'Daddy Yankee', spotifyUrl: 'https://open.spotify.com/search/Gasolina%20Daddy%20Yankee', emoji: '⛽', notes: [329.63, 329.63, 349.23, 329.63, 293.66, 261.63] }
+        ]
+      }
+    ];
+
+    class SpotifyQuizApp {
+      constructor() {
+        this.sound = new SoundEngine();
+        this.selectedMode = 'guess-song';
+        this.playlists = [...DEMO_PLAYLISTS];
+        this.filteredPlaylists = [...DEMO_PLAYLISTS];
+        this.isSpotifyConnected = false;
+        this.spotifyToken = null;
+        this.defaultClientId = '1f350bd0570840488f7b4a8fc166a6dc';
+
+        this.stats = this.loadStats();
+
+        this.currentGame = {
+          playlist: null,
+          mode: null,
+          rounds: [],
+          roundIndex: 0,
+          score: 0,
+          hits: 0,
+          currentCombo: 0,
+          timeLeft: 20,
+          timerId: null,
+          answered: false,
+          isMultiplayer: false,
+          players: [],
+          currentPlayerIndex: 0
+        };
+
+        this.init();
+      }
+
+      loadStats() {
+        const defaultStats = {
+          gamesPlayed: 0,
+          totalRounds: 0,
+          totalHits: 0,
+          highScore: 0,
+          bestCombo: 0,
+          dailyStreak: 0,
+          lastPlayedDate: null,
+          modesPlayed: {}
+        };
+        try {
+          const raw = localStorage.getItem('elneker_quiz_stats_v1');
+          if (!raw) return defaultStats;
+          const parsed = { ...defaultStats, ...JSON.parse(raw) };
+          if (parsed.lastPlayedDate) {
+            const today = this.getTodayStr();
+            const yesterday = this.getYesterdayStr();
+            if (parsed.lastPlayedDate !== today && parsed.lastPlayedDate !== yesterday) {
+              parsed.dailyStreak = 0;
+            }
+          }
+          return parsed;
+        } catch (e) {
+          return defaultStats;
+        }
+      }
+
+      saveStats() {
+        try {
+          localStorage.setItem('elneker_quiz_stats_v1', JSON.stringify(this.stats));
+        } catch (e) {}
+        this.renderStatsSection();
+      }
+
+      getTodayStr() {
+        return new Date().toISOString().split('T')[0];
+      }
+
+      getYesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return d.toISOString().split('T')[0];
+      }
+
+      updateDailyStreakOnPlay() {
+        const today = this.getTodayStr();
+        const yesterday = this.getYesterdayStr();
+        if (this.stats.lastPlayedDate === today) return;
+        if (this.stats.lastPlayedDate === yesterday) {
+          this.stats.dailyStreak += 1;
+        } else {
+          this.stats.dailyStreak = 1;
+        }
+        this.stats.lastPlayedDate = today;
+      }
+
+      async init() {
+        this.renderEqualizerBars();
+        this.renderModes();
+        this.renderPlaylists();
+        this.renderStatsSection();
+        this.updateRedirectUriDisplay();
+
+        const savedClientId = localStorage.getItem('spotify_pkce_client_id') || this.defaultClientId;
+        const clientIdInput = document.getElementById('spotify-client-id-input');
+        if (clientIdInput) clientIdInput.value = savedClientId;
+
+        await this.handleSpotifyCallback();
+      }
+
+      getCleanRedirectUri() {
+        return window.location.origin + window.location.pathname;
+      }
+
+      updateRedirectUriDisplay() {
+        const el = document.getElementById('redirect-uri-display');
+        if (el) el.textContent = this.getCleanRedirectUri();
+      }
+
+      copyRedirectUri() {
+        this.copyTextFallback(this.getCleanRedirectUri());
+        this.showToast('Redirect URI copiada al portapapeles.', 'success');
+      }
+
+      copyInviteLink() {
+        this.copyTextFallback(this.getCleanRedirectUri());
+        this.showToast('Enlace de invitación copiado. ¡Pásalo a tus amigos!', 'success');
+      }
+
+      copyTextFallback(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        while (container.children.length >= 2) {
+          container.removeChild(container.firstChild);
+        }
+        const toast = document.createElement('div');
+        const borderColor = type === 'success' ? 'border-spotify-green' : type === 'error' ? 'border-red-500' : 'border-white/20';
+        toast.className = `pointer-events-auto bg-spotify-dark/95 backdrop-blur-md border ${borderColor} text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 max-w-xs animate-enter`;
+        toast.innerHTML = `<i class="fa-solid fa-circle-info text-spotify-green"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s';
+          setTimeout(() => toast.remove(), 250);
+        }, 3500);
+      }
+
+      navigateToStats(event) {
+        if (event) event.preventDefault();
+        this.goHome(true);
+      }
+
+      openSpotifyModal() {
+        this.updateRedirectUriDisplay();
+        document.getElementById('spotify-modal').classList.remove('hidden');
+      }
+      closeSpotifyModal() {
+        document.getElementById('spotify-modal').classList.add('hidden');
+      }
+
+      openPolicyModal() {
+        document.getElementById('policy-modal').classList.remove('hidden');
+      }
+      closePolicyModal() {
+        document.getElementById('policy-modal').classList.add('hidden');
+      }
+
+      confirmQuitGame() {
+        document.getElementById('quit-modal').classList.remove('hidden');
+      }
+      closeQuitModal() {
+        document.getElementById('quit-modal').classList.add('hidden');
+      }
+      quitGameConfirmed() {
+        this.closeQuitModal();
+        this.stopGameTimers();
+        this.goHome(false);
+      }
+
+      confirmResetStats() {
+        document.getElementById('reset-stats-modal').classList.remove('hidden');
+      }
+      closeResetStatsModal() {
+        document.getElementById('reset-stats-modal').classList.add('hidden');
+      }
+      resetStatsConfirmed() {
+        this.closeResetStatsModal();
+        localStorage.removeItem('elneker_quiz_stats_v1');
+        this.stats = this.loadStats();
+        this.renderStatsSection();
+        this.showToast('Estadísticas reiniciadas.', 'info');
+      }
+
+      openFriendsModal() {
+        const select = document.getElementById('friends-playlist-select');
+        if (select) {
+          select.innerHTML = this.playlists
+            .map((p) => `<option value="${p.id}">${p.name} (${p.tracks.length} canciones)</option>`)
+            .join('');
+        }
+        document.getElementById('friends-modal').classList.remove('hidden');
+      }
+
+      closeFriendsModal() {
+        document.getElementById('friends-modal').classList.add('hidden');
+      }
+
+      addFriendInput() {
+        const list = document.getElementById('friends-inputs-list');
+        if (!list) return;
+        const count = list.querySelectorAll('.friend-name-input').length + 1;
+        if (count > 8) {
+          this.showToast('Máximo 8 jugadores por partida.', 'info');
+          return;
+        }
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = `Amigo ${count}`;
+        input.placeholder = `Nombre del Jugador ${count}`;
+        input.className = 'friend-name-input w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-purple-400';
+        list.appendChild(input);
+      }
+
+      startFriendsGame() {
+        const inputs = document.querySelectorAll('.friend-name-input');
+        const players = [];
+        inputs.forEach((inp, idx) => {
+          const name = inp.value.trim() || `Jugador ${idx + 1}`;
+          players.push({ name, score: 0, hits: 0 });
+        });
+
+        if (players.length < 2) {
+          this.showToast('Añade al menos 2 jugadores.', 'error');
+          return;
+        }
+
+        const playlistId = document.getElementById('friends-playlist-select').value;
+        this.closeFriendsModal();
+        this.selectedMode = 'friends-duel';
+        this.renderModes();
+        this.startGame(playlistId, players);
+      }
+
+      renderEqualizerBars() {
+        const container = document.getElementById('equalizer-bars');
+        if (!container) return;
+        container.innerHTML = '';
+        for (let i = 0; i < 16; i++) {
+          const bar = document.createElement('div');
+          bar.className = 'eq-bar w-1.5 bg-spotify-green';
+          bar.style.height = '20%';
+          container.appendChild(bar);
+        }
+      }
+
+      renderModes() {
+        const grid = document.getElementById('modes-grid');
+        if (!grid) return;
+
+        grid.innerHTML = GAME_MODES.map((m) => {
+          const active = m.id === this.selectedMode;
+          return `
+            <button type="button" onclick="app.selectMode('${m.id}')" class="text-left p-5 rounded-2xl border transition-all duration-200 ${
+              active
+                ? 'bg-spotify-cardHover border-spotify-green shadow-lg shadow-spotify-green/10'
+                : 'bg-spotify-dark/80 border-white/[0.08] hover:bg-spotify-card hover:border-white/20'
+            }">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl ${active ? 'bg-spotify-green text-black' : 'bg-white/[0.08] text-spotify-green'} flex items-center justify-center text-base">
+                  <i class="fa-solid ${m.icon}"></i>
+                </div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                  active ? 'bg-spotify-green/20 text-spotify-green' : 'bg-white/[0.07] text-spotify-subtle'
+                }">${m.badge}</span>
+              </div>
+              <h3 class="font-extrabold text-base text-white mb-1">${m.title}</h3>
+              <p class="text-xs text-spotify-subtle leading-relaxed">${m.description}</p>
+            </button>
+          `;
+        }).join('');
+
+        const currentObj = GAME_MODES.find((x) => x.id === this.selectedMode);
+        const pill = document.getElementById('selected-mode-pill');
+        if (pill && currentObj) pill.textContent = `Modo: ${currentObj.title}`;
+      }
+
+      selectMode(modeId) {
+        if (modeId === 'friends-duel') {
+          this.openFriendsModal();
+          return;
+        }
+        this.selectedMode = modeId;
+        this.renderModes();
+      }
+
+      quickSearchTopic(term) {
+        const input = document.getElementById('global-music-search');
+        if (input) input.value = term;
+        this.searchPublicMusic();
+      }
+
+      async searchPublicMusic() {
+        const input = document.getElementById('global-music-search');
+        const btn = document.getElementById('btn-global-search');
+        const query = input ? input.value.trim() : '';
+
+        if (!query) {
+          this.showToast('Escribe el nombre de un artista, grupo o estilo musical.', 'info');
+          if (input) input.focus();
+          return;
+        }
+
+        const originalHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Buscando...';
+        }
+
         try {
           const seenTitles = new Set();
           const tracks = [];
 
-          // 1. Intentar primero con Deezer (ultra rápido y sin bloqueos en navegadores móviles)
-          const dzData = await this.deezerJsonpSearch(query, 25);
+          // 1. Buscar en Deezer (rápido y fiable en móviles)
+          const dzData = await this.sound.deezerJsonpSearch(query, 25);
           if (dzData && Array.isArray(dzData.data)) {
             for (const item of dzData.data) {
               if (!item.title || !item.artist || !item.artist.name || !item.preview) continue;
@@ -1010,9 +1433,9 @@
             }
           }
 
-          // 2. Respaldo automático con iTunes / Apple Music si hacen falta más canciones
+          // 2. Respaldo en Apple Music / iTunes
           if (tracks.length < 4) {
-            const itData = await this.itunesJsonpSearch(query, 'song', 25);
+            const itData = await this.sound.itunesJsonpSearch(query, 'song', 25);
             if (itData && Array.isArray(itData.results)) {
               for (const item of itData.results) {
                 if (!item.trackName || !item.artistName || !item.previewUrl) continue;
@@ -1035,15 +1458,815 @@
             }
           }
 
-          if (tracks.length === 0) {
-            this.showToast(`No se encontraron resultados para "${query}". Prueba otro artista.`, 'error');
-            return;
-          }
-
           if (tracks.length < 4) {
-            this.showToast(`Se encontraron muy pocas canciones para "${query}". Prueba algo más amplio.`, 'error');
+            this.showToast(`No se encontraron suficientes canciones para "${query}". Prueba otro artista.`, 'error');
             return;
           }
 
           const customPlaylist = {
-// ... existing code ... -->
+            id: `search_${Date.now()}`,
+            name: `Mix: ${query}`,
+            description: `${tracks.length} canciones reales encontradas para "${query}".`,
+            gradient: 'from-spotify-green via-emerald-600 to-teal-800',
+            icon: 'fa-magnifying-glass',
+            coverUrl: tracks[0].coverUrl,
+            tracks
+          };
+
+          this.playlists = [customPlaylist, ...this.playlists.filter((p) => !p.id.startsWith('search_'))];
+          this.filteredPlaylists = [...this.playlists];
+          this.renderPlaylists();
+          this.showToast(`¡Listo! ${tracks.length} canciones de "${query}" cargadas.`, 'success');
+          this.startGame(customPlaylist.id);
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+          }
+        }
+      }
+
+      filterPlaylists(query) {
+        const q = (query || '').trim().toLowerCase();
+        if (!q) {
+          this.filteredPlaylists = [...this.playlists];
+        } else {
+          this.filteredPlaylists = this.playlists.filter(
+            (p) => p.name.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q))
+          );
+        }
+        this.renderPlaylists();
+      }
+
+      playRandomPlaylist() {
+        const valid = this.playlists.filter((p) => p.tracks && p.tracks.length >= 4);
+        if (valid.length === 0) return;
+        const chosen = valid[Math.floor(Math.random() * valid.length)];
+        this.startGame(chosen.id);
+      }
+
+      renderPlaylists() {
+        const grid = document.getElementById('playlists-grid');
+        if (!grid) return;
+
+        if (this.filteredPlaylists.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full text-center py-8 bg-spotify-dark/60 border border-white/10 rounded-2xl">
+              <p class="text-sm font-bold text-white">No hay listas guardadas con ese filtro</p>
+              <button type="button" onclick="document.getElementById('playlist-search-input').value=''; app.filterPlaylists('');" class="mt-2 text-xs text-spotify-green font-bold hover:underline">
+                Mostrar todas las listas
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = this.filteredPlaylists.map((pl) => {
+          const disabled = pl.tracks.length < 4;
+          const coverHtml = pl.coverUrl
+            ? `<img src="${pl.coverUrl}" alt="${pl.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 shadow-lg" onerror="this.style.display='none'" />`
+            : `<div class="w-16 h-16 rounded-xl bg-gradient-to-br ${pl.gradient || 'from-spotify-green to-emerald-800'} flex items-center justify-center text-white text-2xl shrink-0 shadow-lg">
+                <i class="fa-solid ${pl.icon || 'fa-music'}"></i>
+               </div>`;
+
+          return `
+            <div onclick="${disabled ? '' : `app.startGame('${pl.id}')`}" class="group relative bg-spotify-dark/90 hover:bg-spotify-cardHover border border-white/[0.08] hover:border-white/20 rounded-2xl p-4 flex items-center gap-4 transition-all ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:-translate-y-0.5'}">
+              ${coverHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-extrabold text-sm sm:text-base text-white truncate">${pl.name}</h3>
+                </div>
+                <p class="text-xs text-spotify-subtle line-clamp-2 mt-0.5">${pl.description || `${pl.tracks.length} canciones`}</p>
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-spotify-green mt-2">
+                  <i class="fa-solid fa-play text-[10px]"></i> ${disabled ? 'Mínimo 4 canciones' : 'Jugar ahora'}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderStatsSection() {
+        const s = this.stats;
+        const headerStreak = document.getElementById('header-streak-count');
+        if (headerStreak) headerStreak.textContent = s.dailyStreak;
+
+        const dailyEl = document.getElementById('stat-daily-streak');
+        const statusEl = document.getElementById('stat-daily-status');
+        if (dailyEl) dailyEl.textContent = `${s.dailyStreak} ${s.dailyStreak === 1 ? 'día' : 'días'}`;
+        if (statusEl) {
+          statusEl.textContent = s.lastPlayedDate === this.getTodayStr()
+            ? '¡Racha de hoy completada!'
+            : 'Juega hoy para mantener tu racha';
+        }
+
+        const comboEl = document.getElementById('stat-best-combo');
+        if (comboEl) comboEl.textContent = s.bestCombo;
+
+        const acc = s.totalRounds > 0 ? Math.round((s.totalHits / s.totalRounds) * 100) : 0;
+        const accEl = document.getElementById('stat-accuracy');
+        const ansEl = document.getElementById('stat-total-answers');
+        if (accEl) accEl.textContent = `${acc}%`;
+        if (ansEl) ansEl.textContent = `${s.totalHits} de ${s.totalRounds} rondas`;
+
+        const highEl = document.getElementById('stat-high-score');
+        const gamesEl = document.getElementById('stat-games-played');
+        if (highEl) highEl.textContent = s.highScore;
+        if (gamesEl) gamesEl.textContent = `${s.gamesPlayed} ${s.gamesPlayed === 1 ? 'partida' : 'partidas'}`;
+
+        const achGrid = document.getElementById('achievements-grid');
+        if (achGrid) {
+          achGrid.innerHTML = ACHIEVEMENTS_LIST.map((ach) => {
+            const unlocked = ach.check(s);
+            return `
+              <div class="p-3.5 rounded-2xl border ${unlocked ? 'bg-spotify-green/10 border-spotify-green/35' : 'bg-black/30 border-white/[0.06] opacity-50'} flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl ${unlocked ? 'bg-spotify-green text-black' : 'bg-white/10 text-spotify-subtle'} flex items-center justify-center text-sm shrink-0">
+                  <i class="fa-solid ${ach.icon}"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-white truncate">${ach.title}</p>
+                  <p class="text-[10px] text-spotify-subtle truncate">${ach.desc}</p>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const breakdown = document.getElementById('stats-modes-breakdown');
+        if (breakdown) {
+          breakdown.innerHTML = GAME_MODES.map((m) => {
+            const count = (s.modesPlayed && s.modesPlayed[m.id]) || 0;
+            return `
+              <div class="flex items-center justify-between bg-black/30 border border-white/[0.06] rounded-xl px-3.5 py-2.5 text-xs">
+                <span class="font-semibold text-white/90 flex items-center gap-2">
+                  <i class="fa-solid ${m.icon} text-spotify-green w-4 text-center"></i>
+                  ${m.title}
+                </span>
+                <span class="font-bold text-spotify-subtle">${count} ${count === 1 ? 'partida' : 'partidas'}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      generateRandomString(length) {
+        const possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        const values = crypto.getRandomValues(new Uint8Array(length));
+        return values.reduce((acc, x) => acc + possible[x % possible.length], '');
+      }
+
+      async sha256(plain) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(plain);
+        return window.crypto.subtle.digest('SHA-256', data);
+      }
+
+      base64urlencode(buffer) {
+        return btoa(String.fromCharCode(...new Uint8Array(buffer)))
+          .replace(/=/g, '')
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_');
+      }
+
+      async startSpotifyAuth() {
+        const input = document.getElementById('spotify-client-id-input');
+        const clientId = (input && input.value.trim()) || this.defaultClientId;
+
+        localStorage.setItem('spotify_pkce_client_id', clientId);
+        const codeVerifier = this.generateRandomString(64);
+        localStorage.setItem('spotify_pkce_verifier', codeVerifier);
+
+        const hashed = await this.sha256(codeVerifier);
+        const codeChallenge = this.base64urlencode(hashed);
+        const redirectUri = this.getCleanRedirectUri();
+        const scope = 'user-read-private user-library-read playlist-read-private playlist-read-collaborative';
+
+        const authUrl = new URL('https://accounts.spotify.com/authorize');
+        authUrl.searchParams.append('response_type', 'code');
+        authUrl.searchParams.append('client_id', clientId);
+        authUrl.searchParams.append('scope', scope);
+        authUrl.searchParams.append('code_challenge_method', 'S256');
+        authUrl.searchParams.append('code_challenge', codeChallenge);
+        authUrl.searchParams.append('redirect_uri', redirectUri);
+
+        window.location.href = authUrl.toString();
+      }
+
+      async handleSpotifyCallback() {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const error = params.get('error');
+
+        if (error) {
+          window.history.replaceState({}, document.title, this.getCleanRedirectUri());
+          this.showToast('Autorización de Spotify cancelada.', 'error');
+          return;
+        }
+
+        if (!code) {
+          const savedToken = localStorage.getItem('spotify_access_token');
+          if (savedToken) {
+            this.spotifyToken = savedToken;
+            await this.loadSpotifyUserData();
+          }
+          return;
+        }
+
+        const clientId = localStorage.getItem('spotify_pkce_client_id') || this.defaultClientId;
+        const codeVerifier = localStorage.getItem('spotify_pkce_verifier');
+        const redirectUri = this.getCleanRedirectUri();
+
+        window.history.replaceState({}, document.title, redirectUri);
+
+        if (!codeVerifier) return;
+
+        try {
+          const res = await fetch('https://accounts.spotify.com/api/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              client_id: clientId,
+              grant_type: 'authorization_code',
+              code,
+              redirect_uri: redirectUri,
+              code_verifier: codeVerifier
+            })
+          });
+
+          const data = await res.json();
+          if (data.access_token) {
+            this.spotifyToken = data.access_token;
+            localStorage.setItem('spotify_access_token', data.access_token);
+            await this.loadSpotifyUserData();
+            this.showToast('¡Conectado con Spotify! Tus Me Gusta ❤️ listos.', 'success');
+          } else {
+            this.showToast('No se pudo conectar con Spotify (revisa Redirect URI).', 'error');
+          }
+        } catch (err) {
+          this.showToast('Error al conectar con Spotify.', 'error');
+        }
+      }
+
+      async spotifyGet(endpoint) {
+        const res = await fetch(`https://api.spotify.com/v1${endpoint}`, {
+          headers: { Authorization: `Bearer ${this.spotifyToken}` }
+        });
+        if (!res.ok) throw new Error('Spotify API error');
+        return res.json();
+      }
+
+      async loadSpotifyUserData() {
+        try {
+          const profile = await this.spotifyGet('/me');
+          this.isSpotifyConnected = true;
+
+          document.getElementById('btn-spotify-label').textContent = 'Spotify Conectado';
+          const pill = document.getElementById('spotify-user-pill');
+          pill.classList.remove('hidden');
+          pill.classList.add('flex');
+          document.getElementById('spotify-user-name').textContent = profile.display_name || 'Usuario';
+
+          if (profile.images && profile.images.length > 0) {
+            const avatar = document.getElementById('spotify-user-avatar');
+            avatar.src = profile.images[0].url;
+            avatar.classList.remove('hidden');
+            document.getElementById('spotify-user-icon').classList.add('hidden');
+          }
+
+          const realPlaylists = [];
+
+          try {
+            const savedData = await this.spotifyGet('/me/tracks?limit=50');
+            const savedTracks = (savedData.items || [])
+              .filter((item) => item && item.track && item.track.name)
+              .map((item) => ({
+                id: item.track.id,
+                title: item.track.name,
+                artist: item.track.artists.map((a) => a.name).join(', '),
+                coverUrl: item.track.album?.images?.[0]?.url || null,
+                previewUrl: item.track.preview_url || null,
+                spotifyUrl: item.track.external_urls?.spotify || 'https://open.spotify.com',
+                emoji: '❤️',
+                notes: [329.63, 392.0, 440.0, 493.88, 440.0, 392.0]
+              }));
+
+            if (savedTracks.length >= 4) {
+              realPlaylists.push({
+                id: 'spotify-liked-tracks',
+                name: 'Tus Me Gusta ❤️ (Spotify)',
+                description: `${savedTracks.length} canciones favoritas sincronizadas.`,
+                gradient: 'from-indigo-600 via-purple-600 to-pink-500',
+                icon: 'fa-heart',
+                tracks: savedTracks
+              });
+            }
+          } catch (e) {}
+
+          const plData = await this.spotifyGet('/me/playlists?limit=15');
+          for (const item of plData.items || []) {
+            if (!item || !item.id || item.tracks.total < 4) continue;
+            try {
+              const tracksRes = await this.spotifyGet(`/playlists/${item.id}/tracks?limit=30`);
+              const formattedTracks = (tracksRes.items || [])
+                .filter((t) => t && t.track && t.track.name)
+                .map((t) => ({
+                  id: t.track.id,
+                  title: t.track.name,
+                  artist: t.track.artists.map((a) => a.name).join(', '),
+                  coverUrl: t.track.album?.images?.[0]?.url || item.images?.[0]?.url || null,
+                  previewUrl: t.track.preview_url || null,
+                  spotifyUrl: t.track.external_urls?.spotify || item.external_urls?.spotify || 'https://open.spotify.com',
+                  emoji: '🎵',
+                  notes: [293.66, 349.23, 392.0, 440.0, 392.0, 349.23]
+                }));
+
+              if (formattedTracks.length >= 4) {
+                realPlaylists.push({
+                  id: item.id,
+                  name: item.name,
+                  description: item.description || `${formattedTracks.length} canciones`,
+                  coverUrl: item.images?.[0]?.url || null,
+                  tracks: formattedTracks
+                });
+              }
+            } catch (e) {}
+          }
+
+          if (realPlaylists.length > 0) {
+            this.playlists = [...realPlaylists, ...DEMO_PLAYLISTS];
+            this.filteredPlaylists = [...this.playlists];
+            this.renderPlaylists();
+          }
+        } catch (err) {
+          this.logoutSpotify(false);
+        }
+      }
+
+      logoutSpotify(notify = true) {
+        this.isSpotifyConnected = false;
+        this.spotifyToken = null;
+        localStorage.removeItem('spotify_access_token');
+        document.getElementById('btn-spotify-label').textContent = 'Conectar Spotify';
+        document.getElementById('spotify-user-pill').classList.add('hidden');
+        this.playlists = [...DEMO_PLAYLISTS];
+        this.filteredPlaylists = [...DEMO_PLAYLISTS];
+        this.renderPlaylists();
+        if (notify) this.showToast('Sesión cerrada.', 'info');
+      }
+
+      shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      startGame(playlistId, multiplayerPlayers = null) {
+        const playlist = this.playlists.find((p) => p.id === playlistId);
+        if (!playlist || playlist.tracks.length < 4) return;
+
+        const modeObj = GAME_MODES.find((m) => m.id === this.selectedMode) || GAME_MODES[0];
+        const isMultiplayer = Array.isArray(multiplayerPlayers) && multiplayerPlayers.length >= 2;
+        const totalRounds = isMultiplayer
+          ? Math.min(playlist.tracks.length, multiplayerPlayers.length * 2)
+          : Math.min(5, playlist.tracks.length);
+
+        const selectedTracks = this.shuffle(playlist.tracks).slice(0, totalRounds);
+
+        const rounds = selectedTracks.map((targetTrack) => {
+          const distractors = this.shuffle(playlist.tracks.filter((t) => t.id !== targetTrack.id)).slice(0, 3);
+          const options = this.shuffle([targetTrack, ...distractors]);
+          return { targetTrack, options, userCorrect: false };
+        });
+
+        this.currentGame = {
+          playlist,
+          mode: modeObj,
+          rounds,
+          roundIndex: 0,
+          score: 0,
+          hits: 0,
+          currentCombo: 0,
+          timeLeft: modeObj.duration || 20,
+          timerId: null,
+          answered: false,
+          isMultiplayer,
+          players: isMultiplayer ? multiplayerPlayers : [],
+          currentPlayerIndex: 0
+        };
+
+        document.getElementById('view-home').classList.add('hidden');
+        document.getElementById('view-results').classList.add('hidden');
+        document.getElementById('view-game').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        this.loadRound();
+      }
+
+      restartSameGame() {
+        if (!this.currentGame.playlist) return;
+        const resetPlayers = this.currentGame.isMultiplayer
+          ? this.currentGame.players.map((p) => ({ name: p.name, score: 0, hits: 0 }))
+          : null;
+        this.startGame(this.currentGame.playlist.id, resetPlayers);
+      }
+
+      loadRound() {
+        this.stopGameTimers();
+        this.sound.stopVideo();
+
+        const g = this.currentGame;
+        const round = g.rounds[g.roundIndex];
+        g.answered = false;
+        g.timeLeft = g.mode.duration || 20;
+
+        const mpBanner = document.getElementById('multiplayer-turn-banner');
+        if (g.isMultiplayer) {
+          mpBanner.classList.remove('hidden');
+          const activePlayer = g.players[g.currentPlayerIndex];
+          document.getElementById('mp-current-player-name').textContent = activePlayer.name;
+          document.getElementById('mp-scoreboard-pills').innerHTML = g.players
+            .map((p, idx) => `
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                idx === g.currentPlayerIndex
+                  ? 'bg-purple-500 text-white'
+                  : 'bg-black/40 text-purple-200 border border-white/10'
+              }">${p.name}: ${p.score} pts</span>
+            `).join('');
+        } else {
+          mpBanner.classList.add('hidden');
+        }
+
+        document.getElementById('game-mode-label').textContent = g.mode.title;
+        document.getElementById('game-round-counter').textContent = `Ronda ${g.roundIndex + 1} / ${g.rounds.length}`;
+        document.getElementById('game-score').textContent = g.isMultiplayer
+          ? g.players[g.currentPlayerIndex].score
+          : g.score;
+
+        const streakPill = document.getElementById('game-streak-pill');
+        if (g.currentCombo >= 2 && !g.isMultiplayer) {
+          streakPill.classList.remove('hidden');
+          streakPill.classList.add('flex');
+          document.getElementById('game-streak-value').textContent = g.currentCombo;
+        } else {
+          streakPill.classList.add('hidden');
+          streakPill.classList.remove('flex');
+        }
+
+        document.getElementById('round-feedback').classList.add('hidden');
+        document.getElementById('mystery-cover').classList.remove('hidden');
+        document.getElementById('revealed-cover').classList.add('hidden');
+
+        const promptEl = document.getElementById('challenge-prompt');
+        const badgeEl = document.getElementById('challenge-badge');
+        const playerBox = document.getElementById('standard-player-box');
+        const optionsContainer = document.getElementById('options-container');
+
+        if (g.mode.id === 'choose-song') {
+          playerBox.classList.add('hidden');
+          badgeEl.textContent = 'Modo Videoclip · Toca una canción';
+          promptEl.textContent = 'Elige una canción para ver su videoclip';
+
+          optionsContainer.innerHTML = round.options.map((opt) => `
+            <button type="button" onclick="app.handleChooseSong('${opt.id}')" class="option-btn bg-spotify-dark/90 hover:bg-spotify-cardHover border border-white/10 hover:border-spotify-green rounded-2xl p-4 flex items-center gap-3.5 text-left transition-all">
+              <div class="w-12 h-12 rounded-xl bg-spotify-green/15 text-spotify-green flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-film"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="font-extrabold text-sm text-white truncate">${opt.title}</p>
+                <p class="text-xs text-spotify-subtle truncate">${opt.artist}</p>
+              </div>
+            </button>
+          `).join('');
+          return;
+        }
+
+        playerBox.classList.remove('hidden');
+        badgeEl.textContent = g.mode.id === 'synth-challenge' ? 'Melodía Synth 8-Bit' : 'Fragmento Original';
+        promptEl.textContent = g.mode.id === 'guess-artist'
+          ? '¿Quién interpreta esta canción?'
+          : '¿Qué canción está sonando?';
+
+        document.getElementById('timer-badge').textContent = `${g.timeLeft}s`;
+        document.getElementById('timer-bar').style.width = '100%';
+
+        optionsContainer.innerHTML = round.options.map((opt, idx) => {
+          const mainText = g.mode.id === 'guess-artist' ? opt.artist : opt.title;
+          const subText = g.mode.id === 'guess-artist' ? 'Artista / Grupo' : opt.artist;
+          return `
+            <button type="button" data-track-id="${opt.id}" onclick="app.submitAnswer('${opt.id}')" class="option-btn bg-spotify-dark/90 hover:bg-spotify-cardHover border border-white/10 hover:border-white/25 rounded-2xl p-4 flex items-center gap-3.5 text-left transition-all">
+              <span class="w-8 h-8 rounded-full bg-white/[0.08] text-xs font-extrabold flex items-center justify-center shrink-0">
+                ${String.fromCharCode(65 + idx)}
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="font-extrabold text-sm text-white truncate">${mainText}</p>
+                <p class="text-xs text-spotify-subtle truncate">${subText}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        this.sound.playTrack(round.targetTrack, g.mode.id === 'synth-challenge');
+        document.getElementById('play-pause-icon').className = 'fa-solid fa-pause';
+        document.getElementById('play-pause-text').textContent = 'Pausar audio';
+
+        const maxTime = g.timeLeft;
+        g.timerId = setInterval(() => {
+          g.timeLeft -= 0.1;
+          if (g.timeLeft <= 0) {
+            g.timeLeft = 0;
+            this.handleTimeout();
+          }
+          document.getElementById('timer-badge').textContent = `${Math.ceil(g.timeLeft)}s`;
+          document.getElementById('timer-bar').style.width = `${(g.timeLeft / maxTime) * 100}%`;
+        }, 100);
+      }
+
+      handleChooseSong(trackId) {
+        const g = this.currentGame;
+        const round = g.rounds[g.roundIndex];
+        const chosen = round.options.find((o) => o.id === trackId);
+        if (!chosen) return;
+
+        round.targetTrack = chosen;
+        round.userCorrect = true;
+
+        if (!g.answered) {
+          g.answered = true;
+          g.hits += 1;
+          g.score += 150;
+          g.currentCombo += 1;
+          if (g.currentCombo > this.stats.bestCombo) this.stats.bestCombo = g.currentCombo;
+          document.getElementById('game-score').textContent = g.score;
+        }
+
+        document.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.classList.remove('border-spotify-green', 'bg-spotify-green/15');
+        });
+
+        this.sound.playOfficialVideoPreview(chosen);
+
+        this.showRoundFeedback(
+          true,
+          `Reproduciendo videoclip: ${chosen.title}`,
+          `${chosen.artist} · +150 pts`
+        );
+      }
+
+      submitAnswer(selectedTrackId) {
+        const g = this.currentGame;
+        if (g.answered) return;
+        g.answered = true;
+        this.stopGameTimers();
+
+        const round = g.rounds[g.roundIndex];
+        const isCorrect = selectedTrackId === round.targetTrack.id;
+        round.userCorrect = isCorrect;
+
+        this.revealTrackCover(round.targetTrack);
+
+        document.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.disabled = true;
+          const id = btn.getAttribute('data-track-id');
+          if (id === round.targetTrack.id) {
+            btn.classList.add('border-spotify-green', 'bg-spotify-green/20');
+          } else if (id === selectedTrackId && !isCorrect) {
+            btn.classList.add('border-red-500', 'bg-red-500/20');
+          } else {
+            btn.classList.add('opacity-45');
+          }
+        });
+
+        if (isCorrect) {
+          const multiplier = g.mode.id === 'fast-10s' ? 2 : 1;
+          const pointsEarned = (100 + Math.round(g.timeLeft * 8)) * multiplier;
+          g.score += pointsEarned;
+          g.hits += 1;
+          g.currentCombo += 1;
+
+          if (g.isMultiplayer) {
+            g.players[g.currentPlayerIndex].score += pointsEarned;
+            g.players[g.currentPlayerIndex].hits += 1;
+            document.getElementById('game-score').textContent = g.players[g.currentPlayerIndex].score;
+          } else {
+            if (g.currentCombo > this.stats.bestCombo) this.stats.bestCombo = g.currentCombo;
+            document.getElementById('game-score').textContent = g.score;
+          }
+
+          this.showRoundFeedback(
+            true,
+            `¡Correcto! +${pointsEarned} pts`,
+            `${round.targetTrack.title} — ${round.targetTrack.artist}`
+          );
+        } else {
+          g.currentCombo = 0;
+          this.showRoundFeedback(
+            false,
+            '¡Casi! Esa no era',
+            `Era "${round.targetTrack.title}" de ${round.targetTrack.artist}`
+          );
+        }
+      }
+
+      handleTimeout() {
+        const g = this.currentGame;
+        if (g.answered) return;
+        g.answered = true;
+        g.currentCombo = 0;
+        this.stopGameTimers();
+
+        const round = g.rounds[g.roundIndex];
+        this.revealTrackCover(round.targetTrack);
+
+        document.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.disabled = true;
+          if (btn.getAttribute('data-track-id') === round.targetTrack.id) {
+            btn.classList.add('border-spotify-green', 'bg-spotify-green/20');
+          } else {
+            btn.classList.add('opacity-45');
+          }
+        });
+
+        this.showRoundFeedback(
+          false,
+          '¡Se acabó el tiempo!',
+          `Era "${round.targetTrack.title}" de ${round.targetTrack.artist}`
+        );
+      }
+
+      revealTrackCover(track) {
+        document.getElementById('mystery-cover').classList.add('hidden');
+        const revealed = document.getElementById('revealed-cover');
+        const img = document.getElementById('revealed-cover-img');
+        const art = document.getElementById('revealed-cover-art');
+        const link = document.getElementById('revealed-spotify-link');
+
+        revealed.classList.remove('hidden');
+        link.href = track.spotifyUrl || 'https://open.spotify.com';
+
+        if (track.coverUrl) {
+          img.src = track.coverUrl;
+          img.classList.remove('hidden');
+          art.classList.add('hidden');
+        } else {
+          img.classList.add('hidden');
+          art.textContent = track.emoji || '🎵';
+          art.classList.remove('hidden');
+        }
+      }
+
+      showRoundFeedback(success, title, subtitle) {
+        const box = document.getElementById('round-feedback');
+        const icon = document.getElementById('feedback-icon');
+        box.classList.remove('hidden', 'border-spotify-green/40', 'bg-spotify-green/10', 'border-red-500/40', 'bg-red-500/10');
+
+        if (success) {
+          box.classList.add('border-spotify-green/40', 'bg-spotify-green/10');
+          icon.className = 'w-10 h-10 rounded-full bg-spotify-green text-black flex items-center justify-center text-lg shrink-0';
+          icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+        } else {
+          box.classList.add('border-red-500/40', 'bg-red-500/10');
+          icon.className = 'w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center text-lg shrink-0';
+          icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        }
+
+        document.getElementById('feedback-title').textContent = title;
+        document.getElementById('feedback-subtitle').textContent = subtitle;
+      }
+
+      nextRound() {
+        const g = this.currentGame;
+        if (g.roundIndex + 1 < g.rounds.length) {
+          g.roundIndex += 1;
+          if (g.isMultiplayer) {
+            g.currentPlayerIndex = (g.currentPlayerIndex + 1) % g.players.length;
+          }
+          this.loadRound();
+        } else {
+          this.finishGame();
+        }
+      }
+
+      finishGame() {
+        this.stopGameTimers();
+        this.sound.stopVideo();
+        const g = this.currentGame;
+
+        this.stats.gamesPlayed += 1;
+        this.stats.totalRounds += g.rounds.length;
+        this.stats.totalHits += g.hits;
+        if (!g.isMultiplayer && g.score > this.stats.highScore) {
+          this.stats.highScore = g.score;
+        }
+        this.stats.modesPlayed[g.mode.id] = (this.stats.modesPlayed[g.mode.id] || 0) + 1;
+        this.updateDailyStreakOnPlay();
+        this.saveStats();
+
+        document.getElementById('view-game').classList.add('hidden');
+        document.getElementById('view-results').classList.remove('hidden');
+
+        document.getElementById('results-mode-badge').textContent = `${g.mode.title} · ${g.playlist.name}`;
+
+        const podiumBox = document.getElementById('results-mp-podium');
+        const soloSummary = document.getElementById('results-solo-summary');
+
+        if (g.isMultiplayer) {
+          soloSummary.classList.add('hidden');
+          podiumBox.classList.remove('hidden');
+          const sorted = [...g.players].sort((a, b) => b.score - a.score);
+          document.getElementById('results-title').textContent = `¡Gana ${sorted[0].name}!`;
+          document.getElementById('results-mp-list').innerHTML = sorted
+            .map((p, idx) => `
+              <div class="flex items-center justify-between bg-black/40 border ${idx === 0 ? 'border-yellow-400/50' : 'border-white/10'} rounded-xl px-3.5 py-2.5 text-xs">
+                <span class="font-extrabold text-white">${idx === 0 ? '👑 ' : `#${idx + 1} `}${p.name}</span>
+                <span class="font-extrabold text-spotify-green">${p.score} pts (${p.hits} aciertos)</span>
+              </div>
+            `).join('');
+        } else {
+          podiumBox.classList.add('hidden');
+          soloSummary.classList.remove('hidden');
+          document.getElementById('results-title').textContent = g.hits >= 4 ? '¡Oído de oro!' : '¡Buen intento!';
+          document.getElementById('results-score').textContent = g.score;
+          document.getElementById('results-hits').textContent = `${g.hits}/${g.rounds.length}`;
+          document.getElementById('results-streak').textContent = `${this.stats.dailyStreak} 🔥`;
+        }
+
+        document.getElementById('results-tracks-list').innerHTML = g.rounds.map((r) => `
+          <div class="flex items-center justify-between gap-3 bg-black/40 border border-white/[0.08] rounded-xl p-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full ${r.userCorrect ? 'bg-spotify-green/20 text-spotify-green' : 'bg-red-500/20 text-red-400'} flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid ${r.userCorrect ? 'fa-check' : 'fa-xmark'}"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">${r.targetTrack.title}</p>
+                <p class="text-[11px] text-spotify-subtle truncate">${r.targetTrack.artist}</p>
+              </div>
+            </div>
+            <a href="${r.targetTrack.spotifyUrl || 'https://open.spotify.com'}" target="_blank" rel="noopener" class="text-[11px] font-bold text-spotify-green hover:underline shrink-0 flex items-center gap-1">
+              <i class="fa-brands fa-spotify"></i> Abrir
+            </a>
+          </div>
+        `).join('');
+      }
+
+      shareScore() {
+        const g = this.currentGame;
+        const text = `🎵 ¡He conseguido ${g.score} puntos (${g.hits}/${g.rounds.length} aciertos) en Play Quiz by ElNeker con "${g.playlist.name}"! ¿Puedes superarme? 👉 ${this.getCleanRedirectUri()}`;
+        this.copyTextFallback(text);
+        this.showToast('¡Resultado y enlace copiados! Pégalo en WhatsApp para retar a tus amigos.', 'success');
+      }
+
+      togglePlayPause() {
+        const round = this.currentGame.rounds[this.currentGame.roundIndex];
+        if (!round) return;
+
+        if (this.sound.isPlaying) {
+          this.sound.stop();
+          document.getElementById('play-pause-icon').className = 'fa-solid fa-play';
+          document.getElementById('play-pause-text').textContent = 'Reproducir audio';
+        } else {
+          this.sound.playTrack(round.targetTrack, this.currentGame.mode.id === 'synth-challenge');
+          document.getElementById('play-pause-icon').className = 'fa-solid fa-pause';
+          document.getElementById('play-pause-text').textContent = 'Pausar audio';
+        }
+      }
+
+      setVolume(val) {
+        this.sound.setVolume(val);
+        const videoPlayer = document.getElementById('choose-song-video-player');
+        if (videoPlayer) videoPlayer.volume = parseFloat(val);
+      }
+
+      stopGameTimers() {
+        if (this.currentGame.timerId) {
+          clearInterval(this.currentGame.timerId);
+          this.currentGame.timerId = null;
+        }
+        this.sound.stop();
+      }
+
+      goHome(scrollToStats = false) {
+        this.stopGameTimers();
+        this.sound.stopVideo();
+        document.getElementById('view-game').classList.add('hidden');
+        document.getElementById('view-results').classList.add('hidden');
+        document.getElementById('view-home').classList.remove('hidden');
+        this.renderStatsSection();
+
+        if (scrollToStats) {
+          setTimeout(() => {
+            const el = document.getElementById('estadisticas');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    const app = new SpotifyQuizApp();
+  </script>
+</body>
+</html>
