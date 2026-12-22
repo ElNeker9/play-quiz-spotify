@@ -2474,29 +2474,9 @@ const app = {
             return;
         }
 
-        document.getElementById('next-round-btn').style.display = 'none';
-        document.getElementById('arena-options-box').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:16px;">🎧 Buscando audio de la canción...</div>';
-
-        let validTrack = null;
-        let attempts = 0;
-        while (s.poolIndex < s.pool.length && !validTrack && attempts < 20) {
-            const candidate = s.pool[s.poolIndex++];
-            attempts++;
-            validTrack = s.needsVerification ? await this.resolveVerifiedAudioTrack(candidate) : candidate;
-        }
-
-        if (!validTrack) {
-            if (s.round === 0) {
-                this.showToast('⚠️ No encontramos audio disponible para las canciones de esta lista.');
-                this.exitArena();
-            } else {
-                this.finishSession();
-            }
-            return;
-        }
-
+        const candidate = s.pool[s.poolIndex++];
         s.round++;
-        s.currentTrack = validTrack;
+        s.currentTrack = candidate;
         s.answered = false;
         s.timeLeft = s.mode === 'speed_5s' ? 6 : 15;
 
@@ -2506,38 +2486,40 @@ const app = {
         document.getElementById('arena-timer-badge').textContent = `⏱️ ${s.timeLeft}s`;
 
         const coverImg = document.getElementById('arena-cover-img');
-        coverImg.src = validTrack.cover;
+        coverImg.src = candidate.cover || 'https://placehold.co/300x300/18231d/1ed760?text=PLAY';
         coverImg.style.filter = (s.mode === 'blind_audio' || s.mode === 'neckerquiz') ? 'blur(18px) brightness(0.4)' : 'none';
 
-        this.renderQuestionUI(validTrack);
-        this.playCurrentTrackAudio();
+        this.renderQuestionUI(candidate);
+
+        const nextBtn = document.getElementById('next-round-btn');
+        if (nextBtn) {
+            nextBtn.style.display = 'inline-flex';
+            nextBtn.disabled = false;
+        }
 
         s.timer = setInterval(() => {
             s.timeLeft--;
             document.getElementById('arena-timer-badge').textContent = `⏱️ ${Math.max(0, s.timeLeft)}s`;
             if (s.timeLeft <= 0) {
                 clearInterval(s.timer);
-                if (!s.answered) this.handleAnswer(null, validTrack, null);
+                if (!s.answered) this.handleAnswer(null, s.currentTrack, null);
             }
         }, 1000);
-    },
 
-    playCurrentTrackAudio() {
-        const s = this.session;
-        if (!s || !s.currentTrack || !s.currentTrack.previewUrl) return;
-        s.audio.src = s.currentTrack.previewUrl;
-        s.audio.currentTime = 0;
-        s.audio.play().catch(() => {});
-        const nextBtn = document.getElementById('next-round-btn');
-        if (nextBtn) {
-            nextBtn.style.display = 'inline-flex';
-            nextBtn.disabled = false;
-            nextBtn.style.position = 'relative';
-            nextBtn.style.zIndex = '20';
+        if (s.needsVerification && !candidate.previewUrl) {
+            const resolved = await this.resolveVerifiedAudioTrack(candidate);
+            if (resolved && resolved.previewUrl && s.currentTrack === candidate) {
+                s.currentTrack.previewUrl = resolved.previewUrl;
+                if (resolved.cover) {
+                    s.currentTrack.cover = resolved.cover;
+                    coverImg.src = resolved.cover;
+                }
+            } else if (s.currentTrack === candidate) {
+                const fallbackList = await this.fetchItunesJSONP(s.playlistName || candidate.artist || 'Top Hits', 10);
+                const fb = fallbackList.find((x) => x.previewUrl);
+                if (fb) s.currentTrack.previewUrl = fb.previewUrl;
+            }
         }
-    },
-
-    replayAudio() {
         this.playCurrentTrackAudio();
     },
 
