@@ -2195,10 +2195,15 @@ const app = {
         if (spotifyTrack.previewUrl) return spotifyTrack;
 
         const cleanTitle = this.normalizeText(spotifyTrack.title);
-        const cleanArtist = this.normalizeText(spotifyTrack.artist.split(',')[0]);
+        const rawFirstArtist = (spotifyTrack.artist || '').split(',')[0].trim();
+        const cleanArtist = this.normalizeText(rawFirstArtist);
         if (!cleanTitle) return null;
 
-        const candidates = await this.fetchItunesJSONP(`${cleanTitle} ${cleanArtist}`, 8);
+        let candidates = await this.fetchItunesJSONP(`${cleanTitle} ${cleanArtist}`, 10);
+        if (!candidates.length) {
+            candidates = await this.fetchItunesJSONP(cleanTitle, 10);
+        }
+
         for (const item of candidates) {
             if (!item.previewUrl) continue;
             const itTitle = this.normalizeText(item.trackName);
@@ -2212,11 +2217,28 @@ const app = {
                 return {
                     ...spotifyTrack,
                     previewUrl: item.previewUrl,
-                    cover: spotifyTrack.cover || (item.artworkUrl100 ? item.artworkUrl100.replace('100x100', '400x400') : '')
+                    cover: spotifyTrack.cover || (item.artworkUrl100 ? item.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=MUSIC')
                 };
             }
         }
         return null;
+    },
+
+    extractSpotifyTrackObject(entry) {
+        if (!entry) return null;
+        const t = entry.track || entry.item || (entry.name && entry.artists ? entry : null);
+        if (!t || !t.name) return null;
+        const artistsArr = Array.isArray(t.artists) ? t.artists : [];
+        const albumObj = t.album || {};
+        const imagesArr = Array.isArray(albumObj.images) ? albumObj.images : [];
+        return {
+            title: t.name,
+            artist: artistsArr.map((a) => a && a.name).filter(Boolean).join(', ') || 'Artista',
+            album: albumObj.name || 'Sencillo',
+            year: (albumObj.release_date || '2022').slice(0, 4),
+            cover: (imagesArr[0] && imagesArr[0].url) || 'https://placehold.co/300x300/18231d/1ed760?text=MUSIC',
+            previewUrl: t.preview_url || null
+        };
     },
 
     async playSpotifyPlaylist(playlistId, playlistName, isLiked = false) {
@@ -2224,37 +2246,40 @@ const app = {
             this.showToast('💚 Vincula Spotify primero o usa el buscador de arriba.');
             return;
         }
-        this.showToast('⏳ Cargando todas las canciones de "' + playlistName + '"...');
+        this.showToast('⏳ Cargando canciones de "' + playlistName + '"...');
 
         try {
             const rawTracks = [];
-            let nextUrl = isLiked
-                ? 'https://api.spotify.com/v1/me/tracks?limit=50'
-                : `https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=100`;
+            const endpointsToTry = isLiked
+                ? ['https://api.spotify.com/v1/me/tracks?limit=50']
+                : [
+                    `https://api.spotify.com/v1/playlists/${playlistId}/items?limit=100`,
+                    `https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=100`
+                ];
 
-            let pages = 0;
-            while (nextUrl && pages < 12) {
-                const res = await this.spotifyApiFetch(nextUrl);
-                if (!res.ok) break;
-                const data = await res.json();
-                (data.items || []).forEach((entry) => {
-                    const t = entry && entry.track;
-                    if (!t || !t.name) return;
-                    rawTracks.push({
-                        title: t.name,
-                        artist: (t.artists || []).map((a) => a.name).join(', ') || 'Artista',
-                        album: (t.album && t.album.name) || 'Sencillo',
-                        year: ((t.album && t.album.release_date) || '2022').slice(0, 4),
-                        cover: (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || 'https://placehold.co/300x300/18231d/1ed760?text=MUSIC',
-                        previewUrl: t.preview_url || null
+            for (const initialUrl of endpointsToTry) {
+                let nextUrl = initialUrl;
+                let pages = 0;
+                while (nextUrl && pages < 12) {
+                    const res = await this.spotifyApiFetch(nextUrl);
+                    if (!res.ok) break;
+                    const data = await res.json();
+                    const itemsList = Array.isArray(data.items)
+                        ? data.items
+                        : (data.tracks && Array.isArray(data.tracks.items) ? data.tracks.items : []);
+
+                    itemsList.forEach((entry) => {
+                        const parsed = this.extractSpotifyTrackObject(entry);
+                        if (parsed) rawTracks.push(parsed);
                     });
-                });
-                nextUrl = data.next;
-                pages++;
+                    nextUrl = data.next;
+                    pages++;
+                }
+                if (rawTracks.length > 0) break;
             }
 
             if (rawTracks.length < 2) {
-                this.showToast('⚠️ Esta playlist tiene muy pocas canciones disponibles.');
+                this.showToast('⚠️ No se pudieron leer canciones de esta playlist (prueba otra o reconecta Spotify).');
                 return;
             }
 
@@ -2380,7 +2405,7 @@ const app = {
 
         if (s.mode === 'artist_duel') {
             if (s.round >= s.maxRounds) {
-                this.finishSession();
+                this.showArtistDuelStats();
                 return;
             }
             const pair = s.pairs[s.round];
@@ -2393,29 +2418,28 @@ const app = {
             document.getElementById('arena-playlist-name').textContent = s.playlistName;
             document.getElementById('arena-round-badge').textContent = `Ronda ${s.round}/${s.maxRounds}`;
             document.getElementById('arena-score-badge').textContent = `${s.votes1} - ${s.votes2}`;
-            document.getElementById('arena-timer-badge').textContent = '⚔️ Vota';
-            document.getElementById('arena-cover-img').src = pair.left.cover;
-            document.getElementById('arena-cover-img').style.filter = 'none';
-            document.getElementById('arena-prompt-text').textContent = `¿Qué canción prefieres en esta ronda?`;
+            document.getElementById('arena-timer-badge').textContent = '⚔️ Elige';
 
-            const optionsBox = document.getElementById('arena-options-box');
-            optionsBox.innerHTML = `
-                <div class="option-btn" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
-                    <img src="${pair.left.cover}" style="width:92px;height:92px;border-radius:14px;object-fit:cover;">
-                    <div style="font-size:11px;font-weight:900;color:var(--neon-cyan);text-transform:uppercase;">${s.artist1}</div>
-                    <div style="font-weight:900;font-size:14px;">${pair.left.title}</div>
-                    <div style="display:flex;gap:6px;width:100%;margin-top:4px;">
-                        <button type="button" class="btn-neon dark" style="flex:1;padding:8px;font-size:12px;" onclick="event.stopPropagation(); app.playDuelPreview('${pair.left.previewUrl.replace(/'/g, "\\'")}', '${pair.left.cover.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
-                        <button type="button" class="btn-neon cyan" style="flex:1;padding:8px;font-size:12px;" onclick="app.voteArtistDuel(1)">👍 Elegir</button>
+            const coverImg = document.getElementById('arena-cover-img');
+            coverImg.src = pair.left.cover;
+            coverImg.style.filter = 'none';
+
+            document.getElementById('arena-prompt-text').textContent = '🎤⚔️ ¿Qué canción prefieres en esta ronda?';
+            document.getElementById('arena-options-box').innerHTML = `
+                <div style="background:var(--bg-elevated);border:1.5px solid rgba(0,245,212,0.45);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:11px;font-weight:900;color:var(--neon-cyan);">${s.artist1}</div>
+                    <div style="font-weight:800;font-size:14px;">${pair.left.title}</div>
+                    <div style="display:flex;gap:6px;margin-top:auto;">
+                        <button type="button" class="btn-neon dark" style="flex:1;padding:8px;" onclick="app.playDuelPreview('${pair.left.previewUrl.replace(/'/g, "\\'")}', '${pair.left.cover.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+                        <button type="button" class="btn-neon cyan" style="flex:1;padding:8px;" onclick="app.voteArtistDuel(1)">👍 Elegir</button>
                     </div>
                 </div>
-                <div class="option-btn" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
-                    <img src="${pair.right.cover}" style="width:92px;height:92px;border-radius:14px;object-fit:cover;">
-                    <div style="font-size:11px;font-weight:900;color:var(--neon-gold);text-transform:uppercase;">${s.artist2}</div>
-                    <div style="font-weight:900;font-size:14px;">${pair.right.title}</div>
-                    <div style="display:flex;gap:6px;width:100%;margin-top:4px;">
-                        <button type="button" class="btn-neon dark" style="flex:1;padding:8px;font-size:12px;" onclick="event.stopPropagation(); app.playDuelPreview('${pair.right.previewUrl.replace(/'/g, "\\'")}', '${pair.right.cover.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
-                        <button type="button" class="btn-neon gold" style="flex:1;padding:8px;font-size:12px;" onclick="app.voteArtistDuel(2)">👍 Elegir</button>
+                <div style="background:var(--bg-elevated);border:1.5px solid rgba(255,214,10,0.45);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:11px;font-weight:900;color:var(--neon-gold);">${s.artist2}</div>
+                    <div style="font-weight:800;font-size:14px;">${pair.right.title}</div>
+                    <div style="display:flex;gap:6px;margin-top:auto;">
+                        <button type="button" class="btn-neon dark" style="flex:1;padding:8px;" onclick="app.playDuelPreview('${pair.right.previewUrl.replace(/'/g, "\\'")}', '${pair.right.cover.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+                        <button type="button" class="btn-neon gold" style="flex:1;padding:8px;" onclick="app.voteArtistDuel(2)">👍 Elegir</button>
                     </div>
                 </div>
             `;
@@ -2429,16 +2453,23 @@ const app = {
         }
 
         document.getElementById('next-round-btn').style.display = 'none';
-        document.getElementById('arena-options-box').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:16px;">🎧 Verificando audio exacto de la canción...</div>';
+        document.getElementById('arena-options-box').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:16px;">🎧 Buscando audio de la canción...</div>';
 
         let validTrack = null;
-        while (s.poolIndex < s.pool.length && !validTrack) {
+        let attempts = 0;
+        while (s.poolIndex < s.pool.length && !validTrack && attempts < 20) {
             const candidate = s.pool[s.poolIndex++];
+            attempts++;
             validTrack = s.needsVerification ? await this.resolveVerifiedAudioTrack(candidate) : candidate;
         }
 
         if (!validTrack) {
-            this.finishSession();
+            if (s.round === 0) {
+                this.showToast('⚠️ No encontramos audio disponible para las canciones de esta lista.');
+                this.exitArena();
+            } else {
+                this.finishSession();
+            }
             return;
         }
 
@@ -2475,12 +2506,12 @@ const app = {
         s.audio.src = s.currentTrack.previewUrl;
         s.audio.currentTime = 0;
         s.audio.play().catch(() => {});
-        if (s.mode === 'speed_5s') {
-            setTimeout(() => {
-                if (this.session && this.session.round === s.round && !s.answered) {
-                    s.audio.pause();
-                }
-            }, 5000);
+        const nextBtn = document.getElementById('next-round-btn');
+        if (nextBtn) {
+            nextBtn.style.display = 'inline-flex';
+            nextBtn.disabled = false;
+            nextBtn.style.position = 'relative';
+            nextBtn.style.zIndex = '20';
         }
     },
 
