@@ -2523,6 +2523,22 @@ const app = {
         this.playCurrentTrackAudio();
     },
 
+    playCurrentTrackAudio() {
+        const s = this.session;
+        if (!s || !s.currentTrack || !s.currentTrack.previewUrl) return;
+        if (!s.audio) s.audio = new Audio();
+        s.audio.pause();
+        s.audio.src = s.currentTrack.previewUrl;
+        s.audio.currentTime = 0;
+        s.audio.play().catch(() => {
+            this.showToast('🔊 Pulsa "Volver a escuchar" para activar el audio en tu navegador');
+        });
+    },
+
+    replayAudio() {
+        this.playCurrentTrackAudio();
+    },
+
     playDuelPreview(url, coverUrl) {
         const s = this.session;
         if (!s || !s.audio || !url) return;
