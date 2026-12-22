@@ -188,19 +188,6 @@
             overflow: hidden;
         }
 
-        .ad-grid-dual {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-            margin: 14px 0;
-        }
-
-        @media (min-width: 720px) {
-            .ad-grid-dual {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
         /* ==================== BOTONES E INPUTS ==================== */
         .btn-neon {
             background: linear-gradient(135deg, var(--neon-green), #16a34a);
@@ -243,7 +230,7 @@
             border-color: var(--neon-green);
         }
 
-        /* ==================== SELECTOR PLATAFORMA ANDROID / IOS ==================== */
+        /* ==================== LOBBY PRINCIPAL ESTILO PORTALES ==================== */
         .lobby-hero-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -331,27 +318,6 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-        }
-
-        .platform-box {
-            background: var(--bg-elevated);
-            border: 1.5px solid var(--border-subtle);
-            border-radius: 15px;
-            padding: 12px;
-            cursor: pointer;
-            transition: all 0.16s ease;
-        }
-
-        .platform-box.active-android {
-            border-color: var(--neon-green);
-            background: rgba(30, 215, 96, 0.12);
-            box-shadow: 0 0 18px rgba(30, 215, 96, 0.18);
-        }
-
-        .platform-box.active-ios {
-            border-color: var(--neon-cyan);
-            background: rgba(0, 245, 212, 0.12);
-            box-shadow: 0 0 18px rgba(0, 245, 212, 0.18);
         }
 
         /* ==================== BARRA DE RANGO ==================== */
@@ -774,11 +740,11 @@
                 <button type="button" class="btn-neon" style="padding:11px 20px;font-size:14.5px;" onclick="app.searchAndPlay()">▶ JUGAR</button>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Reggaeton Hits 2025', '🔥 Reggaeton')">🔥 Reggaeton</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Dragon Ball Z Anime', '🐉 Anime & DBZ')">🐉 Anime & DBZ</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Pop Latino Top', '💃 Pop Latino')">💃 Pop Latino</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Trap Español', '🎤 Trap Español')">🎤 Trap Español</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Rock Clásico', '🎸 Rock Clásico')">🎸 Rock Clásico</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Reggaeton', '🔥 Reggaeton')">🔥 Reggaeton</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Dragon Ball Z', '🐉 Anime & DBZ')">🐉 Anime & DBZ</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Pop Latino', '💃 Pop Latino')">💃 Pop Latino</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Quevedo', '🎤 Quevedo')">🎤 Quevedo</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Bad Bunny', '🐰 Bad Bunny')">🐰 Bad Bunny</button>
             </div>
         </div>
 
@@ -789,7 +755,6 @@
                 <span style="font-size:11.5px;color:var(--neon-cyan);font-weight:800;">13 modos disponibles</span>
             </div>
 
-            <!-- Pestañas de filtro para no saturar la pantalla -->
             <div class="cat-scroll" id="modes-filter-bar">
                 <button type="button" class="cat-btn active" onclick="app.filterModes('popular', this)">⭐ Populares</button>
                 <button type="button" class="cat-btn" onclick="app.filterModes('versus', this)">⚔️ Duelos &amp; PvP</button>
@@ -901,7 +866,7 @@
             </div>
         </div>
 
-        <!-- ZONA PUBLICITARIA 1 (EQUILIBRADA: 1 SOLO BANNER LIMPIO EN ZONA MEDIA) -->
+        <!-- ZONA PUBLICITARIA 1 -->
         <aside class="ad-legal-box" aria-label="Publicidad patrocinada">
             <span class="ad-legal-label">Publicidad</span>
             <div class="ad-slot-inner" id="ad-container-home">
@@ -927,7 +892,7 @@
             <div id="spotify-playlists-container"></div>
         </div>
 
-        <!-- Tarjeta Rango & Progreso (Compacta al final para no saturar arriba) -->
+        <!-- Tarjeta Rango & Progreso -->
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                 <div>
@@ -944,13 +909,13 @@
             </div>
         </div>
 
-        <!-- ZONA PUBLICITARIA 2 (PIE DE INICIO, SIN INTERFERIR CON EL JUEGO) -->
+        <!-- ZONA PUBLICITARIA 2 -->
         <aside class="ad-legal-box" aria-label="Publicidad patrocinada inferior">
             <span class="ad-legal-label">Publicidad</span>
             <div class="ad-slot-inner" data-adsterra-slot="home-bottom"></div>
         </aside>
 
-        <!-- MONETAG IN-PAGE PUSH (ZONA 12543395 - FORMATO DISCRETO EN ESQUINA SIN PANTALLA COMPLETA INVASIVA) -->
+        <!-- MONETAG IN-PAGE PUSH -->
         <script>(function(s){s.dataset.zone='12543395',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
     </section>
 
@@ -972,8 +937,8 @@
             <img id="arena-cover-img" class="arena-cover" src="https://placehold.co/300x300/18231d/1ed760?text=PLAY" alt="Carátula">
 
             <div style="text-align:center;margin-bottom:12px;">
-                <div style="font-size:17px;font-weight:900;margin-bottom:6px;" id="arena-prompt-text">¿Qué canción está sonando?</div>
-                <button type="button" class="cat-btn" id="btn-replay-audio" onclick="app.replayAudio()">🔊 Volver a escuchar</button>
+                <div style="font-size:17px;font-weight:900;margin-bottom:8px;" id="arena-prompt-text">¿Qué canción está sonando?</div>
+                <button type="button" class="btn-neon cyan" style="padding:8px 16px;font-size:13px;" id="btn-replay-audio" onclick="app.replayAudio()">🔊 Escuchar / Repetir Audio</button>
             </div>
 
             <div id="neckerquiz-input-wrap" style="display:none;margin-bottom:12px;">
@@ -1028,7 +993,6 @@
             <div id="shop-items-grid" class="shop-grid"></div>
         </div>
 
-        <!-- CONTENEDOR PUBLICITARIO TIENDA AVATAR 3D -->
         <aside class="ad-legal-box" aria-label="Publicidad patrocinada tienda">
             <span class="ad-legal-label">Publicidad</span>
             <div class="ad-slot-inner" data-adsterra-slot="avatar-bottom"></div>
@@ -1059,7 +1023,6 @@
             </div>
         </div>
 
-        <!-- CONTENEDOR PUBLICITARIO TORNEO 3D -->
         <aside class="ad-legal-box" aria-label="Publicidad patrocinada torneo">
             <span class="ad-legal-label">Publicidad</span>
             <div class="ad-slot-inner" data-adsterra-slot="dbz-bottom"></div>
@@ -1105,7 +1068,6 @@
             <div id="global-leaderboard-list"></div>
         </div>
 
-        <!-- CONTENEDOR PUBLICITARIO RANKING GLOBAL -->
         <aside class="ad-legal-box" aria-label="Publicidad patrocinada ranking">
             <span class="ad-legal-label">Publicidad</span>
             <div class="ad-slot-inner" data-adsterra-slot="ranks-mid"></div>
@@ -1117,7 +1079,6 @@
         </div>
     </section>
 
-    <!-- PIE LEGAL TRANSPARENTE (PRIVACIDAD Y COOKIES) -->
     <footer class="legal-footer">
         <div>Play Quiz by ElNeker · Juego musical gratuito financiado mediante publicidad</div>
         <div style="margin-top:4px;">
@@ -1140,7 +1101,7 @@
     </div>
 </div>
 
-<!-- ==================== MODAL LEGAL (PRIVACIDAD Y COOKIES) ==================== -->
+<!-- ==================== MODAL LEGAL ==================== -->
 <div class="modal-bg" id="legal-modal" onclick="if(event.target===this) app.closeLegalModal()">
     <div class="modal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1854,7 +1815,7 @@ const app = {
     shopFilter: 'all',
     session: null,
     sharedAudioEl: null,
-    iosAudioUnlocked: false,
+    audioCtxUnlocked: false,
 
     init() {
         this.loadState();
@@ -1890,7 +1851,35 @@ const app = {
             .trim();
     },
 
-    fetchItunesJSONP(term, limit = 25) {
+    isNoiseTrack(trackName, artistName) {
+        const combined = `${trackName || ''} ${artistName || ''}`.toLowerCase();
+        return /\b(karaoke|instrumental|tribute|ringtone|lullaby|8-bit|8 bit|music box|piano version|guitar version|backing track|made famous by|originally performed by|cover version)\b/.test(combined);
+    },
+
+    scoreTrackMatch(item, queryNorm) {
+        const titleNorm = this.normalizeText(item.trackName);
+        const artistNorm = this.normalizeText(item.artistName);
+        if (!queryNorm) return 1;
+        if (this.isNoiseTrack(item.trackName, item.artistName)) return -100;
+
+        let score = 0;
+        if (artistNorm === queryNorm) score += 120;
+        else if (artistNorm.startsWith(queryNorm)) score += 90;
+        else if (artistNorm.includes(queryNorm)) score += 70;
+
+        if (titleNorm === queryNorm) score += 110;
+        else if (titleNorm.startsWith(queryNorm)) score += 80;
+        else if (titleNorm.includes(queryNorm)) score += 60;
+
+        const qWords = queryNorm.split(' ').filter((w) => w.length > 1);
+        for (const w of qWords) {
+            if (artistNorm.includes(w)) score += 20;
+            if (titleNorm.includes(w)) score += 15;
+        }
+        return score;
+    },
+
+    fetchItunesJSONP(term, limit = 30) {
         return new Promise((resolve) => {
             const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
             const script = document.createElement('script');
@@ -2150,6 +2139,7 @@ const app = {
     },
 
     async startArtistDuel() {
+        this.primeAudioOnGesture();
         const a1 = (document.getElementById('duel-artist-1').value || '').trim();
         const a2 = (document.getElementById('duel-artist-2').value || '').trim();
         if (!a1 || !a2) {
@@ -2159,25 +2149,39 @@ const app = {
 
         this.showToast(`🎤⚔️ Preparando duelo ${a1} vs ${a2}...`);
         const [r1, r2] = await Promise.all([
-            this.fetchItunesJSONP(a1, 15),
-            this.fetchItunesJSONP(a2, 15)
+            this.fetchItunesJSONP(a1, 20),
+            this.fetchItunesJSONP(a2, 20)
         ]);
 
-        const mapTracks = (arr, fallbackArtist) => arr
-            .filter((r) => r.previewUrl && r.trackName)
-            .map((r) => ({
-                title: r.trackName,
-                artist: r.artistName || fallbackArtist,
-                cover: r.artworkUrl100 ? r.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=VS',
-                previewUrl: r.previewUrl
-            }));
+        const buildVerifiedArtistTracks = (arr, targetArtist) => {
+            const normTarget = this.normalizeText(targetArtist);
+            const seenTitles = new Set();
+            return arr
+                .filter((r) => r.previewUrl && r.trackName && !this.isNoiseTrack(r.trackName, r.artistName))
+                .map((r) => ({ r, score: this.scoreTrackMatch(r, normTarget) }))
+                .filter((x) => x.score > 0)
+                .sort((a, b) => b.score - a.score)
+                .map((x) => x.r)
+                .filter((r) => {
+                    const key = this.normalizeText(r.trackName);
+                    if (seenTitles.has(key)) return false;
+                    seenTitles.add(key);
+                    return true;
+                })
+                .map((r) => ({
+                    title: r.trackName,
+                    artist: r.artistName || targetArtist,
+                    cover: r.artworkUrl100 ? r.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=VS',
+                    previewUrl: r.previewUrl
+                }));
+        };
 
-        const list1 = mapTracks(r1, a1);
-        const list2 = mapTracks(r2, a2);
+        const list1 = buildVerifiedArtistTracks(r1, a1);
+        const list2 = buildVerifiedArtistTracks(r2, a2);
         const roundsCount = Math.min(6, list1.length, list2.length);
 
         if (roundsCount < 2) {
-            this.showToast('⚠️ No se encontraron suficientes canciones con audio de alguno de los dos artistas.');
+            this.showToast('⚠️ No se encontraron suficientes canciones exactas de alguno de los dos artistas.');
             return;
         }
 
@@ -2199,7 +2203,7 @@ const app = {
             votes2: 0,
             xpEarned: 0,
             currentTrack: null,
-            audio: this.sharedAudioEl || new Audio(),
+            audio: this.sharedAudioEl,
             timer: null,
             answered: false
         };
@@ -2245,7 +2249,6 @@ const app = {
     },
 
     applyPlatformSettings() {
-        const detected = this.detectDevicePlatform();
         const activePlat = this.getEffectivePlatform();
         const isIOS = activePlat === 'ios';
 
@@ -2255,23 +2258,6 @@ const app = {
             pill.style.color = isIOS ? 'var(--neon-cyan)' : 'var(--neon-green)';
             pill.style.borderColor = isIOS ? 'rgba(0,245,212,0.45)' : 'rgba(30,215,96,0.45)';
         }
-
-        const detBadge = document.getElementById('platform-detected-badge');
-        if (detBadge) {
-            detBadge.textContent = `Sistema detectado: ${detected === 'ios' ? '🍎 iOS (iPhone/iPad)' : '🤖 Android / Web'}`;
-        }
-
-        const cardAnd = document.getElementById('card-platform-android');
-        const cardIos = document.getElementById('card-platform-ios');
-        const tagAnd = document.getElementById('tag-platform-android');
-        const tagIos = document.getElementById('tag-platform-ios');
-
-        if (cardAnd && cardIos) {
-            cardAnd.classList.toggle('active-android', !isIOS);
-            cardIos.classList.toggle('active-ios', isIOS);
-        }
-        if (tagAnd) tagAnd.textContent = !isIOS ? 'ACTIVO' : 'DISPONIBLE';
-        if (tagIos) tagIos.textContent = isIOS ? 'ACTIVO' : 'DISPONIBLE';
     },
 
     initAudioEngine() {
@@ -2280,33 +2266,28 @@ const app = {
             audio.setAttribute('playsinline', '');
             audio.setAttribute('webkit-playsinline', '');
             audio.preload = 'auto';
+            audio.volume = 1.0;
             this.sharedAudioEl = audio;
         }
+    },
 
-        const unlockIOSAudio = () => {
-            if (this.iosAudioUnlocked || !this.sharedAudioEl) return;
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) {
-                    const ctx = new AudioCtx();
-                    if (ctx.state === 'suspended') ctx.resume();
-                }
-                this.sharedAudioEl.muted = true;
-                const p = this.sharedAudioEl.play();
-                if (p && typeof p.then === 'function') {
-                    p.then(() => {
-                        this.sharedAudioEl.pause();
-                        this.sharedAudioEl.muted = false;
-                        this.iosAudioUnlocked = true;
-                    }).catch(() => {
-                        this.sharedAudioEl.muted = false;
-                    });
-                }
-            } catch (e) {}
-        };
-
-        document.addEventListener('touchstart', unlockIOSAudio, { passive: true });
-        document.addEventListener('pointerdown', unlockIOSAudio, { passive: true });
+    primeAudioOnGesture() {
+        if (this.audioCtxUnlocked) return;
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+                const ctx = new AudioCtx();
+                if (ctx.state === 'suspended') ctx.resume();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                gain.gain.value = 0.0001;
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(0);
+                osc.stop(ctx.currentTime + 0.01);
+            }
+            this.audioCtxUnlocked = true;
+        } catch (e) {}
     },
 
     registerMonetagServiceWorker() {
@@ -2361,14 +2342,14 @@ const app = {
             titleEl.textContent = 'Política de Cookies y Publicidad';
             bodyEl.innerHTML = `
                 <p style="margin-bottom:8px;"><strong>1. Almacenamiento técnico:</strong> Play Quiz by ElNeker utiliza el almacenamiento local de tu navegador para guardar tu progreso (XP, Gemas, Avatar 3D y sesión de Spotify).</p>
-                <p style="margin-bottom:8px;"><strong>2. Publicidad de terceros (Adsterra):</strong> Para mantener todos los modos de juego gratuitos, mostramos banners publicitarios identificados como "Publicidad". Estos proveedores pueden usar cookies o identificadores anónimos para limitar la frecuencia de anuncios y medir impresiones válidas.</p>
+                <p style="margin-bottom:8px;"><strong>2. Publicidad de terceros:</strong> Para mantener todos los modos de juego gratuitos, mostramos banners publicitarios identificados como "Publicidad".</p>
                 <p><strong>3. Juego limpio:</strong> Los bloques publicitarios están separados de los controles del juego para evitar pulsaciones accidentales.</p>
             `;
         } else {
             titleEl.textContent = 'Política de Privacidad';
             bodyEl.innerHTML = `
                 <p style="margin-bottom:8px;"><strong>1. Datos de perfil:</strong> Si creas una cuenta con un alias (@usuario), únicamente almacenamos tu nombre de usuario elegido, tu puntuación XP, tus gemas virtuales y tu configuración de avatar 3D para mostrar el Ranking Global.</p>
-                <p style="margin-bottom:8px;"><strong>2. Conexión con Spotify:</strong> La vinculación con Spotify se realiza mediante el protocolo oficial OAuth 2.0 PKCE directamente desde tu navegador para leer tus playlists públicas y privadas.</p>
+                <p style="margin-bottom:8px;"><strong>2. Conexión con Spotify:</strong> La vinculación con Spotify se realiza mediante el protocolo oficial OAuth 2.0 PKCE directamente desde tu navegador para leer tus playlists.</p>
                 <p><strong>3. Control del usuario:</strong> Puedes cerrar sesión o borrar los datos locales de tu navegador en cualquier momento.</p>
             `;
         }
@@ -2462,7 +2443,7 @@ const app = {
     switchView(viewName) {
         if (viewName !== 'arena' && this.session && this.session.active) {
             clearInterval(this.session.timer);
-            if (this.session.audio) this.session.audio.pause();
+            if (this.sharedAudioEl) this.sharedAudioEl.pause();
             this.session.active = false;
         }
         document.querySelectorAll('.view-section').forEach((s) => s.classList.remove('active'));
@@ -2511,32 +2492,44 @@ const app = {
         const cleanArtist = this.normalizeText(rawFirstArtist);
         if (!cleanTitle && !cleanArtist) return null;
 
-        let candidates = await this.fetchItunesJSONP(`${cleanTitle} ${cleanArtist}`, 10);
+        let candidates = await this.fetchItunesJSONP(`${cleanTitle} ${cleanArtist}`, 15);
         if (!candidates.length && cleanTitle) {
-            candidates = await this.fetchItunesJSONP(cleanTitle, 10);
+            candidates = await this.fetchItunesJSONP(cleanTitle, 15);
         }
 
+        let bestMatch = null;
+        let bestScore = -1;
+
         for (const item of candidates) {
-            if (!item.previewUrl) continue;
+            if (!item.previewUrl || this.isNoiseTrack(item.trackName, item.artistName)) continue;
             const itTitle = this.normalizeText(item.trackName);
             const itArtist = this.normalizeText(item.artistName);
 
-            const titleMatches = !cleanTitle || itTitle === cleanTitle || itTitle.includes(cleanTitle) || cleanTitle.includes(itTitle);
+            const titleExact = cleanTitle && itTitle === cleanTitle;
+            const titlePartial = !cleanTitle || itTitle.includes(cleanTitle) || cleanTitle.includes(itTitle);
+            if (!titleExact && !titlePartial) continue;
+
             const artistWords = cleanArtist.split(' ').filter((w) => w.length > 2);
             const artistMatches = artistWords.length === 0 || artistWords.some((w) => itArtist.includes(w));
+            if (!artistMatches) continue;
 
-            if (titleMatches && artistMatches) {
-                return {
-                    ...spotifyTrack,
-                    title: item.trackName || spotifyTrack.title,
-                    artist: item.artistName || spotifyTrack.artist,
-                    album: item.collectionName || spotifyTrack.album,
-                    previewUrl: item.previewUrl,
-                    cover: spotifyTrack.cover || (item.artworkUrl100 ? item.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=MUSIC')
-                };
+            const score = (titleExact ? 100 : 50) + (itArtist === cleanArtist ? 60 : 25);
+            if (score > bestScore) {
+                bestScore = score;
+                bestMatch = item;
             }
         }
-        return null;
+
+        if (!bestMatch) return null;
+
+        return {
+            ...spotifyTrack,
+            title: bestMatch.trackName || spotifyTrack.title,
+            artist: bestMatch.artistName || spotifyTrack.artist,
+            album: bestMatch.collectionName || spotifyTrack.album,
+            previewUrl: bestMatch.previewUrl,
+            cover: spotifyTrack.cover || (bestMatch.artworkUrl100 ? bestMatch.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=MUSIC')
+        };
     },
 
     extractSpotifyTrackObject(entry) {
@@ -2557,11 +2550,12 @@ const app = {
     },
 
     async playSpotifyPlaylist(playlistId, playlistName, isLiked = false) {
+        this.primeAudioOnGesture();
         if (!this.state.spotifyToken) {
             this.showToast('💚 Vincula Spotify primero o usa el buscador de arriba.');
             return;
         }
-        this.showToast('⏳ Cargando canciones de "' + playlistName + '"...');
+        this.showToast('⏳ Cargando canciones exactas de "' + playlistName + '"...');
 
         try {
             const rawTracks = [];
@@ -2614,6 +2608,7 @@ const app = {
     },
 
     async searchAndPlay() {
+        this.primeAudioOnGesture();
         const input = document.getElementById('search-query-input');
         const q = (input && input.value.trim()) || '';
         if (!q) {
@@ -2635,6 +2630,7 @@ const app = {
     },
 
     playInstantModalInput() {
+        this.primeAudioOnGesture();
         const val = document.getElementById('modal-instant-input').value.trim();
         if (!val) return;
         this.closeSpotifyModal();
@@ -2642,10 +2638,25 @@ const app = {
     },
 
     async quickPlay(query, label) {
-        this.showToast('🎵 Buscando canciones de "' + label + '"...');
-        const results = await this.fetchItunesJSONP(query, 35);
-        const tracks = results
-            .filter((r) => r.previewUrl && r.trackName && r.artistName)
+        this.primeAudioOnGesture();
+        this.showToast('🎵 Buscando canciones exactas de "' + label + '"...');
+        const results = await this.fetchItunesJSONP(query, 45);
+        const normQuery = this.normalizeText(query);
+        const seenTitles = new Set();
+
+        const scoredTracks = results
+            .filter((r) => r.previewUrl && r.trackName && r.artistName && !this.isNoiseTrack(r.trackName, r.artistName))
+            .map((r) => ({ r, score: this.scoreTrackMatch(r, normQuery) }))
+            .filter((x) => x.score >= 0)
+            .sort((a, b) => b.score - a.score)
+            .map((x) => x.r)
+            .filter((r) => {
+                const normTitle = this.normalizeText(r.trackName);
+                if (!normTitle || seenTitles.has(normTitle)) return false;
+                seenTitles.add(normTitle);
+                return true;
+            })
+            .slice(0, 18)
             .map((r) => ({
                 title: r.trackName,
                 artist: r.artistName,
@@ -2655,17 +2666,17 @@ const app = {
                 previewUrl: r.previewUrl
             }));
 
-        if (tracks.length < 4) {
-            this.showToast('⚠️ No se encontraron suficientes canciones con audio para esa búsqueda.');
+        if (scoredTracks.length < 4) {
+            this.showToast('⚠️ No se encontraron suficientes canciones exactas con audio para esa búsqueda.');
             return;
         }
 
-        for (let i = tracks.length - 1; i > 0; i--) {
+        for (let i = scoredTracks.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [tracks[i], tracks[j]] = [tracks[j], tracks[i]];
+            [scoredTracks[i], scoredTracks[j]] = [scoredTracks[j], scoredTracks[i]];
         }
 
-        this.startArenaWithQueue(label, tracks, false);
+        this.startArenaWithQueue(label, scoredTracks, false);
     },
 
     /* ==================== ARENA DE JUEGO Y 13 MODOS ==================== */
@@ -2686,7 +2697,7 @@ const app = {
             score: 0,
             xpEarned: 0,
             currentTrack: null,
-            audio: this.sharedAudioEl || new Audio(),
+            audio: this.sharedAudioEl,
             timer: null,
             timeLeft: 15,
             answered: false
@@ -2709,7 +2720,7 @@ const app = {
     exitArena() {
         if (this.session) {
             clearInterval(this.session.timer);
-            if (this.session.audio) this.session.audio.pause();
+            if (this.sharedAudioEl) this.sharedAudioEl.pause();
             this.session.active = false;
         }
         this.switchView('home');
@@ -2720,7 +2731,7 @@ const app = {
         if (!s || !s.active) return;
 
         clearInterval(s.timer);
-        if (s.audio) s.audio.pause();
+        if (this.sharedAudioEl) this.sharedAudioEl.pause();
 
         if (s.mode === 'artist_duel') {
             if (s.round >= s.maxRounds) {
@@ -2825,40 +2836,49 @@ const app = {
     playCurrentTrackAudio() {
         const s = this.session;
         if (!s || !s.currentTrack || !s.currentTrack.previewUrl) return;
-        const audio = this.sharedAudioEl || s.audio || new Audio();
+        this.initAudioEngine();
+        const audio = this.sharedAudioEl;
         s.audio = audio;
-        audio.pause();
-        audio.src = s.currentTrack.previewUrl;
-        audio.currentTime = 0;
+
+        try {
+            audio.pause();
+            audio.muted = false;
+            audio.volume = 1.0;
+            audio.src = s.currentTrack.previewUrl;
+            audio.load();
+        } catch (e) {}
+
         const replayBtn = document.getElementById('btn-replay-audio');
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
             playPromise.then(() => {
-                if (replayBtn) replayBtn.textContent = '🔊 Volver a escuchar';
+                if (replayBtn) replayBtn.textContent = '🔊 Repetir Audio';
             }).catch(() => {
-                const isIOS = this.getEffectivePlatform() === 'ios';
                 if (replayBtn) {
-                    replayBtn.textContent = isIOS ? '🍎 Toca aquí para activar audio en iPhone' : '🔊 Toca para escuchar';
+                    replayBtn.textContent = '▶️ PULSA AQUÍ PARA SONAR';
                 }
-                this.showToast(isIOS
-                    ? '🍎 En iPhone pulsa "Toca aquí para activar audio" para sonar'
-                    : '🔊 Pulsa "Volver a escuchar" para activar el audio');
+                this.showToast('🔊 Pulsa el botón verde/cian "PULSA AQUÍ PARA SONAR"');
             });
         }
     },
 
     replayAudio() {
+        this.primeAudioOnGesture();
         this.playCurrentTrackAudio();
     },
 
     playDuelPreview(url, coverUrl) {
+        this.primeAudioOnGesture();
         const s = this.session;
         if (!s || !url) return;
-        const audio = this.sharedAudioEl || s.audio || new Audio();
+        this.initAudioEngine();
+        const audio = this.sharedAudioEl;
         s.audio = audio;
         audio.pause();
+        audio.muted = false;
+        audio.volume = 1.0;
         audio.src = url;
-        audio.currentTime = 0;
+        audio.load();
         audio.play().catch(() => {});
         const coverImg = document.getElementById('arena-cover-img');
         if (coverImg && coverUrl) coverImg.src = coverUrl;
@@ -2891,7 +2911,7 @@ const app = {
 
     showArtistDuelStats() {
         const s = this.session;
-        if (s.audio) s.audio.pause();
+        if (this.sharedAudioEl) this.sharedAudioEl.pause();
         s.active = false;
 
         const total = Math.max(1, s.votes1 + s.votes2);
@@ -2952,10 +2972,7 @@ const app = {
         }
 
         let field = 'title';
-        if (s.mode === 'artist_duel') {
-            field = 'duelSide';
-            promptEl.textContent = `🎤⚔️ Duelo (${s.playlistName}): ¿De quién es esta canción?`;
-        } else if (s.mode === 'guess_artist') {
+        if (s.mode === 'guess_artist') {
             field = 'artist';
             promptEl.textContent = '🎤 ¿Qué artista canta esta canción?';
         } else if (s.mode === 'guess_album') {
@@ -3056,7 +3073,7 @@ const app = {
     finishSession() {
         const s = this.session;
         clearInterval(s.timer);
-        if (s.audio) s.audio.pause();
+        if (this.sharedAudioEl) this.sharedAudioEl.pause();
         s.active = false;
 
         let totalXP = s.xpEarned;
@@ -3085,14 +3102,15 @@ const app = {
     },
 
     challengeDbzRival() {
-        this.quickPlayWithRival('Dragon Ball Z Anime Openings', 'Torneo Dragon Ball', { name: 'Goku SSJ', xp: 180 });
+        this.quickPlayWithRival('Dragon Ball Z Anime', 'Torneo Dragon Ball', { name: 'Goku SSJ', xp: 180 });
     },
 
     async quickPlayWithRival(query, label, rival) {
+        this.primeAudioOnGesture();
         this.showToast(`⚔️ Preparando duelo contra ${rival.name}...`);
-        const results = await this.fetchItunesJSONP(query, 25);
+        const results = await this.fetchItunesJSONP(query, 30);
         const tracks = results
-            .filter((r) => r.previewUrl && r.trackName)
+            .filter((r) => r.previewUrl && r.trackName && !this.isNoiseTrack(r.trackName, r.artistName))
             .map((r) => ({
                 title: r.trackName,
                 artist: r.artistName,
@@ -3282,7 +3300,7 @@ const app = {
                         <div style="font-weight:900;font-size:14px;">@${fname}</div>
                         <div style="font-size:11.5px;color:var(--neon-cyan);">${rank.badge} ${rank.name} · ${xp} XP</div>
                     </div>
-                    <button type="button" class="btn-neon pink" style="padding:6px 11px;font-size:11.5px;" onclick="app.quickPlayWithRival('Pop Latino Hits', 'Duelo vs @${fname}', { name: '@${fname}', xp: ${Math.max(80, Math.floor(xp * 0.25))} })">
+                    <button type="button" class="btn-neon pink" style="padding:6px 11px;font-size:11.5px;" onclick="app.quickPlayWithRival('Pop Latino', 'Duelo vs @${fname}', { name: '@${fname}', xp: ${Math.max(80, Math.floor(xp * 0.25))} })">
                         ⚔️ Retar
                     </button>
                 </div>
