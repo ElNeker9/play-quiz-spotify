@@ -35,7 +35,7 @@
             background: radial-gradient(circle at top center, #0e1c17 0%, var(--bg-dark) 62%);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 86px;
+            padding-bottom: 92px;
             overflow-x: hidden;
         }
 
@@ -149,6 +149,38 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
         }
 
+        /* ==================== CONTENEDOR PUBLICITARIO LEGAL ==================== */
+        .ad-legal-box {
+            background: rgba(16, 23, 21, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 10px 12px 12px;
+            margin: 16px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .ad-legal-label {
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        .ad-slot-inner {
+            min-height: 50px;
+            min-width: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
         /* ==================== BOTONES E INPUTS ==================== */
         .btn-neon {
             background: linear-gradient(135deg, var(--neon-green), #16a34a);
@@ -208,7 +240,7 @@
             transition: width 0.35s ease;
         }
 
-        /* ==================== GRID DE 12 MODOS DE JUEGO ==================== */
+        /* ==================== GRID DE 13 MODOS DE JUEGO ==================== */
         .modes-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -403,7 +435,7 @@
             margin-top: 10px;
         }
 
-        /* ==================== MODALES Y TOAST ==================== */
+        /* ==================== MODALES, PIE LEGAL Y TOAST ==================== */
         .modal-bg {
             position: fixed;
             inset: 0;
@@ -427,6 +459,48 @@
             max-width: 450px;
             max-height: 90vh;
             overflow-y: auto;
+        }
+
+        .legal-footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 10px 8px 18px;
+        }
+
+        .legal-footer button {
+            background: none;
+            border: none;
+            color: var(--neon-cyan);
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            margin: 0 6px;
+        }
+
+        .cookie-bar {
+            position: fixed;
+            bottom: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 680px;
+            background: #121c19;
+            border: 1px solid rgba(0, 245, 212, 0.35);
+            border-radius: 16px;
+            padding: 12px 14px;
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .cookie-bar.show {
+            display: flex;
+            flex-wrap: wrap;
         }
 
         .bottom-nav {
@@ -663,6 +737,23 @@
             </div>
         </div>
 
+        <!-- BLOQUE PUBLICITARIO 1 (ETIQUETADO Y SEPARADO DE BOTONES) -->
+        <aside class="ad-legal-box" aria-label="Publicidad patrocinada">
+            <span class="ad-legal-label">Publicidad</span>
+            <div class="ad-slot-inner" id="ad-container-home">
+                <script>
+                  atOptions = {
+                    'key' : '5fa4ed8f015f55e3120614ea5c62377e',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                  };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/5fa4ed8f015f55e3120614ea5c62377e"></script>
+            </div>
+        </aside>
+
         <!-- Tus Playlists Reales de Spotify -->
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -818,7 +909,39 @@
         </div>
     </section>
 
+    <!-- PIE LEGAL TRANSPARENTE (PRIVACIDAD Y COOKIES) -->
+    <footer class="legal-footer">
+        <div>Play Quiz by ElNeker · Juego musical gratuito financiado mediante publicidad</div>
+        <div style="margin-top:4px;">
+            <button type="button" onclick="app.openLegalModal('privacy')">Política de Privacidad</button>
+            ·
+            <button type="button" onclick="app.openLegalModal('cookies')">Política de Cookies & Anuncios</button>
+        </div>
+    </footer>
+
 </main>
+
+<!-- ==================== AVISO DE COOKIES Y PUBLICIDAD (RGPD) ==================== -->
+<div class="cookie-bar" id="cookie-consent-bar">
+    <div style="font-size:12px;color:var(--text-main);flex:1;min-width:210px;line-height:1.4;">
+        🍪 Usamos almacenamiento local para guardar tu progreso y mostramos <strong>publicidad no intrusiva</strong> para mantener el juego gratuito.
+    </div>
+    <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-neon dark" style="padding:7px 11px;font-size:11.5px;" onclick="app.openLegalModal('cookies')">Info</button>
+        <button type="button" class="btn-neon" style="padding:7px 13px;font-size:11.5px;" onclick="app.acceptCookies()">Aceptar</button>
+    </div>
+</div>
+
+<!-- ==================== MODAL LEGAL (PRIVACIDAD Y COOKIES) ==================== -->
+<div class="modal-bg" id="legal-modal" onclick="if(event.target===this) app.closeLegalModal()">
+    <div class="modal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="font-size:18px;font-weight:900;" id="legal-modal-title">Política de Privacidad</h3>
+            <button type="button" class="btn-neon dark" style="padding:6px 11px;" onclick="app.closeLegalModal()">✕</button>
+        </div>
+        <div id="legal-modal-body" style="font-size:12.5px;color:var(--text-muted);line-height:1.55;"></div>
+    </div>
+</div>
 
 <!-- ==================== MODAL CUENTA EN LA PÁGINA ==================== -->
 <div class="modal-bg" id="account-modal" onclick="if(event.target===this) app.closeAccountModal()">
@@ -1015,84 +1138,84 @@
                             return { ok: false, msg: 'Ese nombre de usuario ya existe. Inicia sesión o elige otro.' };
                         }
                         const payload = {
-                        username: cleanUser,
-                        usernameLower: key,
-                        passHash,
-                        xp: currentState.xp || 0,
-                        gems: currentState.gems || 150,
-                        friends: currentState.friends || [],
-                        ownedIds: currentState.ownedIds || [],
-                        avatar: currentState.avatar,
-                        updatedAt: Date.now()
-                    };
-                    await setDoc(playerRef, payload);
-                    return { ok: true, data: payload };
-                } else {
-                    if (!existing.exists()) return { ok: false, msg: 'No existe ninguna cuenta con ese usuario.' };
-                    const data = existing.data();
-                    if (data.passHash !== passHash) return { ok: false, msg: 'Contraseña incorrecta.' };
-                    return { ok: true, data };
-                }
-            } catch (e) {}
-        }
-
-        const map = readLocalAccountsMap();
-        if (mode === 'register') {
-            if (map[key]) {
-                return { ok: false, msg: 'Ese nombre de usuario ya existe. Inicia sesión o elige otro.' };
+                            username: cleanUser,
+                            usernameLower: key,
+                            passHash,
+                            xp: currentState.xp || 0,
+                            gems: currentState.gems || 150,
+                            friends: currentState.friends || [],
+                            ownedIds: currentState.ownedIds || [],
+                            avatar: currentState.avatar,
+                            updatedAt: Date.now()
+                        };
+                        await setDoc(playerRef, payload);
+                        return { ok: true, data: payload };
+                    } else {
+                        if (!existing.exists()) return { ok: false, msg: 'No existe ninguna cuenta con ese usuario.' };
+                        const data = existing.data();
+                        if (data.passHash !== passHash) return { ok: false, msg: 'Contraseña incorrecta.' };
+                        return { ok: true, data };
+                    }
+                } catch (e) {}
             }
-            const payload = {
-                username: cleanUser,
+
+            const map = readLocalAccountsMap();
+            if (mode === 'register') {
+                if (map[key]) {
+                    return { ok: false, msg: 'Ese nombre de usuario ya existe. Inicia sesión o elige otro.' };
+                }
+                const payload = {
+                    username: cleanUser,
+                    usernameLower: key,
+                    passHash,
+                    xp: currentState.xp || 0,
+                    gems: currentState.gems || 150,
+                    friends: currentState.friends || [],
+                    ownedIds: currentState.ownedIds || [],
+                    avatar: currentState.avatar,
+                    updatedAt: Date.now()
+                };
+                map[key] = payload;
+                writeLocalAccountsMap(map);
+                this.refreshFromLocalDB();
+                return { ok: true, data: payload };
+            } else {
+                const data = map[key];
+                if (!data) return { ok: false, msg: 'No existe ninguna cuenta con ese usuario.' };
+                if (data.passHash !== passHash) return { ok: false, msg: 'Contraseña incorrecta.' };
+                return { ok: true, data };
+            }
+        },
+
+        async syncPlayerProfile(state) {
+            if (!state.accountId) return;
+            const key = state.accountId.toLowerCase();
+
+            const map = readLocalAccountsMap();
+            map[key] = {
+                ...(map[key] || {}),
+                username: state.username,
                 usernameLower: key,
-                passHash,
-                xp: currentState.xp || 0,
-                gems: currentState.gems || 150,
-                friends: currentState.friends || [],
-                ownedIds: currentState.ownedIds || [],
-                avatar: currentState.avatar,
+                xp: state.xp || 0,
+                gems: state.gems || 150,
+                friends: state.friends || [],
+                ownedIds: state.ownedIds || [],
+                avatar: state.avatar,
                 updatedAt: Date.now()
             };
-            map[key] = payload;
             writeLocalAccountsMap(map);
             this.refreshFromLocalDB();
-            return { ok: true, data: payload };
-        } else {
-            const data = map[key];
-            if (!data) return { ok: false, msg: 'No existe ninguna cuenta con ese usuario.' };
-            if (data.passHash !== passHash) return { ok: false, msg: 'Contraseña incorrecta.' };
-            return { ok: true, data };
+
+            if (this.cloudMode && this.user && this.db) {
+                try {
+                    const playerRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'players', key);
+                    await setDoc(playerRef, map[key], { merge: true });
+                } catch (e) {}
+            }
         }
-    },
+    };
 
-    async syncPlayerProfile(state) {
-        if (!state.accountId) return;
-        const key = state.accountId.toLowerCase();
-
-        const map = readLocalAccountsMap();
-        map[key] = {
-            ...(map[key] || {}),
-            username: state.username,
-            usernameLower: key,
-            xp: state.xp || 0,
-            gems: state.gems || 150,
-            friends: state.friends || [],
-            ownedIds: state.ownedIds || [],
-            avatar: state.avatar,
-            updatedAt: Date.now()
-        };
-        writeLocalAccountsMap(map);
-        this.refreshFromLocalDB();
-
-        if (this.cloudMode && this.user && this.db) {
-            try {
-                const playerRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'players', key);
-                await setDoc(playerRef, map[key], { merge: true });
-            } catch (e) {}
-        }
-    }
-};
-
-window.cloudBridge.init();
+    window.cloudBridge.init();
 </script>
 
 <script>
@@ -1249,7 +1372,6 @@ const avatar3D = {
         const topMat = new THREE.MeshStandardMaterial({ color: topItem ? topItem.color : '#f97316', roughness: 0.45 });
         const botMat = new THREE.MeshStandardMaterial({ color: botItem ? botItem.color : '#ea580c', roughness: 0.55 });
 
-        // Piernas
         const legGeo = new THREE.BoxGeometry(0.32, 0.85, 0.34);
         const legL = new THREE.Mesh(legGeo, botMat);
         legL.position.set(-0.2, 0.45, 0);
@@ -1257,12 +1379,10 @@ const avatar3D = {
         legR.position.set(0.2, 0.45, 0);
         g.add(legL, legR);
 
-        // Torso
         const torso = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.92, 0.44), topMat);
         torso.position.y = 1.32;
         g.add(torso);
 
-        // Brazos
         const armGeo = new THREE.BoxGeometry(0.26, 0.78, 0.28);
         const armL = new THREE.Mesh(armGeo, skinMat);
         armL.position.set(-0.56, 1.32, 0);
@@ -1270,12 +1390,10 @@ const avatar3D = {
         armR.position.set(0.56, 1.32, 0);
         g.add(armL, armR);
 
-        // Cabeza
         const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), skinMat);
         head.position.y = 2.12;
         g.add(head);
 
-        // Ojos
         const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
         const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, 0.04), eyeMat);
         eyeL.position.set(-0.14, 2.15, 0.31);
@@ -1283,7 +1401,6 @@ const avatar3D = {
         eyeR.position.set(0.14, 2.15, 0.31);
         g.add(eyeL, eyeR);
 
-        // Pelo
         if (hairItem) {
             const hairMat = new THREE.MeshStandardMaterial({ color: hairItem.color, roughness: 0.35 });
             for (let i = 0; i < 6; i++) {
@@ -1296,7 +1413,6 @@ const avatar3D = {
             }
         }
 
-        // Visor / Scouter
         if (faceItem) {
             const visor = new THREE.Mesh(
                 new THREE.BoxGeometry(0.66, 0.16, 0.14),
@@ -1306,7 +1422,6 @@ const avatar3D = {
             g.add(visor);
         }
 
-        // Accesorio Espalda
         if (backItem) {
             const backMesh = new THREE.Mesh(
                 new THREE.BoxGeometry(0.18, 1.25, 0.12),
@@ -1317,7 +1432,6 @@ const avatar3D = {
             g.add(backMesh);
         }
 
-        // Aura Ki
         if (auraItem) {
             const auraGroup = new THREE.Group();
             auraGroup.name = 'auraGroup';
@@ -1400,7 +1514,6 @@ const dbzWorld = {
             sun.position.set(12, 24, 15);
             this.scene.add(sun);
 
-            // Tatami del Torneo de Artes Marciales
             const arenaBase = new THREE.Mesh(
                 new THREE.BoxGeometry(22, 1.2, 22),
                 new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 })
@@ -1416,7 +1529,6 @@ const dbzWorld = {
             grass.position.y = -1.21;
             this.scene.add(grass);
 
-            // Rival Goku SSJ en el centro
             this.rivalMesh = avatar3D.buildCharacterGroup({
                 skin: '#ffdbac',
                 equipped: { hair: 'hair_ssj', top: 'top_goku', bottom: 'bottom_goku', aura: 'aura_ssj' }
@@ -1535,6 +1647,7 @@ const app = {
 
     init() {
         this.loadState();
+        this.checkCookieConsent();
         this.handleSpotifyCallback();
         this.updateHUD();
         this.renderPlaylists();
@@ -1547,6 +1660,48 @@ const app = {
             avatar3D.onResize();
             dbzWorld.onResize();
         });
+    },
+
+    checkCookieConsent() {
+        try {
+            if (!localStorage.getItem('playquiz_cookies_accepted_v1')) {
+                const bar = document.getElementById('cookie-consent-bar');
+                if (bar) bar.classList.add('show');
+            }
+        } catch (e) {}
+    },
+
+    acceptCookies() {
+        try {
+            localStorage.setItem('playquiz_cookies_accepted_v1', '1');
+        } catch (e) {}
+        const bar = document.getElementById('cookie-consent-bar');
+        if (bar) bar.classList.remove('show');
+    },
+
+    openLegalModal(type) {
+        const titleEl = document.getElementById('legal-modal-title');
+        const bodyEl = document.getElementById('legal-modal-body');
+        if (type === 'cookies') {
+            titleEl.textContent = 'Política de Cookies y Publicidad';
+            bodyEl.innerHTML = `
+                <p style="margin-bottom:8px;"><strong>1. Almacenamiento técnico:</strong> Play Quiz by ElNeker utiliza el almacenamiento local de tu navegador para guardar tu progreso (XP, Gemas, Avatar 3D y sesión de Spotify).</p>
+                <p style="margin-bottom:8px;"><strong>2. Publicidad de terceros (Adsterra):</strong> Para mantener todos los modos de juego gratuitos, mostramos banners publicitarios identificados como "Publicidad". Estos proveedores pueden usar cookies o identificadores anónimos para limitar la frecuencia de anuncios y medir impresiones válidas.</p>
+                <p><strong>3. Juego limpio:</strong> Los bloques publicitarios están separados de los controles del juego para evitar pulsaciones accidentales.</p>
+            `;
+        } else {
+            titleEl.textContent = 'Política de Privacidad';
+            bodyEl.innerHTML = `
+                <p style="margin-bottom:8px;"><strong>1. Datos de perfil:</strong> Si creas una cuenta con un alias (@usuario), únicamente almacenamos tu nombre de usuario elegido, tu puntuación XP, tus gemas virtuales y tu configuración de avatar 3D para mostrar el Ranking Global.</p>
+                <p style="margin-bottom:8px;"><strong>2. Conexión con Spotify:</strong> La vinculación con Spotify se realiza mediante el protocolo oficial OAuth 2.0 PKCE directamente desde tu navegador para leer tus playlists públicas y privadas.</p>
+                <p><strong>3. Control del usuario:</strong> Puedes cerrar sesión o borrar los datos locales de tu navegador en cualquier momento.</p>
+            `;
+        }
+        document.getElementById('legal-modal').classList.add('open');
+    },
+
+    closeLegalModal() {
+        document.getElementById('legal-modal').classList.remove('open');
     },
 
     loadState() {
@@ -2036,7 +2191,6 @@ const app = {
                 return;
             }
 
-            // Mezclar aleatoriamente toda la playlist
             for (let i = rawTracks.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [rawTracks[i], rawTracks[j]] = [rawTracks[j], rawTracks[i]];
@@ -2103,7 +2257,7 @@ const app = {
         this.startArenaWithQueue(label, tracks, false);
     },
 
-    /* ==================== ARENA DE JUEGO Y 12 MODOS ==================== */
+    /* ==================== ARENA DE JUEGO Y 13 MODOS ==================== */
     startArenaWithQueue(playlistName, pool, needsVerification, rival = null) {
         const mode = rival ? 'xp_steal' : this.state.selectedMode;
         const maxRounds = mode === 'infinite' ? 99 : Math.min(8, pool.length);
