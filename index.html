@@ -2219,23 +2219,11 @@ const app = {
             if (titleMatches && artistMatches) {
                 return {
                     ...spotifyTrack,
+                    title: item.trackName || spotifyTrack.title,
+                    artist: item.artistName || spotifyTrack.artist,
+                    album: item.collectionName || spotifyTrack.album,
                     previewUrl: item.previewUrl,
                     cover: spotifyTrack.cover || (item.artworkUrl100 ? item.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=MUSIC')
-                };
-            }
-        }
-
-        if (rawFirstArtist) {
-            const artistFallback = await this.fetchItunesJSONP(rawFirstArtist, 12);
-            const validAlt = artistFallback.find((x) => x.previewUrl && x.trackName);
-            if (validAlt) {
-                return {
-                    title: validAlt.trackName,
-                    artist: validAlt.artistName || spotifyTrack.artist,
-                    album: validAlt.collectionName || spotifyTrack.album || 'Álbum Oficial',
-                    year: (validAlt.releaseDate || spotifyTrack.year || '2022').slice(0, 4),
-                    cover: validAlt.artworkUrl100 ? validAlt.artworkUrl100.replace('100x100', '400x400') : spotifyTrack.cover,
-                    previewUrl: validAlt.previewUrl
                 };
             }
         }
@@ -2474,9 +2462,25 @@ const app = {
             return;
         }
 
-        const candidate = s.pool[s.poolIndex++];
+        let verifiedTrack = null;
+        if (s.needsVerification) {
+            document.getElementById('arena-prompt-text').textContent = '🔍 Verificando audio exacto de la canción...';
+            document.getElementById('arena-options-box').innerHTML = '';
+            while (s.poolIndex < s.pool.length && !verifiedTrack) {
+                const candidate = s.pool[s.poolIndex++];
+                verifiedTrack = await this.resolveVerifiedAudioTrack(candidate);
+            }
+        } else {
+            verifiedTrack = s.pool[s.poolIndex++];
+        }
+
+        if (!verifiedTrack) {
+            this.finishSession();
+            return;
+        }
+
         s.round++;
-        s.currentTrack = candidate;
+        s.currentTrack = verifiedTrack;
         s.answered = false;
         s.timeLeft = s.mode === 'speed_5s' ? 6 : 15;
 
@@ -2486,10 +2490,10 @@ const app = {
         document.getElementById('arena-timer-badge').textContent = `⏱️ ${s.timeLeft}s`;
 
         const coverImg = document.getElementById('arena-cover-img');
-        coverImg.src = candidate.cover || 'https://placehold.co/300x300/18231d/1ed760?text=PLAY';
+        coverImg.src = verifiedTrack.cover || 'https://placehold.co/300x300/18231d/1ed760?text=PLAY';
         coverImg.style.filter = (s.mode === 'blind_audio' || s.mode === 'neckerquiz') ? 'blur(18px) brightness(0.4)' : 'none';
 
-        this.renderQuestionUI(candidate);
+        this.renderQuestionUI(verifiedTrack);
 
         const nextBtn = document.getElementById('next-round-btn');
         if (nextBtn) {
@@ -2506,20 +2510,6 @@ const app = {
             }
         }, 1000);
 
-        if (s.needsVerification && !candidate.previewUrl) {
-            const resolved = await this.resolveVerifiedAudioTrack(candidate);
-            if (resolved && resolved.previewUrl && s.currentTrack === candidate) {
-                s.currentTrack.previewUrl = resolved.previewUrl;
-                if (resolved.cover) {
-                    s.currentTrack.cover = resolved.cover;
-                    coverImg.src = resolved.cover;
-                }
-            } else if (s.currentTrack === candidate) {
-                const fallbackList = await this.fetchItunesJSONP(s.playlistName || candidate.artist || 'Top Hits', 10);
-                const fb = fallbackList.find((x) => x.previewUrl);
-                if (fb) s.currentTrack.previewUrl = fb.previewUrl;
-            }
-        }
         this.playCurrentTrackAudio();
     },
 
