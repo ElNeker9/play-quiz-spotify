@@ -1692,6 +1692,7 @@ const app = {
 
     init() {
         this.loadState();
+        this.registerMonetagServiceWorker();
         this.checkCookieConsent();
         this.mountIsolatedAdSlots();
         this.handleSpotifyCallback();
@@ -1706,6 +1707,12 @@ const app = {
             avatar3D.onResize();
             dbzWorld.onResize();
         });
+    },
+
+    registerMonetagServiceWorker() {
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
     },
 
     mountIsolatedAdSlots() {
