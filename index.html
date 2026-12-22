@@ -1879,7 +1879,28 @@ const app = {
         return score;
     },
 
-    fetchItunesJSONP(term, limit = 30) {
+    async fetchItunesJSONP(term, limit = 30) {
+        const cleanTerm = String(term || '').trim();
+        if (!cleanTerm) return [];
+
+        // 1. Intento directo con fetch (ideal en Safari iOS / iPhone porque no lo bloquea ITP)
+        try {
+            const ctrl = new AbortController();
+            const tId = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch(
+                `https://itunes.apple.com/search?term=${encodeURIComponent(cleanTerm)}&country=ES&media=music&entity=song&limit=${limit}`,
+                { signal: ctrl.signal }
+            );
+            clearTimeout(tId);
+            if (res.ok) {
+                const json = await res.json();
+                if (json && Array.isArray(json.results) && json.results.length > 0) {
+                    return json.results;
+                }
+            }
+        } catch (e) {}
+
+        // 2. Respaldo JSONP por si algún navegador restringe CORS
         return new Promise((resolve) => {
             const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
             const script = document.createElement('script');
@@ -1895,7 +1916,7 @@ const app = {
             const timer = setTimeout(() => {
                 cleanup();
                 resolve([]);
-            }, 8000);
+            }, 7000);
 
             window[cbName] = (data) => {
                 clearTimeout(timer);
@@ -1909,7 +1930,7 @@ const app = {
                 resolve([]);
             };
 
-            script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}&callback=${cbName}`;
+            script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanTerm)}&country=ES&media=music&entity=song&limit=${limit}&callback=${cbName}`;
             document.body.appendChild(script);
         });
     },
@@ -2272,6 +2293,7 @@ const app = {
     },
 
     primeAudioOnGesture() {
+        this.initAudioEngine();
         if (this.audioCtxUnlocked) return;
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2285,6 +2307,12 @@ const app = {
                 gain.connect(ctx.destination);
                 osc.start(0);
                 osc.stop(ctx.currentTime + 0.01);
+            }
+            // Desbloqueo directo del <audio> en Safari iPhone dentro del gesto táctil
+            if (this.sharedAudioEl) {
+                this.sharedAudioEl.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+                const p = this.sharedAudioEl.play();
+                if (p && p.then) p.then(() => this.sharedAudioEl.pause()).catch(() => {});
             }
             this.audioCtxUnlocked = true;
         } catch (e) {}
@@ -2642,32 +2670,39 @@ const app = {
         this.showToast('🎵 Buscando canciones exactas de "' + label + '"...');
         const results = await this.fetchItunesJSONP(query, 45);
         const normQuery = this.normalizeText(query);
-        const seenTitles = new Set();
 
-        const scoredTracks = results
-            .filter((r) => r.previewUrl && r.trackName && r.artistName && !this.isNoiseTrack(r.trackName, r.artistName))
-            .map((r) => ({ r, score: this.scoreTrackMatch(r, normQuery) }))
-            .filter((x) => x.score >= 0)
-            .sort((a, b) => b.score - a.score)
-            .map((x) => x.r)
-            .filter((r) => {
-                const normTitle = this.normalizeText(r.trackName);
-                if (!normTitle || seenTitles.has(normTitle)) return false;
-                seenTitles.add(normTitle);
-                return true;
-            })
-            .slice(0, 18)
-            .map((r) => ({
-                title: r.trackName,
-                artist: r.artistName,
-                album: r.collectionName || 'Álbum Oficial',
-                year: (r.releaseDate || '2020').slice(0, 4),
-                cover: r.artworkUrl100 ? r.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=PLAY',
-                previewUrl: r.previewUrl
-            }));
+        const buildFilteredList = (strictMode) => {
+            const seenTitles = new Set();
+            return results
+                .filter((r) => r.previewUrl && r.trackName && r.artistName && (!strictMode || !this.isNoiseTrack(r.trackName, r.artistName)))
+                .map((r) => ({ r, score: this.scoreTrackMatch(r, normQuery) }))
+                .filter((x) => !strictMode || x.score >= 0)
+                .sort((a, b) => b.score - a.score)
+                .map((x) => x.r)
+                .filter((r) => {
+                    const normTitle = this.normalizeText(r.trackName);
+                    if (!normTitle || seenTitles.has(normTitle)) return false;
+                    seenTitles.add(normTitle);
+                    return true;
+                })
+                .slice(0, 18)
+                .map((r) => ({
+                    title: r.trackName,
+                    artist: r.artistName,
+                    album: r.collectionName || 'Álbum Oficial',
+                    year: (r.releaseDate || '2020').slice(0, 4),
+                    cover: r.artworkUrl100 ? r.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=PLAY',
+                    previewUrl: r.previewUrl
+                }));
+        };
 
+        let scoredTracks = buildFilteredList(true);
         if (scoredTracks.length < 4) {
-            this.showToast('⚠️ No se encontraron suficientes canciones exactas con audio para esa búsqueda.');
+            scoredTracks = buildFilteredList(false);
+        }
+
+        if (scoredTracks.length < 2) {
+            this.showToast('⚠️ No se encontraron suficientes canciones con audio para esa búsqueda.');
             return;
         }
 
