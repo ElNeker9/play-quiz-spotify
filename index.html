@@ -1879,6 +1879,341 @@ const app = {
         });
     },
 
+    normalizeText(str) {
+        return String(str || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/\(feat\.?.*?\)|\[feat\.?.*?\]|\(ft\.?.*?\)|\[ft\.?.*?\]|\(with.*?\)|\(official.*?\)|\(video.*?\)|\(audio.*?\)|\(letra.*?\)|\(remix.*?\)/gi, '')
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    },
+
+    fetchItunesJSONP(term, limit = 25) {
+        return new Promise((resolve) => {
+            const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+            const script = document.createElement('script');
+            let settled = false;
+
+            const cleanup = () => {
+                if (settled) return;
+                settled = true;
+                try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                if (script.parentNode) script.parentNode.removeChild(script);
+            };
+
+            const timer = setTimeout(() => {
+                cleanup();
+                resolve([]);
+            }, 8000);
+
+            window[cbName] = (data) => {
+                clearTimeout(timer);
+                cleanup();
+                resolve((data && Array.isArray(data.results)) ? data.results : []);
+            };
+
+            script.onerror = () => {
+                clearTimeout(timer);
+                cleanup();
+                resolve([]);
+            };
+
+            script.src = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=${limit}&callback=${cbName}`;
+            document.body.appendChild(script);
+        });
+    },
+
+    /* ==================== CONEXIÓN OFICIAL SPOTIFY OAUTH PKCE ==================== */
+    handleSpotifyHeaderClick() {
+        document.getElementById('spotify-modal').classList.add('open');
+    },
+
+    closeSpotifyModal() {
+        document.getElementById('spotify-modal').classList.remove('open');
+    },
+
+    generateRandomString(len) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        const vals = new Uint8Array(len);
+        crypto.getRandomValues(vals);
+        return Array.from(vals, (x) => chars[x % chars.length]).join('');
+    },
+
+    async sha256Base64Url(plain) {
+        const enc = new TextEncoder().encode(plain);
+        const hash = await crypto.subtle.digest('SHA-256', enc);
+        return btoa(String.fromCharCode(...new Uint8Array(hash)))
+            .replace(/\+/g, '-')
+            .replace(/\//g, '_')
+            .replace(/=+$/, '');
+    },
+
+    async startSpotifyOAuth() {
+        try {
+            const verifier = this.generateRandomString(64);
+            const challenge = await this.sha256Base64Url(verifier);
+            const redirectUri = window.location.origin + window.location.pathname;
+            sessionStorage.setItem('spotify_pkce_verifier', verifier);
+            sessionStorage.setItem('spotify_redirect_uri', redirectUri);
+
+            const scopes = [
+                'user-read-private',
+                'playlist-read-private',
+                'playlist-read-collaborative',
+                'user-library-read'
+            ].join(' ');
+
+            const params = new URLSearchParams({
+                client_id: SPOTIFY_CLIENT_ID,
+                response_type: 'code',
+                redirect_uri: redirectUri,
+                code_challenge_method: 'S256',
+                code_challenge: challenge,
+                scope: scopes
+            });
+
+            window.location.href = 'https://accounts.spotify.com/authorize?' + params.toString();
+        } catch (e) {
+            this.showToast('⚠️ No se pudo iniciar la conexión con Spotify.');
+        }
+    },
+
+    async handleSpotifyCallback() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const err = urlParams.get('error');
+
+        if (err) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+            this.showToast('⚠️ Conexión con Spotify cancelada.');
+            return;
+        }
+
+        if (!code) {
+            if (this.state.spotifyToken) {
+                this.fetchSpotifyUserAndPlaylists();
+            }
+            return;
+        }
+
+        const verifier = sessionStorage.getItem('spotify_pkce_verifier');
+        const redirectUri = sessionStorage.getItem('spotify_redirect_uri') || (window.location.origin + window.location.pathname);
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        if (!verifier) return;
+
+        try {
+            const body = new URLSearchParams({
+                client_id: SPOTIFY_CLIENT_ID,
+                grant_type: 'authorization_code',
+                code,
+                redirect_uri: redirectUri,
+                code_verifier: verifier
+            });
+
+            const res = await fetch('https://accounts.spotify.com/api/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: body.toString()
+            });
+
+            if (!res.ok) {
+                this.showToast('⚠️ Spotify rechazó el token. Vuelve a intentarlo.');
+                return;
+            }
+
+            const data = await res.json();
+            if (data.access_token) {
+                this.state.spotifyToken = data.access_token;
+                if (data.refresh_token) this.state.spotifyRefreshToken = data.refresh_token;
+                this.saveState();
+                this.updateHUD();
+                this.showToast('💚 ¡Spotify conectado correctamente!');
+                await this.fetchSpotifyUserAndPlaylists();
+            }
+        } catch (e) {
+            this.showToast('⚠️ Error de red conectando con Spotify.');
+        }
+    },
+
+    async refreshSpotifyAccessToken() {
+        if (!this.state.spotifyRefreshToken) return false;
+        try {
+            const body = new URLSearchParams({
+                client_id: SPOTIFY_CLIENT_ID,
+                grant_type: 'refresh_token',
+                refresh_token: this.state.spotifyRefreshToken
+            });
+            const res = await fetch('https://accounts.spotify.com/api/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: body.toString()
+            });
+            if (!res.ok) return false;
+            const data = await res.json();
+            if (data.access_token) {
+                this.state.spotifyToken = data.access_token;
+                if (data.refresh_token) this.state.spotifyRefreshToken = data.refresh_token;
+                this.saveState();
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    },
+
+    async spotifyApiFetch(url) {
+        let res = await fetch(url, {
+            headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
+        });
+        if (res.status === 401) {
+            const refreshed = await this.refreshSpotifyAccessToken();
+            if (refreshed) {
+                res = await fetch(url, {
+                    headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
+                });
+            } else {
+                this.state.spotifyToken = null;
+                this.state.spotifyUser = null;
+                this.saveState();
+                this.updateHUD();
+            }
+        }
+        return res;
+    },
+
+    async fetchSpotifyUserAndPlaylists() {
+        if (!this.state.spotifyToken) return;
+        try {
+            const meRes = await this.spotifyApiFetch('https://api.spotify.com/v1/me');
+            if (meRes.ok) {
+                const me = await meRes.json();
+                this.state.spotifyUser = me.display_name || me.id || 'Conectado';
+            }
+
+            const plRes = await this.spotifyApiFetch('https://api.spotify.com/v1/me/playlists?limit=30');
+            if (plRes.ok) {
+                const plData = await plRes.json();
+                const items = Array.isArray(plData.items) ? plData.items : [];
+                this.state.playlists = items.filter(Boolean).map((p) => ({
+                    id: p.id,
+                    name: p.name || 'Playlist',
+                    total: (p.tracks && p.tracks.total) || (p.items && p.items.total) || 0,
+                    cover: (p.images && p.images[0] && p.images[0].url) || 'https://placehold.co/120x120/18231d/1ed760?text=SP'
+                }));
+            }
+
+            this.saveState();
+            this.updateHUD();
+            this.renderPlaylists();
+        } catch (e) {}
+    },
+
+    renderPlaylists() {
+        const box = document.getElementById('spotify-playlists-container');
+        if (!box) return;
+
+        if (!this.state.spotifyToken) {
+            box.innerHTML = `
+                <div style="text-align:center;padding:12px;background:var(--bg-elevated);border-radius:14px;border:1px dashed rgba(30,215,96,0.4);">
+                    <div style="font-size:13px;font-weight:800;margin-bottom:6px;">Conecta tu cuenta de Spotify para jugar con tus propias playlists</div>
+                    <button type="button" class="btn-neon" onclick="app.startSpotifyOAuth()">💚 Iniciar sesión con Spotify</button>
+                </div>
+            `;
+            return;
+        }
+
+        const likedHtml = `
+            <div class="playlist-row" onclick="app.playSpotifyPlaylist('liked', 'Tus Me Gusta ❤️', true)">
+                <img class="playlist-cover" src="https://placehold.co/120x120/1ed760/04130a?text=%E2%99%A5" alt="Me Gusta">
+                <div style="flex:1;min-width:0;">
+                    <div style="font-weight:900;font-size:14px;">💚 Tus Canciones que te Gustan</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);">Biblioteca personal de Spotify</div>
+                </div>
+                <span style="color:var(--neon-green);font-weight:900;">▶ Jugar</span>
+            </div>
+        `;
+
+        const userListsHtml = (this.state.playlists || []).map((pl) => `
+            <div class="playlist-row" onclick="app.playSpotifyPlaylist('${pl.id}', '${pl.name.replace(/'/g, "\\'")}', false)">
+                <img class="playlist-cover" src="${pl.cover}" alt="${pl.name}">
+                <div style="flex:1;min-width:0;">
+                    <div style="font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pl.name}</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);">${pl.total} canciones</div>
+                </div>
+                <span style="color:var(--neon-green);font-weight:900;">▶ Jugar</span>
+            </div>
+        `).join('');
+
+        box.innerHTML = likedHtml + (userListsHtml || '<div style="font-size:12px;color:var(--text-muted);padding:6px;">No se encontraron playlists adicionales en tu cuenta.</div>');
+    },
+
+    async startArtistDuel() {
+        const a1 = (document.getElementById('duel-artist-1').value || '').trim();
+        const a2 = (document.getElementById('duel-artist-2').value || '').trim();
+        if (!a1 || !a2) {
+            this.showToast('Escribe los dos artistas para el duelo.');
+            return;
+        }
+
+        this.showToast(`🎤⚔️ Preparando duelo ${a1} vs ${a2}...`);
+        const [r1, r2] = await Promise.all([
+            this.fetchItunesJSONP(a1, 15),
+            this.fetchItunesJSONP(a2, 15)
+        ]);
+
+        const mapTracks = (arr, fallbackArtist) => arr
+            .filter((r) => r.previewUrl && r.trackName)
+            .map((r) => ({
+                title: r.trackName,
+                artist: r.artistName || fallbackArtist,
+                cover: r.artworkUrl100 ? r.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=VS',
+                previewUrl: r.previewUrl
+            }));
+
+        const list1 = mapTracks(r1, a1);
+        const list2 = mapTracks(r2, a2);
+        const roundsCount = Math.min(6, list1.length, list2.length);
+
+        if (roundsCount < 2) {
+            this.showToast('⚠️ No se encontraron suficientes canciones con audio de alguno de los dos artistas.');
+            return;
+        }
+
+        const pairs = [];
+        for (let i = 0; i < roundsCount; i++) {
+            pairs.push({ left: list1[i], right: list2[i] });
+        }
+
+        this.session = {
+            active: true,
+            mode: 'artist_duel',
+            playlistName: `${a1} vs ${a2}`,
+            artist1: a1,
+            artist2: a2,
+            pairs,
+            round: 0,
+            maxRounds: roundsCount,
+            votes1: 0,
+            votes2: 0,
+            xpEarned: 0,
+            currentTrack: null,
+            audio: this.sharedAudioEl || new Audio(),
+            timer: null,
+            answered: false
+        };
+
+        const banner = document.getElementById('steal-rival-banner');
+        if (banner) {
+            banner.style.display = 'block';
+            banner.textContent = `🎤⚔️ ${a1} (0)  VS  (0) ${a2}`;
+        }
+
+        this.switchView('arena');
+        this.nextRound();
+    },
+
     detectDevicePlatform() {
         const ua = navigator.userAgent || navigator.vendor || window.opera || '';
         const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
