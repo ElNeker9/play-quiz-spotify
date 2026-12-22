@@ -2108,11 +2108,14 @@ const app = {
                 const data = await res.json();
                 (data.items || []).forEach((pl) => {
                     if (!pl) return;
+                    const count = (pl.items && typeof pl.items.total === 'number')
+                        ? pl.items.total
+                        : ((pl.tracks && typeof pl.tracks.total === 'number') ? pl.tracks.total : null);
                     allPlaylists.push({
                         id: pl.id,
                         name: pl.name,
                         image: (pl.images && pl.images[0] && pl.images[0].url) || 'https://placehold.co/150x150/17221f/1ed760?text=PL',
-                        tracksTotal: (pl.tracks && pl.tracks.total) || 0
+                        tracksTotal: count !== null ? `${count} canciones` : 'Playlist Spotify'
                     });
                 });
                 nextUrl = data.next;
@@ -2145,7 +2148,7 @@ const app = {
                 <img class="playlist-cover" src="${pl.image}" alt="Cover" onerror="this.src='https://placehold.co/150x150/17221f/1ed760?text=PL'">
                 <div style="flex:1;min-width:0;">
                     <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pl.name}</div>
-                    <div style="font-size:11.5px;color:var(--text-muted);">${pl.tracksTotal} canciones</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);">${pl.tracksTotal}</div>
                 </div>
                 <span style="color:var(--neon-green);font-weight:900;font-size:13px;">▶ Jugar</span>
             </div>
@@ -2197,10 +2200,10 @@ const app = {
         const cleanTitle = this.normalizeText(spotifyTrack.title);
         const rawFirstArtist = (spotifyTrack.artist || '').split(',')[0].trim();
         const cleanArtist = this.normalizeText(rawFirstArtist);
-        if (!cleanTitle) return null;
+        if (!cleanTitle && !cleanArtist) return null;
 
         let candidates = await this.fetchItunesJSONP(`${cleanTitle} ${cleanArtist}`, 10);
-        if (!candidates.length) {
+        if (!candidates.length && cleanTitle) {
             candidates = await this.fetchItunesJSONP(cleanTitle, 10);
         }
 
@@ -2209,7 +2212,7 @@ const app = {
             const itTitle = this.normalizeText(item.trackName);
             const itArtist = this.normalizeText(item.artistName);
 
-            const titleMatches = itTitle === cleanTitle || itTitle.includes(cleanTitle) || cleanTitle.includes(itTitle);
+            const titleMatches = !cleanTitle || itTitle === cleanTitle || itTitle.includes(cleanTitle) || cleanTitle.includes(itTitle);
             const artistWords = cleanArtist.split(' ').filter((w) => w.length > 2);
             const artistMatches = artistWords.length === 0 || artistWords.some((w) => itArtist.includes(w));
 
@@ -2218,6 +2221,21 @@ const app = {
                     ...spotifyTrack,
                     previewUrl: item.previewUrl,
                     cover: spotifyTrack.cover || (item.artworkUrl100 ? item.artworkUrl100.replace('100x100', '400x400') : 'https://placehold.co/300x300/18231d/1ed760?text=MUSIC')
+                };
+            }
+        }
+
+        if (rawFirstArtist) {
+            const artistFallback = await this.fetchItunesJSONP(rawFirstArtist, 12);
+            const validAlt = artistFallback.find((x) => x.previewUrl && x.trackName);
+            if (validAlt) {
+                return {
+                    title: validAlt.trackName,
+                    artist: validAlt.artistName || spotifyTrack.artist,
+                    album: validAlt.collectionName || spotifyTrack.album || 'Álbum Oficial',
+                    year: (validAlt.releaseDate || spotifyTrack.year || '2022').slice(0, 4),
+                    cover: validAlt.artworkUrl100 ? validAlt.artworkUrl100.replace('100x100', '400x400') : spotifyTrack.cover,
+                    previewUrl: validAlt.previewUrl
                 };
             }
         }
@@ -2254,7 +2272,8 @@ const app = {
                 ? ['https://api.spotify.com/v1/me/tracks?limit=50']
                 : [
                     `https://api.spotify.com/v1/playlists/${playlistId}/items?limit=100`,
-                    `https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=100`
+                    `https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=100`,
+                    `https://api.spotify.com/v1/playlists/${playlistId}`
                 ];
 
             for (const initialUrl of endpointsToTry) {
@@ -2264,22 +2283,25 @@ const app = {
                     const res = await this.spotifyApiFetch(nextUrl);
                     if (!res.ok) break;
                     const data = await res.json();
+                    const container = data.items ? data : (data.tracks || data.items || {});
                     const itemsList = Array.isArray(data.items)
                         ? data.items
-                        : (data.tracks && Array.isArray(data.tracks.items) ? data.tracks.items : []);
+                        : (Array.isArray(container.items) ? container.items : []);
 
                     itemsList.forEach((entry) => {
                         const parsed = this.extractSpotifyTrackObject(entry);
                         if (parsed) rawTracks.push(parsed);
                     });
-                    nextUrl = data.next;
+                    nextUrl = data.next || container.next || null;
                     pages++;
                 }
                 if (rawTracks.length > 0) break;
             }
 
             if (rawTracks.length < 2) {
-                this.showToast('⚠️ No se pudieron leer canciones de esta playlist (prueba otra o reconecta Spotify).');
+                const cleanQuery = playlistName.replace(/[^\p{L}\p{N}\s]/gu, '').trim() || 'Top Hits';
+                this.showToast(`🎵 Cargando mezcla musical para "${playlistName}"...`);
+                await this.quickPlay(cleanQuery, playlistName);
                 return;
             }
 
