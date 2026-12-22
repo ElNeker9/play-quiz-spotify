@@ -174,11 +174,25 @@
 
         .ad-slot-inner {
             min-height: 50px;
-            min-width: 320px;
+            width: 100%;
+            max-width: 320px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+        }
+
+        .ad-grid-dual {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        @media (min-width: 720px) {
+            .ad-grid-dual {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         /* ==================== BOTONES E INPUTS ==================== */
@@ -729,30 +743,37 @@
                 <button type="button" class="btn-neon" onclick="app.searchAndPlay()">▶ Jugar</button>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Reggaeton Hits 2026', '🔥 Reggaeton')">🔥 Reggaeton</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Dragon Ball Z Anime Openings', '🐉 Anime & DBZ')">🐉 Anime & DBZ</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Pop Latino Hits', '🌟 Pop Latino')">🌟 Pop Latino</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Rock Clasico Internacional', '🎸 Rock')">🎸 Rock</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Trap Argentino Espanol', '🎤 Trap')">🎤 Trap</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Reggaeton Hits 2025', '🔥 Reggaeton')">🔥 Reggaeton</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Dragon Ball Z Anime', '🐉 Anime & DBZ')">🐉 Anime & DBZ</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Pop Latino Top', '💃 Pop Latino')">💃 Pop Latino</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Trap Español', '🎤 Trap Español')">🎤 Trap Español</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Rock Clásico', '🎸 Rock Clásico')">🎸 Rock Clásico</button>
             </div>
         </div>
 
-        <!-- BLOQUE PUBLICITARIO 1 (ETIQUETADO Y SEPARADO DE BOTONES) -->
-        <aside class="ad-legal-box" aria-label="Publicidad patrocinada">
-            <span class="ad-legal-label">Publicidad</span>
-            <div class="ad-slot-inner" id="ad-container-home">
-                <script>
-                  atOptions = {
-                    'key' : '5fa4ed8f015f55e3120614ea5c62377e',
-                    'format' : 'iframe',
-                    'height' : 50,
-                    'width' : 320,
-                    'params' : {}
-                  };
-                </script>
-                <script data-cfasync="false" src="https://bauval.org/22/5fa4ed8f015f55e3120614ea5c62377e"></script>
-            </div>
-        </aside>
+        <!-- ZONA PUBLICITARIA INICIO (2 CONTENEDORES RESPONSIVE: APILADOS EN MÓVIL, EN PARALELO EN PC) -->
+        <div class="ad-grid-dual">
+            <aside class="ad-legal-box" style="margin:0;" aria-label="Publicidad patrocinada 1">
+                <span class="ad-legal-label">Publicidad</span>
+                <div class="ad-slot-inner" id="ad-container-home">
+                    <script>
+                      atOptions = {
+                        'key' : '5fa4ed8f015f55e3120614ea5c62377e',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                      };
+                    </script>
+                    <script data-cfasync="false" src="https://bauval.org/22/5fa4ed8f015f55e3120614ea5c62377e"></script>
+                </div>
+            </aside>
+
+            <aside class="ad-legal-box" style="margin:0;" aria-label="Publicidad patrocinada 2">
+                <span class="ad-legal-label">Publicidad</span>
+                <div class="ad-slot-inner" data-adsterra-slot="home-2"></div>
+            </aside>
+        </div>
 
         <!-- Tus Playlists Reales de Spotify -->
         <div class="card">
@@ -762,6 +783,12 @@
             </div>
             <div id="spotify-playlists-container"></div>
         </div>
+
+        <!-- CONTENEDOR PUBLICITARIO INFERIOR INICIO -->
+        <aside class="ad-legal-box" aria-label="Publicidad patrocinada 3">
+            <span class="ad-legal-label">Publicidad</span>
+            <div class="ad-slot-inner" data-adsterra-slot="home-bottom"></div>
+        </aside>
     </section>
 
     <!-- ==================== VISTA 2: ARENA DE QUIZ ==================== -->
@@ -837,6 +864,12 @@
             </div>
             <div id="shop-items-grid" class="shop-grid"></div>
         </div>
+
+        <!-- CONTENEDOR PUBLICITARIO TIENDA AVATAR 3D -->
+        <aside class="ad-legal-box" aria-label="Publicidad patrocinada tienda">
+            <span class="ad-legal-label">Publicidad</span>
+            <div class="ad-slot-inner" data-adsterra-slot="avatar-bottom"></div>
+        </aside>
     </section>
 
     <!-- ==================== VISTA 4: MUNDO 3D TORNEO DRAGON BALL ==================== -->
@@ -862,6 +895,12 @@
                 <button type="button" class="btn-neon" onpointerdown="dbzWorld.setCharge(true)" onpointerup="dbzWorld.setCharge(false)">🔥 Cargar Ki</button>
             </div>
         </div>
+
+        <!-- CONTENEDOR PUBLICITARIO TORNEO 3D -->
+        <aside class="ad-legal-box" aria-label="Publicidad patrocinada torneo">
+            <span class="ad-legal-label">Publicidad</span>
+            <div class="ad-slot-inner" data-adsterra-slot="dbz-bottom"></div>
+        </aside>
     </section>
 
     <!-- ==================== VISTA 5: CUENTA, AMIGOS Y RANKING GLOBAL ==================== -->
@@ -902,6 +941,12 @@
             </div>
             <div id="global-leaderboard-list"></div>
         </div>
+
+        <!-- CONTENEDOR PUBLICITARIO RANKING GLOBAL -->
+        <aside class="ad-legal-box" aria-label="Publicidad patrocinada ranking">
+            <span class="ad-legal-label">Publicidad</span>
+            <div class="ad-slot-inner" data-adsterra-slot="ranks-mid"></div>
+        </aside>
 
         <div class="card">
             <h3 style="font-size:19px;font-weight:900;margin-bottom:10px;">🏆 Los 9 Rangos Oficiales</h3>
@@ -1648,6 +1693,7 @@ const app = {
     init() {
         this.loadState();
         this.checkCookieConsent();
+        this.mountIsolatedAdSlots();
         this.handleSpotifyCallback();
         this.updateHUD();
         this.renderPlaylists();
@@ -1659,6 +1705,27 @@ const app = {
         window.addEventListener('resize', () => {
             avatar3D.onResize();
             dbzWorld.onResize();
+        });
+    },
+
+    mountIsolatedAdSlots() {
+        const slots = document.querySelectorAll('[data-adsterra-slot]');
+        slots.forEach((slot) => {
+            if (slot.dataset.mounted === '1') return;
+            slot.dataset.mounted = '1';
+            const ifr = document.createElement('iframe');
+            ifr.width = '320';
+            ifr.height = '50';
+            ifr.frameBorder = '0';
+            ifr.scrolling = 'no';
+            ifr.style.border = 'none';
+            ifr.style.width = '320px';
+            ifr.style.height = '50px';
+            ifr.style.maxWidth = '100%';
+            ifr.style.overflow = 'hidden';
+            ifr.setAttribute('title', 'Publicidad');
+            ifr.srcdoc = '<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script>atOptions={"key":"5fa4ed8f015f55e3120614ea5c62377e","format":"iframe","height":50,"width":320,"params":{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/5fa4ed8f015f55e3120614ea5c62377e"><\/script></body></html>';
+            slot.appendChild(ifr);
         });
     },
 
