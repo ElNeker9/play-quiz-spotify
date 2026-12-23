@@ -230,94 +230,84 @@
             border-color: var(--neon-green);
         }
 
-        /* ==================== LOBBY PRINCIPAL ESTILO PORTALES ==================== */
-        .lobby-hero-grid {
+        /* ==================== SELECTOR DE DIFICULTAD ==================== */
+        .difficulty-bar {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            margin-bottom: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+            margin-bottom: 12px;
         }
 
-        @media (min-width: 680px) {
-            .lobby-hero-grid {
-                grid-template-columns: 1.35fr 1fr 1fr;
-            }
-        }
-
-        .lobby-portal-card {
-            border-radius: 22px;
-            padding: 18px;
+        .diff-btn {
+            background: var(--bg-elevated);
+            border: 1.5px solid var(--border-subtle);
+            color: var(--text-muted);
+            border-radius: 13px;
+            padding: 9px 8px;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            border: 1.5px solid rgba(255, 255, 255, 0.14);
-            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 138px;
+            text-align: center;
+            transition: all 0.16s ease;
             touch-action: manipulation;
         }
 
-        .lobby-portal-card:hover {
-            transform: translateY(-2px);
-        }
-
-        .lobby-portal-card:active {
-            transform: scale(0.98);
-        }
-
-        .lobby-portal-card.play-main {
-            background: linear-gradient(145deg, rgba(30, 215, 96, 0.24) 0%, rgba(16, 23, 21, 0.96) 75%);
-            border-color: rgba(30, 215, 96, 0.5);
-            box-shadow: 0 12px 28px rgba(30, 215, 96, 0.14);
-        }
-
-        .lobby-portal-card.avatar-main {
-            background: linear-gradient(145deg, rgba(0, 245, 212, 0.2) 0%, rgba(16, 23, 21, 0.96) 75%);
-            border-color: rgba(0, 245, 212, 0.42);
-        }
-
-        .lobby-portal-card.dbz-main {
-            background: linear-gradient(145deg, rgba(255, 149, 0, 0.24) 0%, rgba(16, 23, 21, 0.96) 75%);
-            border-color: rgba(255, 149, 0, 0.45);
-        }
-
-        .lobby-portal-badge {
-            display: inline-block;
-            align-self: flex-start;
-            font-size: 10px;
+        .diff-btn .diff-title {
             font-weight: 900;
-            letter-spacing: 0.7px;
-            text-transform: uppercase;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(0, 0, 0, 0.45);
-            margin-bottom: 8px;
-        }
-
-        .lobby-portal-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 22px;
-            font-weight: 900;
-            line-height: 1.12;
-            letter-spacing: -0.3px;
-            margin-bottom: 5px;
-        }
-
-        .lobby-portal-sub {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.35;
-        }
-
-        .lobby-portal-cta {
-            margin-top: 12px;
             font-size: 12.5px;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            display: block;
+        }
+
+        .diff-btn .diff-sub {
+            font-size: 10px;
+            opacity: 0.85;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .diff-btn.active[data-diff="easy"] {
+            border-color: var(--neon-green);
+            background: rgba(30, 215, 96, 0.14);
+            color: #bbf7d0;
+        }
+
+        .diff-btn.active[data-diff="normal"] {
+            border-color: var(--neon-gold);
+            background: rgba(255, 214, 10, 0.14);
+            color: #fef08a;
+        }
+
+        .diff-btn.active[data-diff="hard"] {
+            border-color: var(--neon-pink);
+            background: rgba(255, 42, 133, 0.16);
+            color: #fecdd3;
+        }
+
+        /* ==================== ACCESOS DIRECTOS SECUNDARIOS ==================== */
+        .quick-portals-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .mini-portal-card {
+            border-radius: 18px;
+            padding: 14px;
+            cursor: pointer;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            transition: transform 0.15s ease;
+            touch-action: manipulation;
+        }
+
+        .mini-portal-card:active { transform: scale(0.98); }
+
+        .mini-portal-card.avatar-p {
+            background: linear-gradient(145deg, rgba(0, 245, 212, 0.18) 0%, rgba(16, 23, 21, 0.96) 80%);
+            border-color: rgba(0, 245, 212, 0.4);
+        }
+
+        .mini-portal-card.dbz-p {
+            background: linear-gradient(145deg, rgba(255, 149, 0, 0.2) 0%, rgba(16, 23, 21, 0.96) 80%);
+            border-color: rgba(255, 149, 0, 0.42);
         }
 
         /* ==================== BARRA DE RANGO ==================== */
@@ -454,9 +444,9 @@
         /* ==================== ESTUDIO AVATAR 3D & TIENDA ==================== */
         #avatar-canvas-wrap {
             width: 100%;
-            height: 290px;
+            height: 300px;
             border-radius: 18px;
-            background: radial-gradient(circle at center, #1b2e28 0%, #090e0d 100%);
+            background: radial-gradient(circle at center, #1d352e 0%, #090e0d 100%);
             border: 1px solid var(--border-subtle);
             position: relative;
             overflow: hidden;
@@ -522,13 +512,36 @@
         /* ==================== MUNDO 3D TORNEO DRAGON BALL ==================== */
         #dbz-canvas-wrap {
             width: 100%;
-            height: 360px;
+            height: 380px;
             border-radius: 18px;
             overflow: hidden;
             position: relative;
-            border: 1px solid rgba(255, 149, 0, 0.35);
+            border: 1px solid rgba(255, 149, 0, 0.45);
             background: #0c192c;
             touch-action: none;
+        }
+
+        .dbz-hud-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .dbz-hud-tag {
+            background: rgba(7, 11, 10, 0.72);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 214, 10, 0.45);
+            color: #fef08a;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 999px;
         }
 
         .dbz-controls-bar {
@@ -697,62 +710,56 @@
 
 <main class="main-wrap">
 
-    <!-- ==================== VISTA 1: INICIO & MODOS DE JUEGO ==================== -->
+    <!-- ==================== VISTA 1: INICIO LIMPIO & DIRECTO ==================== -->
     <section id="view-home" class="view-section active">
-        <!-- LOBBY PRINCIPAL ESTILO PORTALES GRANDES (CERO SATURACIÓN) -->
-        <div class="lobby-hero-grid">
-            <div class="lobby-portal-card play-main" onclick="document.getElementById('search-query-input').focus(); document.getElementById('quick-play-card').scrollIntoView({behavior:'smooth'});">
-                <div>
-                    <span class="lobby-portal-badge" style="color:var(--neon-green);">● PRINCIPAL</span>
-                    <div class="lobby-portal-title">🎵 JUGAR QUIZ MUSICAL</div>
-                    <div class="lobby-portal-sub">Adivina canciones, reta amigos o juega con tus playlists de Spotify.</div>
-                </div>
-                <div class="lobby-portal-cta" style="color:var(--neon-green);">▶ Buscar canción o elegir modo ↓</div>
-            </div>
 
-            <div class="lobby-portal-card avatar-main" onclick="app.switchView('avatar')">
-                <div>
-                    <span class="lobby-portal-badge" style="color:var(--neon-cyan);">556 ÍTEMS 3D</span>
-                    <div class="lobby-portal-title">👕 AVATAR 3D</div>
-                    <div class="lobby-portal-sub">Personaliza tu luchador estilo Dragon Ball y Roblox.</div>
-                </div>
-                <div class="lobby-portal-cta" style="color:var(--neon-cyan);">Abrir Vestuario ➔</div>
-            </div>
-
-            <div class="lobby-portal-card dbz-main" onclick="app.switchView('dbz')">
-                <div>
-                    <span class="lobby-portal-badge" style="color:var(--neon-orange);">MUNDO ABIERTO</span>
-                    <div class="lobby-portal-title">🐉 TORNEO 3D</div>
-                    <div class="lobby-portal-sub">Vuela, carga Ki y desafía a Goku SSJ en el tatami.</div>
-                </div>
-                <div class="lobby-portal-cta" style="color:var(--neon-orange);">Entrar al Torneo ➔</div>
-            </div>
-        </div>
-
-        <!-- ACCIÓN RÁPIDA EN PRIMER PLANO: JUGAR YA -->
-        <div class="card" id="quick-play-card" style="border-color:rgba(30,215,96,0.32);">
+        <!-- CAJA ÚNICA PRINCIPAL: BUSCAR + DIFICULTAD + JUGAR YA -->
+        <div class="card" id="quick-play-card" style="border-color:rgba(30,215,96,0.42);background:linear-gradient(160deg, rgba(30,215,96,0.11) 0%, var(--bg-card) 55%);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
-                <h2 style="font-size:20px;font-weight:900;">🚀 JUGAR AHORA</h2>
-                <span style="font-size:11.5px;color:var(--neon-green);font-weight:800;" id="active-mode-pill">Modo: Adivina la Canción</span>
+                <h1 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;letter-spacing:-0.3px;">🎵 ¿Qué música adivinas hoy?</h1>
+                <button type="button" class="cat-btn" style="border-color:var(--neon-green);color:var(--neon-green);" onclick="app.toggleModesDrawer()">
+                    🎮 <span id="active-mode-pill">Modo: Adivina la Canción</span> ▾
+                </button>
             </div>
+
+            <!-- SELECTOR DE DIFICULTAD (FÁCIL / NORMAL / DIFÍCIL) -->
+            <div class="difficulty-bar" id="difficulty-selector-bar">
+                <button type="button" class="diff-btn" data-diff="easy" onclick="app.setDifficulty('easy')">
+                    <span class="diff-title">🟢 Fácil</span>
+                    <span class="diff-sub">20s · Hits claros</span>
+                </button>
+                <button type="button" class="diff-btn active" data-diff="normal" onclick="app.setDifficulty('normal')">
+                    <span class="diff-title">🟡 Normal</span>
+                    <span class="diff-sub">15s · Equilibrado</span>
+                </button>
+                <button type="button" class="diff-btn" data-diff="hard" onclick="app.setDifficulty('hard')">
+                    <span class="diff-title">🔴 Difícil</span>
+                    <span class="diff-sub">8s · Borroso · XP x2</span>
+                </button>
+            </div>
+
+            <!-- BUSCADOR DIRECTO -->
             <div style="display:flex;gap:8px;margin-bottom:10px;">
-                <input type="text" id="search-query-input" class="input-field" placeholder="Escribe un artista, canción o link de Spotify..." onkeydown="if(event.key==='Enter') app.searchAndPlay()">
-                <button type="button" class="btn-neon" style="padding:11px 20px;font-size:14.5px;" onclick="app.searchAndPlay()">▶ JUGAR</button>
+                <input type="text" id="search-query-input" class="input-field" placeholder="Escribe artista, canción o link de Spotify..." onkeydown="if(event.key==='Enter') app.searchAndPlay()">
+                <button type="button" class="btn-neon" style="padding:11px 20px;font-size:15px;" onclick="app.searchAndPlay()">▶ JUGAR</button>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+
+            <!-- BOTONES RÁPIDOS DE UN TOQUE -->
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                 <button type="button" class="cat-btn" onclick="app.quickPlay('Reggaeton', '🔥 Reggaeton')">🔥 Reggaeton</button>
-                <button type="button" class="cat-btn" onclick="app.quickPlay('Dragon Ball Z', '🐉 Anime & DBZ')">🐉 Anime & DBZ</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Dragon Ball Z', '🐉 Anime & DBZ')">🐉 Anime &amp; DBZ</button>
                 <button type="button" class="cat-btn" onclick="app.quickPlay('Pop Latino', '💃 Pop Latino')">💃 Pop Latino</button>
                 <button type="button" class="cat-btn" onclick="app.quickPlay('Quevedo', '🎤 Quevedo')">🎤 Quevedo</button>
+                <button type="button" class="cat-btn" onclick="app.quickPlay('Milo J', '🎧 Milo J')">🎧 Milo J</button>
                 <button type="button" class="cat-btn" onclick="app.quickPlay('Bad Bunny', '🐰 Bad Bunny')">🐰 Bad Bunny</button>
             </div>
         </div>
 
-        <!-- SELECTOR ORDENADO POR CATEGORÍAS DE LOS 13 MODOS DE JUEGO -->
-        <div class="card">
+        <!-- PANEL DESPLEGABLE DE LOS 13 MODOS (LIMPIO Y ORDENADO) -->
+        <div class="card" id="modes-drawer-card" style="display:none;border-color:rgba(0,245,212,0.32);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-                <h2 style="font-size:20px;font-weight:900;">🎮 MODOS DE JUEGO</h2>
-                <span style="font-size:11.5px;color:var(--neon-cyan);font-weight:800;">13 modos disponibles</span>
+                <h2 style="font-size:18px;font-weight:900;">🎮 Elige uno de los 13 Modos</h2>
+                <button type="button" class="cat-btn" onclick="app.toggleModesDrawer()">✕ Cerrar</button>
             </div>
 
             <div class="cat-scroll" id="modes-filter-bar">
@@ -774,7 +781,7 @@
                     <span class="mode-tag">ARTISTA</span>
                     <div class="mode-icon">🎤</div>
                     <div class="mode-name">Adivina el Artista</div>
-                    <div class="mode-desc">Identifica quién canta el tema antes que se acabe el tiempo.</div>
+                    <div class="mode-desc">Identifica quién canta el tema sin opciones repetidas.</div>
                 </div>
 
                 <div class="mode-card" data-cat="popular" onclick="app.selectMode('speed_5s', this)">
@@ -866,6 +873,21 @@
             </div>
         </div>
 
+        <!-- PORTALES SECUNDARIOS COMPACTOS: AVATAR 3D Y TORNEO DRAGON BALL -->
+        <div class="quick-portals-row">
+            <div class="mini-portal-card avatar-p" onclick="app.switchView('avatar')">
+                <div style="font-size:10px;font-weight:900;color:var(--neon-cyan);margin-bottom:4px;">556 PRENDAS 3D</div>
+                <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:900;margin-bottom:3px;">👕 Avatar 3D</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">Personaliza tu luchador ➔</div>
+            </div>
+
+            <div class="mini-portal-card dbz-p" onclick="app.switchView('dbz')">
+                <div style="font-size:10px;font-weight:900;color:var(--neon-orange);margin-bottom:4px;">TENKAICHI BUDOKAI</div>
+                <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:900;margin-bottom:3px;">🐉 Torneo 3D</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">Entrar al tatami del anime ➔</div>
+            </div>
+        </div>
+
         <!-- ZONA PUBLICITARIA 1 -->
         <aside class="ad-legal-box" aria-label="Publicidad patrocinada">
             <span class="ad-legal-label">Publicidad</span>
@@ -886,7 +908,7 @@
         <!-- Tus Playlists Reales de Spotify -->
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <h2 style="font-size:19px;font-weight:900;">💚 TUS PLAYLISTS DE SPOTIFY</h2>
+                <h2 style="font-size:18px;font-weight:900;">💚 Tus Playlists de Spotify</h2>
                 <button type="button" class="cat-btn" onclick="app.startSpotifyOAuth()">🔄 Conectar</button>
             </div>
             <div id="spotify-playlists-container"></div>
@@ -925,7 +947,8 @@
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn-neon dark" style="padding:7px 12px;font-size:12px;" onclick="app.exitArena()">← Salir</button>
                 <div style="font-weight:900;font-size:14px;color:var(--neon-cyan);" id="arena-playlist-name">Playlist</div>
-                <div style="display:flex;gap:6px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <span class="hud-pill" id="arena-diff-badge">🟡 Normal</span>
                     <span class="hud-pill" id="arena-round-badge">Ronda 1/8</span>
                     <span class="hud-pill xp" id="arena-score-badge">Puntos: 0</span>
                     <span class="hud-pill gold" id="arena-timer-badge">⏱️ 15s</span>
@@ -1004,13 +1027,18 @@
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
                 <div>
-                    <h2 style="font-size:19px;font-weight:900;color:var(--neon-orange);">🐉 Torneo de Artes Marciales 3D</h2>
-                    <div style="font-size:12px;color:var(--text-muted);">Usa WASD / Flechas o los botones táctiles para moverte, volar y cargar Ki</div>
+                    <h2 style="font-size:19px;font-weight:900;color:var(--neon-orange);">🐉 Tenkaichi Budokai 3D</h2>
+                    <div style="font-size:12px;color:var(--text-muted);">Torneo Mundial de Artes Marciales · Arrastra para girar cámara</div>
                 </div>
                 <button type="button" class="btn-neon pink" style="padding:8px 14px;font-size:12.5px;" onclick="app.challengeDbzRival()">⚔️ Retar a Goku SSJ (Robo XP)</button>
             </div>
 
-            <div id="dbz-canvas-wrap"></div>
+            <div id="dbz-canvas-wrap">
+                <div class="dbz-hud-overlay">
+                    <span class="dbz-hud-tag">⛩️ Isla Papaya · Torneo Mundial</span>
+                    <span class="dbz-hud-tag" id="dbz-ring-status">🟢 Dentro del Tatami</span>
+                </div>
+            </div>
 
             <div class="dbz-controls-bar">
                 <button type="button" class="btn-neon dark" onpointerdown="dbzWorld.setKey('w', true)" onpointerup="dbzWorld.setKey('w', false)" onpointercancel="dbzWorld.setKey('w', false)">⬆ Avanzar</button>
@@ -1454,7 +1482,7 @@ const CATALOG_ITEMS = (() => {
     return items;
 })();
 
-/* ==================== MOTOR AVATAR 3D (THREE.JS) ==================== */
+/* ==================== MOTOR AVATAR 3D DETALLADO (THREE.JS) ==================== */
 const avatar3D = {
     scene: null,
     camera: null,
@@ -1470,27 +1498,37 @@ const avatar3D = {
 
         if (!this.initialized) {
             this.scene = new THREE.Scene();
-            this.camera = new THREE.PerspectiveCamera(45, (wrap.clientWidth || 320) / (wrap.clientHeight || 290), 0.1, 100);
-            this.camera.position.set(0, 1.5, 4.3);
-            this.camera.lookAt(0, 1.2, 0);
+            this.camera = new THREE.PerspectiveCamera(44, (wrap.clientWidth || 320) / (wrap.clientHeight || 300), 0.1, 100);
+            this.camera.position.set(0, 1.55, 4.45);
+            this.camera.lookAt(0, 1.25, 0);
 
             this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            this.renderer.setSize(wrap.clientWidth || 320, wrap.clientHeight || 290);
+            this.renderer.setSize(wrap.clientWidth || 320, wrap.clientHeight || 300);
             this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
             wrap.innerHTML = '';
             wrap.appendChild(this.renderer.domElement);
 
-            this.scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-            const dir = new THREE.DirectionalLight(0xffffff, 0.85);
+            this.scene.add(new THREE.AmbientLight(0xffffff, 0.88));
+            const dir = new THREE.DirectionalLight(0xffffff, 0.95);
             dir.position.set(3, 6, 4);
             this.scene.add(dir);
+            const rim = new THREE.DirectionalLight(0x00f5d4, 0.45);
+            rim.position.set(-4, 3, -4);
+            this.scene.add(rim);
 
+            // Pedestal estilizado de torneo con aro dorado
             const ped = new THREE.Mesh(
-                new THREE.CylinderGeometry(1.15, 1.25, 0.16, 32),
-                new THREE.MeshStandardMaterial({ color: 0x102a22, metalness: 0.4, roughness: 0.3 })
+                new THREE.CylinderGeometry(1.18, 1.28, 0.16, 36),
+                new THREE.MeshStandardMaterial({ color: 0x102a22, metalness: 0.45, roughness: 0.28 })
             );
             ped.position.y = -0.08;
-            this.scene.add(ped);
+            const ringTrim = new THREE.Mesh(
+                new THREE.TorusGeometry(1.22, 0.035, 10, 48),
+                new THREE.MeshStandardMaterial({ color: 0xffd60a, metalness: 0.7, roughness: 0.2 })
+            );
+            ringTrim.rotation.x = Math.PI / 2;
+            ringTrim.position.y = 0.01;
+            this.scene.add(ped, ringTrim);
 
             this.rootGroup = new THREE.Group();
             this.scene.add(this.rootGroup);
@@ -1509,11 +1547,25 @@ const avatar3D = {
             this.initialized = true;
             const animate = () => {
                 requestAnimationFrame(animate);
+                const t = Date.now() * 0.003;
                 if (this.rootGroup && !this.dragging) {
                     this.rootGroup.rotation.y += 0.008;
                 }
+                const charObj = this.rootGroup && this.rootGroup.getObjectByName('charBodyGroup');
+                if (charObj) {
+                    charObj.position.y = Math.sin(t * 1.4) * 0.035;
+                    const sashTail = charObj.getObjectByName('sashTail');
+                    if (sashTail) sashTail.rotation.z = 0.25 + Math.sin(t * 3) * 0.14;
+                }
                 const auraObj = this.rootGroup && this.rootGroup.getObjectByName('auraGroup');
-                if (auraObj) auraObj.rotation.y -= 0.04;
+                if (auraObj) {
+                    auraObj.rotation.y -= 0.05;
+                    auraObj.children.forEach((c, i) => {
+                        if (c.userData && c.userData.orb) {
+                            c.position.y = 0.3 + ((t * 0.6 + i * 0.35) % 2.5);
+                        }
+                    });
+                }
                 if (this.renderer && this.scene && this.camera) {
                     this.renderer.render(this.scene, this.camera);
                 }
@@ -1526,6 +1578,7 @@ const avatar3D = {
 
     buildCharacterGroup(avatarCfg) {
         const g = new THREE.Group();
+        g.name = 'charBodyGroup';
         const skinCol = (avatarCfg && avatarCfg.skin) || '#ffdbac';
         const eq = (avatarCfg && avatarCfg.equipped) || {};
 
@@ -1537,77 +1590,156 @@ const avatar3D = {
         const backItem = getItem(eq.back);
         const auraItem = getItem(eq.aura);
 
-        const skinMat = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.55 });
-        const topMat = new THREE.MeshStandardMaterial({ color: topItem ? topItem.color : '#f97316', roughness: 0.45 });
-        const botMat = new THREE.MeshStandardMaterial({ color: botItem ? botItem.color : '#ea580c', roughness: 0.55 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.48 });
+        const topMat = new THREE.MeshStandardMaterial({ color: topItem ? topItem.color : '#f97316', roughness: 0.42 });
+        const botMat = new THREE.MeshStandardMaterial({ color: botItem ? botItem.color : '#ea580c', roughness: 0.52 });
+        const bootMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.45 });
+        const bootTrimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3 });
+        const bandMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.4 });
 
-        const legGeo = new THREE.BoxGeometry(0.32, 0.85, 0.34);
-        const legL = new THREE.Mesh(legGeo, botMat);
-        legL.position.set(-0.2, 0.45, 0);
-        const legR = new THREE.Mesh(legGeo, botMat);
-        legR.position.set(0.2, 0.45, 0);
-        g.add(legL, legR);
+        // Botas de combate + Piernas articuladas
+        [-0.2, 0.2].forEach((xPos) => {
+            const boot = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.24, 0.42), bootMat);
+            boot.position.set(xPos, 0.12, 0.04);
+            const bootRim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.43), bootTrimMat);
+            bootRim.position.set(xPos, 0.23, 0.04);
+            const leg = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.65, 0.33), botMat);
+            leg.position.set(xPos, 0.55, 0);
+            g.add(boot, bootRim, leg);
+        });
 
-        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.92, 0.44), topMat);
+        // Torso + Camiseta interior azul estilo Gi
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.9, 0.44), topMat);
         torso.position.y = 1.32;
-        g.add(torso);
+        const innerShirt = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.46), bandMat);
+        innerShirt.position.set(0, 1.66, 0.01);
+        g.add(torso, innerShirt);
 
-        const armGeo = new THREE.BoxGeometry(0.26, 0.78, 0.28);
-        const armL = new THREE.Mesh(armGeo, skinMat);
-        armL.position.set(-0.56, 1.32, 0);
-        const armR = new THREE.Mesh(armGeo, skinMat);
-        armR.position.set(0.56, 1.32, 0);
-        g.add(armL, armR);
+        // Cinturón de artes marciales + cinta ondeando
+        const belt = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.14, 0.48), bandMat);
+        belt.position.y = 0.92;
+        const sashTail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.46, 0.08), bandMat);
+        sashTail.name = 'sashTail';
+        sashTail.position.set(-0.32, 0.72, 0.22);
+        sashTail.rotation.z = 0.25;
+        g.add(belt, sashTail);
 
-        const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), skinMat);
-        head.position.y = 2.12;
-        g.add(head);
+        // Hombreras del Gi + Brazos + Muñequeras de combate
+        [-0.56, 0.56].forEach((xPos) => {
+            const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.36), topMat);
+            shoulder.position.set(xPos, 1.64, 0);
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.66, 0.27), skinMat);
+            arm.position.set(xPos, 1.24, 0);
+            const wrist = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.16, 0.29), bandMat);
+            wrist.position.set(xPos, 0.98, 0);
+            g.add(shoulder, arm, wrist);
+        });
 
-        const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
-        const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, 0.04), eyeMat);
-        eyeL.position.set(-0.14, 2.15, 0.31);
-        const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, 0.04), eyeMat);
-        eyeR.position.set(0.14, 2.15, 0.31);
-        g.add(eyeL, eyeR);
+        // Cuello + Cabeza estilizada
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.16, 12), skinMat);
+        neck.position.y = 1.82;
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.6), skinMat);
+        head.position.y = 2.15;
+        g.add(neck, head);
 
+        // Ojos estilo anime (blanco + pupila + brillo + cejas)
+        const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const pupilColor = (hairItem && (hairItem.id === 'hair_ssj' || hairItem.id === 'hair_ssb')) ? 0x00f5d4 : 0x0f172a;
+        const pupilMat = new THREE.MeshBasicMaterial({ color: pupilColor });
+        const browMat = new THREE.MeshBasicMaterial({ color: hairItem ? hairItem.color : 0x111827 });
+
+        [-0.15, 0.15].forEach((xPos, idx) => {
+            const ew = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.11, 0.03), eyeWhiteMat);
+            ew.position.set(xPos, 2.16, 0.305);
+            const ep = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.09, 0.035), pupilMat);
+            ep.position.set(xPos, 2.16, 0.31);
+            const brow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.04), browMat);
+            brow.position.set(xPos, 2.24, 0.315);
+            brow.rotation.z = idx === 0 ? -0.18 : 0.18;
+            g.add(ew, ep, brow);
+        });
+
+        // Peinado 3D con mechones voluminosos
         if (hairItem) {
-            const hairMat = new THREE.MeshStandardMaterial({ color: hairItem.color, roughness: 0.35 });
-            for (let i = 0; i < 6; i++) {
-                const spike = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.55, 6), hairMat);
-                const ang = (i / 6) * Math.PI * 2;
-                spike.position.set(Math.cos(ang) * 0.2, 2.55, Math.sin(ang) * 0.2);
-                spike.rotation.z = -Math.cos(ang) * 0.45;
-                spike.rotation.x = Math.sin(ang) * 0.45;
+            const hairMat = new THREE.MeshStandardMaterial({
+                color: hairItem.color,
+                roughness: 0.32,
+                emissive: (hairItem.id === 'hair_ssj' || hairItem.id === 'hair_ssb' || hairItem.id === 'hair_ui') ? hairItem.color : '#000000',
+                emissiveIntensity: 0.18
+            });
+            const hairCap = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.22, 0.64), hairMat);
+            hairCap.position.set(0, 2.46, -0.02);
+            g.add(hairCap);
+
+            for (let i = 0; i < 8; i++) {
+                const spike = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.62, 6), hairMat);
+                const ang = (i / 8) * Math.PI * 2;
+                spike.position.set(Math.cos(ang) * 0.22, 2.66, Math.sin(ang) * 0.22);
+                spike.rotation.z = -Math.cos(ang) * 0.52;
+                spike.rotation.x = Math.sin(ang) * 0.52;
                 g.add(spike);
             }
+            // Mechón frontal icónico
+            const frontBang = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.32, 5), hairMat);
+            frontBang.position.set(0.08, 2.34, 0.32);
+            frontBang.rotation.x = 2.65;
+            frontBang.rotation.z = -0.25;
+            g.add(frontBang);
         }
 
+        // Visor / Scouter
         if (faceItem) {
             const visor = new THREE.Mesh(
-                new THREE.BoxGeometry(0.66, 0.16, 0.14),
-                new THREE.MeshStandardMaterial({ color: faceItem.color, emissive: faceItem.color, emissiveIntensity: 0.4 })
+                new THREE.BoxGeometry(0.67, 0.15, 0.14),
+                new THREE.MeshStandardMaterial({ color: faceItem.color, emissive: faceItem.color, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 })
             );
-            visor.position.set(0, 2.15, 0.28);
+            visor.position.set(0, 2.17, 0.28);
             g.add(visor);
         }
 
+        // Espalda: Espada Z con empuñadura o Nube Kinton
         if (backItem) {
-            const backMesh = new THREE.Mesh(
-                new THREE.BoxGeometry(0.18, 1.25, 0.12),
-                new THREE.MeshStandardMaterial({ color: backItem.color, metalness: 0.5, roughness: 0.25 })
-            );
-            backMesh.position.set(0, 1.5, -0.3);
-            backMesh.rotation.z = 0.45;
-            g.add(backMesh);
+            if (backItem.style === 'cloud' || backItem.id === 'back_kinton') {
+                const cloudMat = new THREE.MeshStandardMaterial({ color: backItem.color, roughness: 0.4 });
+                [-0.25, 0, 0.25].forEach((cx, idx) => {
+                    const puff = new THREE.Mesh(new THREE.SphereGeometry(idx === 1 ? 0.34 : 0.25, 12, 12), cloudMat);
+                    puff.position.set(cx, 0.08, 0);
+                    g.add(puff);
+                });
+            } else {
+                const blade = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.16, 1.32, 0.09),
+                    new THREE.MeshStandardMaterial({ color: backItem.color, metalness: 0.65, roughness: 0.2 })
+                );
+                blade.position.set(0, 1.52, -0.31);
+                blade.rotation.z = 0.45;
+                const hilt = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.36, 0.1, 0.12),
+                    new THREE.MeshStandardMaterial({ color: 0xffd60a, metalness: 0.7 })
+                );
+                hilt.position.set(-0.24, 1.98, -0.31);
+                hilt.rotation.z = 0.45;
+                g.add(blade, hilt);
+            }
         }
 
+        // Aura de Ki con aro energético y esferas ascendentes
         if (auraItem) {
             const auraGroup = new THREE.Group();
             auraGroup.name = 'auraGroup';
             const auraMat = new THREE.MeshBasicMaterial({ color: auraItem.color, transparent: true, opacity: 0.32, wireframe: true });
-            const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 2.7, 16, 1, true), auraMat);
-            ring.position.y = 1.35;
+            const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.18, 2.75, 16, 1, true), auraMat);
+            ring.position.y = 1.38;
             auraGroup.add(ring);
+
+            const orbMat = new THREE.MeshBasicMaterial({ color: auraItem.color });
+            for (let p = 0; p < 6; p++) {
+                const orb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), orbMat);
+                const ang = (p / 6) * Math.PI * 2;
+                orb.position.set(Math.cos(ang) * 0.85, 0.4 + p * 0.4, Math.sin(ang) * 0.85);
+                orb.userData = { orb: true };
+                auraGroup.add(orb);
+            }
             g.add(auraGroup);
         }
 
@@ -1627,29 +1759,118 @@ const avatar3D = {
         const wrap = document.getElementById('avatar-canvas-wrap');
         if (!wrap || !this.renderer || !this.camera) return;
         const w = wrap.clientWidth || 320;
-        const h = wrap.clientHeight || 290;
+        const h = wrap.clientHeight || 300;
         this.camera.aspect = w / h;
         this.camera.updateProjectionMatrix();
         this.renderer.setSize(w, h);
     }
 };
 
-/* ==================== MUNDO 3D TORNEO DRAGON BALL ==================== */
+/* ==================== MUNDO 3D TENKAICHI BUDOKAI (FIEL AL ANIME DBZ) ==================== */
 const dbzWorld = {
     scene: null,
     camera: null,
     renderer: null,
     playerMesh: null,
     rivalMesh: null,
+    crowdMeshes: [],
     initialized: false,
     keys: {},
-    pos: { x: 0, y: 0, z: 4 },
+    pos: { x: 0, y: 0, z: 5 },
     velY: 0,
     flying: false,
     charging: false,
     camAngle: 0,
     camDragging: false,
     camLastX: 0,
+
+    createTatamiTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // Color piedra/arenisca clásica del Tenkaichi Budokai
+        ctx.fillStyle = '#efe3c2';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Cuadrícula de losas del tatami (8x8)
+        const tiles = 8;
+        const step = 512 / tiles;
+        for (let r = 0; r < tiles; r++) {
+            for (let c = 0; c < tiles; c++) {
+                ctx.fillStyle = (r + c) % 2 === 0 ? '#f3e8c8' : '#e6d5ab';
+                ctx.fillRect(c * step + 2, r * step + 2, step - 4, step - 4);
+                ctx.strokeStyle = '#bda97e';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(c * step, r * step, step, step);
+            }
+        }
+
+        // Línea blanca icónica de borde de ring (Fuera de combate)
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(18, 18, 476, 476);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.anisotropy = 4;
+        return tex;
+    },
+
+    buildOrientalTower(x, z) {
+        const tower = new THREE.Group();
+        const pillarMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+        const redTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6, roughness: 0.25 });
+
+        const base = new THREE.Mesh(new THREE.BoxGeometry(2.2, 6.2, 2.2), pillarMat);
+        base.position.y = 3.1;
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.5, 2.35), redTrimMat);
+        stripe.position.y = 5.6;
+
+        // Tejado oriental escalonado rojo
+        const roof1 = new THREE.Mesh(new THREE.ConeGeometry(2.5, 1.4, 4), redTrimMat);
+        roof1.position.y = 6.7;
+        roof1.rotation.y = Math.PI / 4;
+        const roof2 = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.1, 4), redTrimMat);
+        roof2.position.y = 7.6;
+        roof2.rotation.y = Math.PI / 4;
+
+        // Mástil y banderín amarillo del Torneo
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 8), goldMat);
+        pole.position.y = 8.9;
+        const banner = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.65, 0.06), goldMat);
+        banner.position.set(0.68, 9.4, 0);
+
+        tower.add(base, stripe, roof1, roof2, pole, banner);
+        tower.position.set(x, -1.2, z);
+        return tower;
+    },
+
+    buildPalmTree(x, z) {
+        const tree = new THREE.Group();
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.65 });
+
+        for (let i = 0; i < 6; i++) {
+            const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - i * 0.015, 0.28 - i * 0.015, 1.1, 8), trunkMat);
+            seg.position.set(Math.sin(i * 0.15) * 0.25, i * 1.0, 0);
+            seg.rotation.z = -0.06;
+            tree.add(seg);
+        }
+
+        for (let l = 0; l < 7; l++) {
+            const leaf = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 0.55), leafMat);
+            const ang = (l / 7) * Math.PI * 2;
+            leaf.position.set(Math.cos(ang) * 1.1, 5.7, Math.sin(ang) * 1.1);
+            leaf.rotation.y = -ang;
+            leaf.rotation.z = -0.35;
+            tree.add(leaf);
+        }
+
+        tree.position.set(x, -1.2, z);
+        return tree;
+    },
 
     init() {
         const container = document.getElementById('dbz-canvas-wrap');
@@ -1658,13 +1879,15 @@ const dbzWorld = {
         if (!this.initialized) {
             this.scene = new THREE.Scene();
             this.scene.background = new THREE.Color('#38bdf8');
-            this.scene.fog = new THREE.Fog('#bae6fd', 22, 65);
+            this.scene.fog = new THREE.Fog('#bae6fd', 32, 95);
 
-            this.camera = new THREE.PerspectiveCamera(55, (container.clientWidth || 340) / (container.clientHeight || 360), 0.1, 150);
+            this.camera = new THREE.PerspectiveCamera(54, (container.clientWidth || 340) / (container.clientHeight || 380), 0.1, 180);
             this.renderer = new THREE.WebGLRenderer({ antialias: true });
-            this.renderer.setSize(container.clientWidth || 340, container.clientHeight || 360);
+            this.renderer.setSize(container.clientWidth || 340, container.clientHeight || 380);
             this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-            container.innerHTML = '';
+            container.innerHTML = container.querySelector('.dbz-hud-overlay')
+                ? container.querySelector('.dbz-hud-overlay').outerHTML
+                : '';
             container.appendChild(this.renderer.domElement);
 
             container.addEventListener('pointerdown', (e) => {
@@ -1678,31 +1901,104 @@ const dbzWorld = {
                 this.camLastX = e.clientX;
             });
 
-            this.scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-            const sun = new THREE.DirectionalLight(0xfffbeb, 0.95);
-            sun.position.set(12, 24, 15);
+            this.scene.add(new THREE.AmbientLight(0xffffff, 0.88));
+            const sun = new THREE.DirectionalLight(0xfffbeb, 1.0);
+            sun.position.set(15, 28, 18);
             this.scene.add(sun);
 
+            // Tatami elevado con textura de losas cuadradas del anime
+            const tatamiTex = this.createTatamiTexture();
+            const arenaSideMat = new THREE.MeshStandardMaterial({ color: 0xd6c398, roughness: 0.75 });
+            const arenaTopMat = new THREE.MeshStandardMaterial({ map: tatamiTex, roughness: 0.65 });
             const arenaBase = new THREE.Mesh(
-                new THREE.BoxGeometry(22, 1.2, 22),
-                new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 })
+                new THREE.BoxGeometry(24, 1.2, 24),
+                [arenaSideMat, arenaSideMat, arenaTopMat, arenaSideMat, arenaSideMat, arenaSideMat]
             );
             arenaBase.position.y = -0.6;
             this.scene.add(arenaBase);
 
+            // Césped exterior del recinto + Mar tropical de la Isla Papaya al fondo
             const grass = new THREE.Mesh(
-                new THREE.PlaneGeometry(140, 140),
+                new THREE.PlaneGeometry(88, 88),
                 new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.9 })
             );
             grass.rotation.x = -Math.PI / 2;
             grass.position.y = -1.21;
             this.scene.add(grass);
 
+            const ocean = new THREE.Mesh(
+                new THREE.PlaneGeometry(240, 240),
+                new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
+            );
+            ocean.rotation.x = -Math.PI / 2;
+            ocean.position.y = -1.35;
+            this.scene.add(ocean);
+
+            // Las 4 torres orientales rojas en las esquinas del tatami
+            [[-13.2, -13.2], [13.2, -13.2], [-13.2, 13.2], [13.2, 13.2]].forEach(([tx, tz]) => {
+                this.scene.add(this.buildOrientalTower(tx, tz));
+            });
+
+            // Templo icónico de inscripción "Tenkaichi Budokai" al fondo
+            const templeGroup = new THREE.Group();
+            const templeWall = new THREE.Mesh(
+                new THREE.BoxGeometry(18, 5.5, 4.5),
+                new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 })
+            );
+            templeWall.position.y = 2.75;
+            const templeRoof = new THREE.Mesh(
+                new THREE.BoxGeometry(20.5, 1.3, 6.2),
+                new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.4 })
+            );
+            templeRoof.position.y = 6.1;
+            const gateArch = new THREE.Mesh(
+                new THREE.BoxGeometry(4.2, 3.6, 4.8),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b })
+            );
+            gateArch.position.y = 1.8;
+            const emblem = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.3, 1.3, 0.3, 24),
+                new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.5 })
+            );
+            emblem.rotation.x = Math.PI / 2;
+            emblem.position.set(0, 4.6, 2.3);
+            templeGroup.add(templeWall, templeRoof, gateArch, emblem);
+            templeGroup.position.set(0, -1.2, -21);
+            this.scene.add(templeGroup);
+
+            // Gradas laterales con espectadores animados
+            const standMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.8 });
+            const crowdColors = [0xef4444, 0x3b82f6, 0xfacc15, 0x10b981, 0xec4899, 0xf8fafc];
+            this.crowdMeshes = [];
+
+            [-19, 19].forEach((sx) => {
+                const stand = new THREE.Mesh(new THREE.BoxGeometry(4.5, 3.2, 24), standMat);
+                stand.position.set(sx, 0.4, 0);
+                this.scene.add(stand);
+
+                for (let zRow = -10; zRow <= 10; zRow += 2.2) {
+                    const spec = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.65, 1.15, 0.65),
+                        new THREE.MeshStandardMaterial({ color: crowdColors[Math.abs(Math.round(zRow + sx)) % crowdColors.length] })
+                    );
+                    spec.position.set(sx + (sx < 0 ? 0.9 : -0.9), 2.55, zRow);
+                    spec.userData = { baseY: 2.55, phase: zRow * 0.7 };
+                    this.scene.add(spec);
+                    this.crowdMeshes.push(spec);
+                }
+            });
+
+            // Palmeras tropicales alrededor del estadio
+            [[-24, -18], [24, -18], [-25, 16], [25, 16], [-14, 23], [14, 23]].forEach(([px, pz]) => {
+                this.scene.add(this.buildPalmTree(px, pz));
+            });
+
+            // Rival Goku Super Saiyan esperando en el centro norte del tatami
             this.rivalMesh = avatar3D.buildCharacterGroup({
                 skin: '#ffdbac',
                 equipped: { hair: 'hair_ssj', top: 'top_goku', bottom: 'bottom_goku', aura: 'aura_ssj' }
             });
-            this.rivalMesh.position.set(0, 0, -4);
+            this.rivalMesh.position.set(0, 0, -5);
             this.scene.add(this.rivalMesh);
 
             window.addEventListener('keydown', (e) => {
@@ -1745,11 +2041,12 @@ const dbzWorld = {
 
     updatePhysics() {
         if (!this.playerMesh) return;
-        const speed = this.charging ? 0.22 : 0.14;
-        if (this.keys['w'] || this.keys['arrowup']) this.pos.z -= speed;
-        if (this.keys['s'] || this.keys['arrowdown']) this.pos.z += speed;
-        if (this.keys['a'] || this.keys['arrowleft']) this.pos.x -= speed;
-        if (this.keys['d'] || this.keys['arrowright']) this.pos.x += speed;
+        const speed = this.charging ? 0.24 : 0.15;
+        let moved = false;
+        if (this.keys['w'] || this.keys['arrowup']) { this.pos.z -= speed; moved = true; }
+        if (this.keys['s'] || this.keys['arrowdown']) { this.pos.z += speed; moved = true; }
+        if (this.keys['a'] || this.keys['arrowleft']) { this.pos.x -= speed; moved = true; }
+        if (this.keys['d'] || this.keys['arrowright']) { this.pos.x += speed; moved = true; }
 
         if (!this.flying) {
             this.velY -= 0.014;
@@ -1764,17 +2061,36 @@ const dbzWorld = {
 
         this.playerMesh.position.set(this.pos.x, this.pos.y, this.pos.z);
 
+        // Indicador de dentro/fuera del ring del Tenkaichi Budokai
+        const ringEl = document.getElementById('dbz-ring-status');
+        if (ringEl) {
+            const outOfBounds = Math.abs(this.pos.x) > 11.6 || Math.abs(this.pos.z) > 11.6;
+            ringEl.textContent = outOfBounds ? '⚠️ Fuera del Tatami' : '🟢 Dentro del Tatami';
+            ringEl.style.color = outOfBounds ? '#fca5a5' : '#fef08a';
+        }
+
+        // Animación del público en las gradas y del rival Goku SSJ
+        const now = Date.now() * 0.005;
+        for (let i = 0; i < this.crowdMeshes.length; i++) {
+            const sp = this.crowdMeshes[i];
+            sp.position.y = sp.userData.baseY + Math.abs(Math.sin(now + sp.userData.phase)) * 0.16;
+        }
+        if (this.rivalMesh) {
+            const rivalAura = this.rivalMesh.getObjectByName('auraGroup');
+            if (rivalAura) rivalAura.rotation.y += 0.05;
+        }
+
         const aura = this.playerMesh.getObjectByName('auraGroup');
         if (aura) {
-            aura.rotation.y += this.charging ? 0.15 : 0.03;
-            const s = this.charging ? 1.45 : 1.0;
+            aura.rotation.y += this.charging ? 0.16 : 0.035;
+            const s = this.charging ? 1.48 : 1.0;
             aura.scale.set(s, s, s);
         }
 
-        const camDist = 6.8;
+        const camDist = 7.4;
         this.camera.position.set(
             this.pos.x + Math.sin(this.camAngle) * camDist,
-            this.pos.y + 3.4,
+            this.pos.y + 3.6,
             this.pos.z + Math.cos(this.camAngle) * camDist
         );
         this.camera.lookAt(this.pos.x, this.pos.y + 1.4, this.pos.z - 0.5);
@@ -1784,7 +2100,7 @@ const dbzWorld = {
         const container = document.getElementById('dbz-canvas-wrap');
         if (!container || !this.renderer || !this.camera) return;
         const w = container.clientWidth || 340;
-        const h = container.clientHeight || 360;
+        const h = container.clientHeight || 380;
         this.camera.aspect = w / h;
         this.camera.updateProjectionMatrix();
         this.renderer.setSize(w, h);
@@ -1800,6 +2116,8 @@ const app = {
         gems: 150,
         platformMode: 'auto',
         selectedMode: 'guess_song',
+        difficulty: 'normal',
+        playedTrackKeys: [],
         friends: [],
         ownedIds: ['hair_goku', 'top_goku', 'bottom_goku'],
         avatar: {
@@ -1821,6 +2139,7 @@ const app = {
         this.loadState();
         this.initAudioEngine();
         this.applyPlatformSettings();
+        this.applyDifficultyUI();
         this.registerMonetagServiceWorker();
         this.checkCookieConsent();
         this.mountIsolatedAdSlots();
@@ -1838,6 +2157,109 @@ const app = {
             avatar3D.onResize();
             dbzWorld.onResize();
         });
+    },
+
+    /* ==================== DIFICULTAD Y ANTI-REPETICIÓN ==================== */
+    setDifficulty(diff) {
+        if (!['easy', 'normal', 'hard'].includes(diff)) return;
+        this.state.difficulty = diff;
+        this.applyDifficultyUI();
+        this.saveState();
+        const labels = {
+            easy: '🟢 Dificultad Fácil (20s · Hits populares)',
+            normal: '🟡 Dificultad Normal (15s · Estándar)',
+            hard: '🔴 Dificultad Difícil (8s · Borroso · XP x2)'
+        };
+        this.showToast(labels[diff]);
+    },
+
+    applyDifficultyUI() {
+        const diff = this.state.difficulty || 'normal';
+        document.querySelectorAll('#difficulty-selector-bar .diff-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.diff === diff);
+        });
+    },
+
+    getDifficultyConfig() {
+        const diff = this.state.difficulty || 'normal';
+        if (diff === 'easy') return { key: 'easy', label: '🟢 Fácil', time: 20, mult: 1, blur: false };
+        if (diff === 'hard') return { key: 'hard', label: '🔴 Difícil (x2)', time: 8, mult: 2, blur: true };
+        return { key: 'normal', label: '🟡 Normal', time: 15, mult: 1, blur: false };
+    },
+
+    toggleModesDrawer() {
+        const drawer = document.getElementById('modes-drawer-card');
+        if (!drawer) return;
+        const isHidden = drawer.style.display === 'none' || !drawer.style.display;
+        drawer.style.display = isHidden ? 'block' : 'none';
+        if (isHidden) {
+            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    },
+
+    getTrackUniqueKey(track) {
+        const t = this.normalizeText(track.title || '');
+        const a = this.normalizeText((track.artist || '').split(',')[0]);
+        return `${t}__${a}`;
+    },
+
+    prioritizeUnplayedTracks(tracks) {
+        const seenInBatch = new Set();
+        const deduped = [];
+        for (const tr of tracks) {
+            const k = this.getTrackUniqueKey(tr);
+            if (!k || seenInBatch.has(k)) continue;
+            seenInBatch.add(k);
+            deduped.push(tr);
+        }
+
+        const playedSet = new Set(this.state.playedTrackKeys || []);
+        const unplayed = deduped.filter((tr) => !playedSet.has(this.getTrackUniqueKey(tr)));
+        const alreadyPlayed = deduped.filter((tr) => playedSet.has(this.getTrackUniqueKey(tr)));
+
+        // Si ya jugamos casi todas las de esta búsqueda, limpiamos historial antiguo y mezclamos
+        if (unplayed.length < 4 && alreadyPlayed.length > 0) {
+            this.state.playedTrackKeys = (this.state.playedTrackKeys || []).slice(-12);
+            return deduped.sort(() => Math.random() - 0.5);
+        }
+
+        const shuffle = (arr) => arr.sort(() => Math.random() - 0.5);
+        return [...shuffle(unplayed), ...shuffle(alreadyPlayed)];
+    },
+
+    markTrackAsPlayed(track) {
+        if (!track) return;
+        const key = this.getTrackUniqueKey(track);
+        if (!key) return;
+        const list = Array.isArray(this.state.playedTrackKeys) ? this.state.playedTrackKeys : [];
+        if (!list.includes(key)) {
+            list.push(key);
+            if (list.length > 80) list.shift();
+            this.state.playedTrackKeys = list;
+            this.saveState();
+        }
+    },
+
+    getGenreDistractors(field, correctNorm, queryHint = '') {
+        const q = this.normalizeText(queryHint);
+        const isAnime = /dragon ball|anime|naruto|one piece|goku/.test(q);
+        const isUrban = /milo|duki|trueno|quevedo|bad bunny|reggaeton|feid|rauw|karol|bizarrap/.test(q);
+
+        if (field === 'artist') {
+            if (isAnime) {
+                return ['Hironobu Kageyama', 'Masatoshi Ono', 'FLOW', 'Asian Kung-Fu Generation', 'Hiroshi Kitadani', 'LiSA', 'Yui'];
+            }
+            if (isUrban) {
+                return ['Trueno', 'Duki', 'Feid', 'Rauw Alejandro', 'Bizarrap', 'Nicki Nicole', 'Myke Towers', 'Mora', 'Eladio Carrión', 'Saiko'];
+            }
+            return ['Aitana', 'Manuel Turizo', 'Rosalía', 'Sebastián Yatra', 'Morat', 'Camilo', 'Shakira', 'Maluma', 'Ozuna', 'Natti Natasha'];
+        }
+
+        if (field === 'album') {
+            return ['Donde Quiero Estar', 'Un Verano Sin Ti', 'Mañana Será Bonito', 'FERXXOCALIPSIS', 'Data', 'El Último Tour Del Mundo', 'Saturno'];
+        }
+
+        return ['La Bachata', 'Columbia', 'Despechá', 'TQG', 'Provenza', 'Bzrp Music Sessions #52', 'Pepas', 'Dakiti'];
     },
 
     normalizeText(str) {
@@ -1883,7 +2305,6 @@ const app = {
         const cleanTerm = String(term || '').trim();
         if (!cleanTerm) return [];
 
-        // 1. Intento directo con fetch (ideal en Safari iOS / iPhone porque no lo bloquea ITP)
         try {
             const ctrl = new AbortController();
             const tId = setTimeout(() => ctrl.abort(), 5000);
@@ -1900,7 +2321,6 @@ const app = {
             }
         } catch (e) {}
 
-        // 2. Respaldo JSONP por si algún navegador restringe CORS
         return new Promise((resolve) => {
             const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
             const script = document.createElement('script');
@@ -2308,7 +2728,6 @@ const app = {
                 osc.start(0);
                 osc.stop(ctx.currentTime + 0.01);
             }
-            // Desbloqueo directo del <audio> en Safari iPhone dentro del gesto táctil
             if (this.sharedAudioEl) {
                 this.sharedAudioEl.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
                 const p = this.sharedAudioEl.play();
@@ -2499,6 +2918,10 @@ const app = {
         if (activePill) activePill.textContent = 'Modo: ' + modeTitle;
         const duelPanel = document.getElementById('artist-duel-panel');
         if (duelPanel) duelPanel.style.display = mode === 'artist_duel' ? 'block' : 'none';
+        if (mode !== 'artist_duel') {
+            const drawer = document.getElementById('modes-drawer-card');
+            if (drawer) drawer.style.display = 'none';
+        }
         this.saveState();
         this.showToast('🎮 Modo seleccionado: ' + modeTitle);
     },
@@ -2624,12 +3047,8 @@ const app = {
                 return;
             }
 
-            for (let i = rawTracks.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [rawTracks[i], rawTracks[j]] = [rawTracks[j], rawTracks[i]];
-            }
-
-            this.startArenaWithQueue(playlistName, rawTracks, true);
+            const orderedTracks = this.prioritizeUnplayedTracks(rawTracks);
+            this.startArenaWithQueue(playlistName, orderedTracks, true);
         } catch (e) {
             this.showToast('⚠️ Error al leer la playlist de Spotify.');
         }
@@ -2685,7 +3104,7 @@ const app = {
                     seenTitles.add(normTitle);
                     return true;
                 })
-                .slice(0, 18)
+                .slice(0, 24)
                 .map((r) => ({
                     title: r.trackName,
                     artist: r.artistName,
@@ -2706,18 +3125,24 @@ const app = {
             return;
         }
 
-        for (let i = scoredTracks.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [scoredTracks[i], scoredTracks[j]] = [scoredTracks[j], scoredTracks[i]];
+        // En dificultad Fácil priorizamos los éxitos más conocidos; en Difícil usamos todo el catálogo menos obvio
+        const diff = this.state.difficulty || 'normal';
+        let candidatePool = scoredTracks;
+        if (diff === 'easy' && scoredTracks.length > 10) {
+            candidatePool = scoredTracks.slice(0, 10);
+        } else if (diff === 'hard' && scoredTracks.length > 10) {
+            candidatePool = scoredTracks.slice(4);
         }
 
-        this.startArenaWithQueue(label, scoredTracks, false);
+        const orderedTracks = this.prioritizeUnplayedTracks(candidatePool);
+        this.startArenaWithQueue(label, orderedTracks, false);
     },
 
     /* ==================== ARENA DE JUEGO Y 13 MODOS ==================== */
     startArenaWithQueue(playlistName, pool, needsVerification, rival = null) {
         const mode = rival ? 'xp_steal' : this.state.selectedMode;
         const maxRounds = mode === 'infinite' ? 99 : Math.min(8, pool.length);
+        const diffCfg = this.getDifficultyConfig();
 
         this.session = {
             active: true,
@@ -2726,6 +3151,7 @@ const app = {
             poolIndex: 0,
             needsVerification,
             mode,
+            diffCfg,
             rival,
             round: 0,
             maxRounds,
@@ -2734,9 +3160,12 @@ const app = {
             currentTrack: null,
             audio: this.sharedAudioEl,
             timer: null,
-            timeLeft: 15,
+            timeLeft: diffCfg.time,
             answered: false
         };
+
+        const diffBadge = document.getElementById('arena-diff-badge');
+        if (diffBadge) diffBadge.textContent = diffCfg.label;
 
         const banner = document.getElementById('steal-rival-banner');
         if (banner) {
@@ -2834,10 +3263,13 @@ const app = {
             return;
         }
 
+        this.markTrackAsPlayed(verifiedTrack);
+        const diffCfg = s.diffCfg || this.getDifficultyConfig();
+
         s.round++;
         s.currentTrack = verifiedTrack;
         s.answered = false;
-        s.timeLeft = s.mode === 'speed_5s' ? 6 : 15;
+        s.timeLeft = s.mode === 'speed_5s' ? 5 : diffCfg.time;
 
         document.getElementById('arena-playlist-name').textContent = s.playlistName;
         document.getElementById('arena-round-badge').textContent = s.mode === 'infinite' ? `Ronda ${s.round}` : `Ronda ${s.round}/${s.maxRounds}`;
@@ -2846,7 +3278,8 @@ const app = {
 
         const coverImg = document.getElementById('arena-cover-img');
         coverImg.src = verifiedTrack.cover || 'https://placehold.co/300x300/18231d/1ed760?text=PLAY';
-        coverImg.style.filter = (s.mode === 'blind_audio' || s.mode === 'neckerquiz') ? 'blur(18px) brightness(0.4)' : 'none';
+        const hideCover = s.mode === 'blind_audio' || s.mode === 'neckerquiz' || diffCfg.blur;
+        coverImg.style.filter = hideCover ? 'blur(18px) brightness(0.45)' : 'none';
 
         this.renderQuestionUI(verifiedTrack);
 
@@ -3024,30 +3457,53 @@ const app = {
         }
 
         const correctVal = track[field];
-        const choicesSet = new Set([correctVal]);
-        for (const item of s.pool) {
-            if (choicesSet.size >= 4) break;
-            if (item[field] && item[field] !== correctVal) choicesSet.add(item[field]);
+        const correctNorm = this.normalizeText(correctVal);
+        const usedNorms = new Set([correctNorm]);
+        const choices = [correctVal];
+
+        const tryAddChoice = (rawVal) => {
+            if (!rawVal || choices.length >= 4) return;
+            const normVal = this.normalizeText(rawVal);
+            if (!normVal || usedNorms.has(normVal)) return;
+            // Evitar también variantes del mismo artista (ej. "Quevedo" vs "Quevedo, Bizarrap")
+            if (field === 'artist') {
+                const firstArtistNorm = this.normalizeText(String(rawVal).split(',')[0]);
+                const correctFirstNorm = this.normalizeText(String(correctVal).split(',')[0]);
+                if (firstArtistNorm === correctFirstNorm || usedNorms.has(firstArtistNorm)) return;
+                usedNorms.add(firstArtistNorm);
+            }
+            usedNorms.add(normVal);
+            choices.push(rawVal);
+        };
+
+        // 1. Buscar distractores únicos dentro del pool de la sesión
+        const shuffledPool = [...s.pool].sort(() => Math.random() - 0.5);
+        for (const item of shuffledPool) {
+            if (choices.length >= 4) break;
+            tryAddChoice(item[field]);
         }
 
-        if (field === 'year') {
-            let y = parseInt(correctVal, 10) || 2022;
-            let offset = 1;
-            while (choicesSet.size < 4) {
-                choicesSet.add(String(y - offset));
-                if (choicesSet.size < 4) choicesSet.add(String(Math.min(2026, y + offset)));
-                offset++;
-            }
-        } else {
-            const fillers = ['Sencillo Especial', 'Edición Deluxe', 'Versión Acústica', 'Tema Invitado'];
-            let fIdx = 0;
-            while (choicesSet.size < 4 && fIdx < fillers.length) {
-                choicesSet.add(fillers[fIdx++]);
+        // 2. Si faltan opciones (ej. búsqueda de un solo artista en modo Adivina el Artista), traer artistas/ítems reales del género
+        if (choices.length < 4) {
+            if (field === 'year') {
+                let y = parseInt(correctVal, 10) || 2022;
+                let offset = 1;
+                while (choices.length < 4) {
+                    tryAddChoice(String(y - offset));
+                    tryAddChoice(String(Math.min(2026, y + offset)));
+                    offset++;
+                }
+            } else {
+                const genrePool = this.getGenreDistractors(field, correctNorm, s.playlistName)
+                    .sort(() => Math.random() - 0.5);
+                for (const gItem of genrePool) {
+                    if (choices.length >= 4) break;
+                    tryAddChoice(gItem);
+                }
             }
         }
 
-        const choices = Array.from(choicesSet).sort(() => Math.random() - 0.5);
-        choices.forEach((choice) => {
+        choices.sort(() => Math.random() - 0.5).forEach((choice) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'option-btn';
@@ -3087,13 +3543,15 @@ const app = {
         });
 
         if (isCorrect) {
-            const mult = (s.mode === 'lyric_fill' || s.mode === 'neckerquiz') ? 2 : 1;
+            const modeMult = (s.mode === 'lyric_fill' || s.mode === 'neckerquiz') ? 2 : 1;
+            const diffMult = (s.diffCfg && s.diffCfg.mult) || 1;
+            const mult = modeMult * diffMult;
             const pts = (100 + s.timeLeft * 5) * mult;
             const xpGain = 35 * mult;
             s.score += pts;
             s.xpEarned += xpGain;
             document.getElementById('arena-score-badge').textContent = `Puntos: ${s.score}`;
-            this.showToast(`✅ ¡Correcto! +${pts} pts · +${xpGain} XP`);
+            this.showToast(`✅ ¡Correcto! +${pts} pts · +${xpGain} XP${diffMult > 1 ? ' (x2 Difícil)' : ''}`);
         } else {
             this.showToast(`❌ Era "${track.title}" - ${track.artist}`);
             if (s.mode === 'sudden_death') {
@@ -3112,7 +3570,8 @@ const app = {
         s.active = false;
 
         let totalXP = s.xpEarned;
-        const gemsWon = Math.max(15, Math.floor(s.score / 25));
+        const diffMult = (s.diffCfg && s.diffCfg.mult) || 1;
+        const gemsWon = Math.max(15, Math.floor(s.score / 25)) * diffMult;
         const playedRounds = Math.max(1, s.round);
         const avgPerRound = s.score / playedRounds;
 
@@ -3158,7 +3617,7 @@ const app = {
             this.showToast('⚠️ No se pudieron cargar canciones para el duelo.');
             return;
         }
-        this.startArenaWithQueue(label, tracks.sort(() => Math.random() - 0.5), false, rival);
+        this.startArenaWithQueue(label, this.prioritizeUnplayedTracks(tracks), false, rival);
     },
 
     /* ==================== TIENDA & AVATAR 3D ==================== */
