@@ -3000,39 +3000,55 @@ const app = {
     },
 
     mountAdsterraBanners() {
-        const slots = document.querySelectorAll('[data-adsterra-slot]');
-        slots.forEach(slot => {
+        const slots = Array.from(document.querySelectorAll('[data-adsterra-slot]'));
+        if (!slots.length) return;
+
+        // El primer banner se monta directamente en el DOM principal para que Adsterra detecte play-quiz-spotify.vercel.app
+        const primarySlot = slots[0];
+        if (primarySlot && primarySlot.dataset.mounted !== '1') {
+            primarySlot.dataset.mounted = '1';
+            const adContainer = document.createElement('div');
+            adContainer.style.cssText = 'width:320px;min-height:50px;display:flex;justify-content:center;align-items:center;overflow:hidden;';
+            primarySlot.appendChild(adContainer);
+
+            window.atOptions = {
+                'key': '084f51691834517513366671a036c0f8',
+                'format': 'iframe',
+                'height': 50,
+                'width': 320,
+                'params': {}
+            };
+            const invokeScript = document.createElement('script');
+            invokeScript.type = 'text/javascript';
+            invokeScript.src = 'https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js';
+            adContainer.appendChild(invokeScript);
+        }
+
+        // Slots secundarios mediante iframe con Blob URL
+        slots.slice(1).forEach(slot => {
             if (slot.dataset.mounted === '1') return;
             slot.dataset.mounted = '1';
+            const htmlPayload = `<!DOCTYPE html><html><head><base href="${window.location.origin}/"></head><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '084f51691834517513366671a036c0f8',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                <\/script>
+                <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
+            </body></html>`;
+            const blob = new Blob([htmlPayload], { type: 'text/html' });
             const ifr = document.createElement('iframe');
+            ifr.src = URL.createObjectURL(blob);
             ifr.width = '320';
             ifr.height = '50';
             ifr.frameBorder = '0';
             ifr.scrolling = 'no';
-            ifr.style.border = 'none';
-            ifr.style.width = '320px';
-            ifr.style.height = '50px';
-            ifr.style.maxWidth = '100%';
-            ifr.style.overflow = 'hidden';
+            ifr.style.cssText = 'border:none;width:320px;height:50px;max-width:100%;overflow:hidden;';
             slot.appendChild(ifr);
-
-            const doc = ifr.contentWindow && ifr.contentWindow.document;
-            if (doc) {
-                doc.open();
-                doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
-                    <script type="text/javascript">
-                        atOptions = {
-                            'key' : '084f51691834517513366671a036c0f8',
-                            'format' : 'iframe',
-                            'height' : 50,
-                            'width' : 320,
-                            'params' : {}
-                        };
-                    <\/script>
-                    <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
-                </body></html>`);
-                doc.close();
-            }
         });
     }
 };
