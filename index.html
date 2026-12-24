@@ -151,6 +151,39 @@
             padding: 14px;
         }
 
+        .page-ad-layout {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 16px;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        .side-ad-rail {
+            display: none;
+            width: 168px;
+            min-height: 600px;
+            position: sticky;
+            top: 68px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 8px 4px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+        }
+
+        @media (min-width: 1060px) {
+            .side-ad-rail {
+                display: flex;
+            }
+        }
+
         .view-section {
             display: none;
             animation: fadeIn 0.22s ease;
@@ -1087,16 +1120,26 @@
         </div>
     </header>
 
-    <main class="container">
+    <div class="page-ad-layout">
+        <!-- Columna Lateral Izquierda de Publicidad (estilo portal web en PC) -->
+        <aside class="side-ad-rail" aria-label="Publicidad Lateral Izquierda">
+            <span class="ad-label">Publicidad</span>
+            <div id="adsterra-left-rail" style="width:160px;min-height:260px;display:flex;flex-direction:column;align-items:center;gap:10px;"></div>
+            <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;background:linear-gradient(135deg,#0f3926,#132f4c);border:1px solid rgba(0,245,212,0.4);border-radius:12px;padding:12px 8px;text-align:center;color:#f8fafc;font-size:12px;font-weight:800;width:100%;">
+                🎁 Patrocinador<br><span style="color:#00f5d4;font-size:11px;">+250 💎 Gratis</span>
+            </a>
+        </aside>
+
+    <main class="container" style="flex:1;margin:0;width:100%;">
 
         <!-- ==================== VISTA 1: INICIO ==================== -->
         <section id="view-home" class="view-section active">
 
-            <!-- Banner Superior Adsterra + Monetag -->
-            <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:66px;position:relative;">
-                <span class="ad-label">Publicidad</span>
-                <div id="adsterra-banner-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;"></div>
-                <a id="adsterraFallbackLink" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="display:none;text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
+            <!-- Banner Superior Grande estilo Portal Web (Adsterra + Monetag) -->
+            <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:90px;position:relative;">
+                <span class="ad-label">Publicidad • Patrocinado</span>
+                <div id="adsterra-banner-host" style="width:100%;max-width:680px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;position:relative;z-index:2;"></div>
+                <a id="adsterraFallbackLink" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="display:inline-block;text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:6px 12px;">
                     🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
                 </a>
             </div>
@@ -1201,9 +1244,9 @@
             </div>
 
             <!-- Banner Inferior Adsterra + Patrocinado -->
-            <div class="ad-slot-wrapper" style="min-height:64px;">
+            <div class="ad-slot-wrapper" style="min-height:90px;">
                 <span class="ad-label">Publicidad • Patrocinador</span>
-                <div id="adsterra-bottom-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;"></div>
+                <div id="adsterra-bottom-host" style="width:100%;max-width:680px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;"></div>
                 <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:6px 12px;">
                     🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
                 </a>
@@ -1345,6 +1388,16 @@
         </section>
 
     </main>
+
+        <!-- Columna Lateral Derecha de Publicidad (estilo portal web en PC) -->
+        <aside class="side-ad-rail" aria-label="Publicidad Lateral Derecha">
+            <span class="ad-label">Publicidad</span>
+            <div id="adsterra-right-rail" style="width:160px;min-height:260px;display:flex;flex-direction:column;align-items:center;gap:10px;"></div>
+            <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;background:linear-gradient(135deg,#43230d,#171426);border:1px solid rgba(250,204,21,0.45);border-radius:12px;padding:12px 8px;text-align:center;color:#f8fafc;font-size:12px;font-weight:800;width:100%;">
+                ⚡ Bonus Torneo<br><span style="color:#facc15;font-size:11px;">+250 💎 Gratis</span>
+            </a>
+        </aside>
+    </div>
 
     <!-- Navegación Inferior -->
     <nav class="bottom-nav">
@@ -3350,52 +3403,64 @@ const app = {
         }
     },
 
+    createIsolatedAdsterraIframe(width = 320, height = 50) {
+        const iframe = document.createElement('iframe');
+        iframe.width = String(width);
+        iframe.height = String(height);
+        iframe.style.border = 'none';
+        iframe.style.overflow = 'hidden';
+        iframe.style.maxWidth = '100%';
+        iframe.scrolling = 'no';
+        iframe.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '084f51691834517513366671a036c0f8',
+                    'format' : 'iframe',
+                    'height' : ${height},
+                    'width' : ${width},
+                    'params' : {}
+                };
+            <\/script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
+        </body></html>`;
+        return iframe;
+    },
+
     loadAdsterraSlots() {
         const topHost = document.getElementById('adsterra-banner-host');
         if (topHost && !topHost.dataset.loaded) {
             topHost.dataset.loaded = '1';
-            window.atOptions = {
-                key: '084f51691834517513366671a036c0f8',
-                format: 'iframe',
-                height: 50,
-                width: 320,
-                params: {}
-            };
-            const s = document.createElement('script');
-            s.type = 'text/javascript';
-            s.src = 'https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js';
-            topHost.appendChild(s);
+            topHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
+            if (window.innerWidth >= 720) {
+                topHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
+            }
         }
 
         const bottomHost = document.getElementById('adsterra-bottom-host');
         if (bottomHost && !bottomHost.dataset.loaded) {
             bottomHost.dataset.loaded = '1';
-            setTimeout(() => {
-                window.atOptions = {
-                    key: '084f51691834517513366671a036c0f8',
-                    format: 'iframe',
-                    height: 50,
-                    width: 320,
-                    params: {}
-                };
-                const s2 = document.createElement('script');
-                s2.type = 'text/javascript';
-                s2.src = 'https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js';
-                bottomHost.appendChild(s2);
-            }, 1200);
+            bottomHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
+            if (window.innerWidth >= 720) {
+                bottomHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
+            }
+        }
+
+        const leftRail = document.getElementById('adsterra-left-rail');
+        if (leftRail && !leftRail.dataset.loaded && window.innerWidth >= 1060) {
+            leftRail.dataset.loaded = '1';
+            leftRail.appendChild(this.createIsolatedAdsterraIframe(160, 250));
+        }
+
+        const rightRail = document.getElementById('adsterra-right-rail');
+        if (rightRail && !rightRail.dataset.loaded && window.innerWidth >= 1060) {
+            rightRail.dataset.loaded = '1';
+            rightRail.appendChild(this.createIsolatedAdsterraIframe(160, 250));
         }
     },
 
     checkAdBannerFallback() {
-        setTimeout(() => {
-            const host = document.getElementById('adsterra-banner-host');
-            const fb = document.getElementById('adsterraFallbackLink');
-            if (!host || !fb) return;
-            const hasIframe = host.querySelector('iframe');
-            if (!hasIframe || host.offsetHeight < 20) {
-                fb.style.display = 'inline-block';
-            }
-        }, 3500);
+        const fb = document.getElementById('adsterraFallbackLink');
+        if (fb) fb.style.display = 'inline-block';
     }
 };
 
