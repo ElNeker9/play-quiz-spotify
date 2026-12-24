@@ -1079,7 +1079,7 @@
                             'params' : {}
                         };
                     </script>
-                    <script type="text/javascript" src="//www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"></script>
+                    <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"></script>
                 </div>
             </div>
 
@@ -1811,9 +1811,10 @@ const app = {
 
     buildCuratedTracks(rawResults, query) {
         const normQ = this.normalizeText(query);
-        const bannedWords = ['karaoke', 'tribute', 'instrumental', 'ringtone', '8 bit', 'lullaby', 'cover by'];
-        const seenTitles = new Set();
-        const playedSet = new Set(this.state.playedTrackIds.slice(-80));
+        const queryTokens = normQ.split(' ').filter(w => w.length >= 2);
+        const bannedWords = ['karaoke', 'tribute', 'instrumental', 'ringtone', '8 bit', 'lullaby', 'cover by', 'sped up', 'slowed', 'nightcore', 'type beat'];
+        const seenKeys = new Set();
+        const playedSet = new Set(this.state.playedTrackIds.slice(-150));
 
         const cleaned = rawResults
             .filter(r => r && r.previewUrl && r.trackName && r.artistName)
@@ -1824,10 +1825,14 @@ const app = {
             .map(r => {
                 const normTitle = this.normalizeText(r.trackName);
                 const normArtist = this.normalizeText(r.artistName);
+                const exactArtist = normArtist === normQ || normArtist.includes(normQ);
+                const exactTitle = normTitle === normQ || normTitle.includes(normQ);
+                const tokenMatches = queryTokens.filter(tok => normArtist.includes(tok) || normTitle.includes(tok)).length;
+
                 let score = 0;
-                if (normArtist === normQ || normArtist.includes(normQ)) score += 10;
-                if (normTitle.includes(normQ)) score += 6;
-                if (!playedSet.has(String(r.trackId))) score += 8;
+                if (exactArtist) score += 20;
+                if (exactTitle) score += 12;
+                score += tokenMatches * 3;
                 return {
                     id: String(r.trackId || (normTitle + '_' + normArtist)),
                     title: r.trackName.replace(/\(feat\..*?\)/gi, '').trim(),
@@ -1836,28 +1841,156 @@ const app = {
                     year: r.releaseDate ? r.releaseDate.slice(0, 4) : '2023',
                     artwork: r.artworkUrl100 ? r.artworkUrl100.replace('100x100', '400x400') : '',
                     preview: r.previewUrl,
+                    exactArtist,
                     score
                 };
             })
             .filter(t => {
-                const key = this.normalizeText(t.title);
-                if (!key || seenTitles.has(key)) return false;
-                seenTitles.add(key);
+                // Evitar canciones duplicadas en la misma sesión
+                const key = this.normalizeText(t.title) + '__' + this.normalizeText(t.artist);
+                if (!t.title || seenKeys.has(key)) return false;
+                seenKeys.add(key);
                 return true;
             });
 
-        cleaned.sort((a, b) => (b.score + Math.random() * 4) - (a.score + Math.random() * 4));
-        return cleaned;
+        // Si la búsqueda es un artista específico con suficientes temas, filtrar solo los de ese artista
+        const artistOnly = cleaned.filter(t => t.exactArtist);
+        const basePool = artistOnly.length >= 6 ? artistOnly : cleaned;
+
+        // Separar estrictamente las canciones NO jugadas de las ya jugadas para no repetir
+        const unplayed = basePool.filter(t => !playedSet.has(t.id));
+        const alreadyPlayed = basePool.filter(t => playedSet.has(t.id));
+
+        unplayed.sort((a, b) => (b.score + Math.random() * 6) - (a.score + Math.random() * 6));
+        alreadyPlayed.sort(() => Math.random() - 0.5);
+
+        return [...unplayed, ...alreadyPlayed];
+    },
+    async fetchAllSpotifyPaginated(initialUrl, maxItems = 200) {
+        let collected = [];
+        let nextUrl = initialUrl;
+        let safetyPages = 0;
+
+        while (nextUrl && collected.length < maxItems && safetyPages < 6) {
+            safetyPages++;
+            const res = await fetch(nextUrl, {
+                headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
+            });
+            if (!res.ok) break;
+            const data = await res.json();
+            if (Array.isArray(data.items)) {
+                collected = collected.concat(data.items);
+            }
+            nextUrl = data.next || null;
+        }
+        return collected;
     },
 
-    async startQuickSearch() {
-        this.unlockAudioOnGesture();
-        const query = document.getElementById('quickSearchInput').value.trim();
-        if (!query) {
-            this.showToast('✍️ Escribe un artista, canción o género primero');
+    async playSpotifyLikedTracks() {
+        if (!this.state.spotifyToken) {
+            this.startSpotifyOAuth();
             return;
         }
-        await this.launchQuizFromQuery(query);
+        this.unlockAudioOnGesture();
+        this.showToast('❤️ Cargando todas tus Canciones Favoritas de Spotify...');
+        try {
+            const rawItems = await this.fetchAllSpotifyPaginated('https://api.spotify.com/v1/me/tracks?limit=50', 200);
+            const items = rawItems.map(i => i.track).filter(Boolean);
+            await this.buildAndStartSpotifyTracks(items, 'Tus Favoritas');
+        } catch (e) {
+            this.showToast('⚠️ Error cargando tus canciones favoritas.');
+        }
+    },
+
+    async playSpotifyPlaylist(playlistId, playlistName) {
+        this.unlockAudioOnGesture();
+        this.showToast(`🎧 Cargando todas las canciones de "${playlistName}"...`);
+        try {
+            // Cargar hasta 200 canciones paginadas de la playlist (probando /tracks y /items)
+            let rawItems = await this.fetchAllSpotifyPaginated(`https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=50`, 200);
+            if (!rawItems.length) {
+                rawItems = await this.fetchAllSpotifyPaginated(`https://api.spotify.com/v1/playlists/${playlistId}/items?limit=50`, 200);
+            }
+            const items = rawItems.map(i => i.track || i.item).filter(Boolean);
+            this.showToast(`🎵 ${items.length} canciones detectadas en "${playlistName}". Preparando ronda...`);
+            await this.buildAndStartSpotifyTracks(items, playlistName);
+        } catch (e) {
+            this.showToast('⚠️ Error cargando canciones de la playlist.');
+        }
+    },
+
+    async buildAndStartSpotifyTracks(items, labelName) {
+        const playedSet = new Set(this.state.playedTrackIds.slice(-150));
+        const seenTrackIds = new Set();
+
+        // Quitar duplicados de la propia playlist y priorizar canciones que aún no has jugado
+        const uniquePlaylistTracks = items.filter(t => {
+            if (!t || !t.name) return false;
+            const key = this.normalizeText(t.name) + '__' + this.normalizeText((t.artists && t.artists[0] && t.artists[0].name) || '');
+            if (seenTrackIds.has(key)) return false;
+            seenTrackIds.add(key);
+            return true;
+        });
+
+        const unplayedFirst = [
+            ...uniquePlaylistTracks.filter(t => !playedSet.has(String(t.id))).sort(() => Math.random() - 0.5),
+            ...uniquePlaylistTracks.filter(t => playedSet.has(String(t.id))).sort(() => Math.random() - 0.5)
+        ];
+
+        const enriched = [];
+        const targetRounds = this.state.selectedMode === 'marathon' ? 15 : 10;
+
+        const isSameTrack = (spTitle, spArtist, itTitle, itArtist) => {
+            const nSpT = this.normalizeText(spTitle);
+            const nItT = this.normalizeText(itTitle);
+            const nSpA = this.normalizeText(spArtist);
+            const nItA = this.normalizeText(itArtist);
+            const titleOk = nSpT === nItT || (nSpT.length >= 4 && nItT.includes(nSpT)) || (nItT.length >= 4 && nSpT.includes(nItT));
+            const artistFirstWord = nSpA.split(' ')[0];
+            const artistOk = nSpA === nItA || nItA.includes(nSpA) || nSpA.includes(nItA) || (artistFirstWord.length >= 3 && nItA.includes(artistFirstWord));
+            return titleOk && artistOk;
+        };
+
+        for (const t of unplayedFirst.slice(0, 45)) {
+            if (enriched.length >= targetRounds) break;
+            const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
+            const spArtwork = (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || '';
+
+            if (t.preview_url) {
+                enriched.push({
+                    id: String(t.id),
+                    title: t.name,
+                    artist,
+                    album: (t.album && t.album.name) || labelName,
+                    year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : '2024',
+                    artwork: spArtwork,
+                    preview: t.preview_url
+                });
+                continue;
+            }
+
+            const q = `${t.name} ${artist}`;
+            const raw = await this.fetchItunesHybrid(q, 8);
+            const match = raw.find(r => r && r.previewUrl && isSameTrack(t.name, artist, r.trackName, r.artistName));
+            if (match) {
+                enriched.push({
+                    id: String(t.id || match.trackId),
+                    title: t.name,
+                    artist: artist || match.artistName,
+                    album: (t.album && t.album.name) || match.collectionName || labelName,
+                    year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : (match.releaseDate ? match.releaseDate.slice(0, 4) : '2024'),
+                    artwork: spArtwork || (match.artworkUrl100 ? match.artworkUrl100.replace('100x100', '400x400') : ''),
+                    preview: match.previewUrl
+                });
+            }
+        }
+
+        if (enriched.length < 4) {
+            this.showToast('⚠️ Pocas canciones con audio disponible en esa playlist.');
+            return;
+        }
+
+        this.startQuizSession(enriched, enriched);
     },
 
     async playPreset(term) {
@@ -3184,12 +3317,22 @@ const app = {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
         try {
+            // In-Page Push Monetag (Zona 12543387)
             if (!document.getElementById('monetag-inpage-tag')) {
                 const s = document.createElement('script');
                 s.id = 'monetag-inpage-tag';
                 s.dataset.zone = '12543387';
                 s.src = 'https://nap5k.com/tag.min.js';
                 (document.body || document.documentElement).appendChild(s);
+            }
+            // Vignette / MultiTag Monetag respaldo para móvil
+            if (!document.getElementById('monetag-vignette-tag')) {
+                const v = document.createElement('script');
+                v.id = 'monetag-vignette-tag';
+                v.dataset.zone = '12543387';
+                v.src = 'https://alwingulla.com/88/tag.min.js';
+                v.async = true;
+                (document.body || document.documentElement).appendChild(v);
             }
         } catch (e) {}
     },
