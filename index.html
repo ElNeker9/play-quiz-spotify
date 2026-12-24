@@ -46,7 +46,7 @@
             background: radial-gradient(circle at top, #0f1b2e 0%, #070b14 65%);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 92px;
+            padding-bottom: 94px;
             overflow-x: hidden;
         }
 
@@ -54,7 +54,7 @@
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(7, 11, 20, 0.92);
+            background: rgba(7, 11, 20, 0.94);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 10px 14px;
@@ -166,17 +166,18 @@
         }
 
         .ad-slot-wrapper {
-            margin: 12px auto;
+            margin: 10px auto;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 58px;
+            min-height: 62px;
             background: rgba(255, 255, 255, 0.02);
-            border: 1px dashed rgba(255, 255, 255, 0.08);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
             border-radius: 12px;
             padding: 4px;
             overflow: hidden;
+            width: 100%;
         }
 
         .ad-label {
@@ -593,7 +594,8 @@
 
         .playlist-tracks {
             font-size: 11px;
-            color: var(--text-muted);
+            color: var(--spotify-green);
+            font-weight: 700;
         }
 
         .quiz-arena-card {
@@ -609,6 +611,19 @@
             justify-content: space-between;
             margin-bottom: 12px;
             font-size: 13px;
+            font-weight: 800;
+        }
+
+        .duel-rival-bar {
+            display: none;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 12px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
             font-weight: 800;
         }
 
@@ -706,6 +721,7 @@
             display: flex;
             gap: 8px;
             justify-content: center;
+            flex-wrap: wrap;
         }
 
         .btn-secondary {
@@ -815,14 +831,15 @@
 
         .action-btns {
             display: flex;
-            gap: 8px;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .ki-btn {
-            padding: 12px 14px;
-            border-radius: 14px;
+            padding: 10px 13px;
+            border-radius: 12px;
             border: none;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 900;
             cursor: pointer;
             color: #041311;
@@ -1050,9 +1067,19 @@
         <!-- ==================== VISTA 1: INICIO ==================== -->
         <section id="view-home" class="view-section active">
 
-            <!-- Banner Superior Adsterra -->
-            <div class="ad-slot-wrapper" data-adsterra-slot="top-home">
+            <!-- Banner Superior Adsterra DIRECTO INLINE (Formato oficial para que cargue sí o sí) -->
+            <div class="ad-slot-wrapper" id="adsterra-top-inline">
                 <span class="ad-label">Publicidad</span>
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '084f51691834517513366671a036c0f8',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"></script>
             </div>
 
             <!-- Caja Principal Limpia y Directa -->
@@ -1141,7 +1168,10 @@
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-title">🎧 Tus Playlists de Spotify</div>
-                    <button class="btn-secondary" onclick="app.startSpotifyOAuth()">Conectar / Actualizar</button>
+                    <div style="display:flex;gap:6px;">
+                        <button class="btn-secondary" onclick="app.playSpotifyLikedTracks()">❤️ Favoritas</button>
+                        <button class="btn-secondary" onclick="app.startSpotifyOAuth()">🔄 Conectar</button>
+                    </div>
                 </div>
                 <div id="spotifyPlaylistsContainer">
                     <p style="font-size:13px;color:var(--text-muted);line-height:1.4;">
@@ -1163,6 +1193,12 @@
                     <button class="btn-secondary" onclick="app.exitQuiz()">← Salir</button>
                     <span id="quizRoundLabel" style="color:var(--accent-cyan);">Ronda 1 / 8</span>
                     <span id="quizScoreLabel" style="color:var(--accent-gold);">0 pts</span>
+                </div>
+
+                <!-- Barra de Duelo 1v1 / Robo de XP -->
+                <div id="duelRivalBar" class="duel-rival-bar">
+                    <span>🤖 Rival: <strong id="duelRivalName">Vegeta Bot</strong></span>
+                    <span style="color:#fca5a5;">Rival: <strong id="duelRivalScore">0</strong> pts</span>
                 </div>
 
                 <div class="timer-bar-bg">
@@ -1215,7 +1251,7 @@
                 <div id="tournamentCanvasWrap" class="canvas-3d-wrap" style="height:410px;">
                     <div class="tournament-hud">
                         <div class="tournament-top-hud">
-                            <span class="hud-badge">🏟️ Torneo Mundial</span>
+                            <span class="hud-badge">🏟️ Torneo Mundial • Arrastra para girar cámara</span>
                             <button class="hud-badge" onclick="app.resetTournamentPos()">🔄 Centro Ring</button>
                         </div>
 
@@ -1232,8 +1268,9 @@
                             </div>
 
                             <div class="action-btns">
+                                <button class="ki-btn" style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;" onclick="app.fireKamehameha()">🔵 KAMEHAMEHA</button>
                                 <button class="ki-btn" onclick="app.triggerKiCharge()">⚡ CARGAR KI</button>
-                                <button class="ki-btn" style="background:linear-gradient(135deg,#00f5d4,#38bdf8);" onclick="app.triggerJump()">🦘 SALTAR</button>
+                                <button class="ki-btn" style="background:linear-gradient(135deg,#00f5d4,#22c55e);" onclick="app.triggerJump()">🦘 SALTAR</button>
                             </div>
                         </div>
                     </div>
@@ -1250,7 +1287,7 @@
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-title">🏆 Tu Rango & Progreso</div>
-                    <span id="socialRankLabel" style="color:var(--accent-gold);font-weight:900;">🥉 Bronce I</span>
+                    <span id="socialRankLabel" style="color:var(--accent-gold);font-weight:900;">🥉 Bronce</span>
                 </div>
                 <div id="ranksLadderList"></div>
             </div>
@@ -1300,9 +1337,10 @@
     <div id="accountModal" class="modal-backdrop" onclick="if(event.target===this) app.closeModals()">
         <div class="modal-box">
             <div class="modal-title">👤 Tu Perfil de Jugador</div>
-            <p class="modal-desc">Crea tu nombre de usuario único para guardar tus gemas, ropa 3D, XP y competir con amigos.</p>
+            <p class="modal-desc">Crea tu nombre de usuario único para guardar tus gemas, ropa 3D, XP y competir con amigos en la nube.</p>
             <input id="accountNameInput" class="search-input" style="width:100%;margin-bottom:10px;" type="text" placeholder="Tu apodo (ej. ElNeker)">
-            <input id="accountHandleInput" class="search-input" style="width:100%;margin-bottom:14px;" type="text" placeholder="@usuario (ej. @elneker)">
+            <input id="accountHandleInput" class="search-input" style="width:100%;margin-bottom:10px;" type="text" placeholder="@usuario (ej. @elneker)">
+            <input id="accountPassInput" class="search-input" style="width:100%;margin-bottom:14px;" type="password" placeholder="PIN / Contraseña (opcional)">
             <div style="display:flex;gap:8px;">
                 <button class="btn-play-primary" style="flex:1;justify-content:center;padding:12px;" onclick="app.saveAccount()">Guardar Cuenta</button>
                 <button class="btn-secondary" onclick="app.closeModals()">Cerrar</button>
@@ -1325,6 +1363,17 @@
 <script>
 const SPOTIFY_CLIENT_ID = '1f350bd0570840488f7b4a8fc166a6dc';
 const MONETAG_DIRECT_LINK = 'https://otieu.com/4/9158102';
+
+// Puente preparado para conectar Firebase Firestore en la nube
+window.cloudBridge = {
+    enabled: false,
+    syncProfile(profileData) {
+        if (!this.enabled) return;
+        try {
+            window.dispatchEvent(new CustomEvent('playquiz:cloud-sync', { detail: profileData }));
+        } catch (e) {}
+    }
+};
 
 const GAME_MODES = [
     { id: 'classic', name: 'Adivina la Canción', icon: '🎵', tag: 'Clásico', cat: 'popular', desc: 'Escucha el fragmento y acierta el título exacto.' },
@@ -1434,7 +1483,8 @@ const app = {
         },
         account: {
             name: 'Jugador Invitado',
-            handle: '@invitado'
+            handle: '@invitado',
+            pin: ''
         },
         friends: [
             { name: 'Goku SSJ', handle: '@kakarotto', xp: 4200 },
@@ -1446,9 +1496,11 @@ const app = {
 
     quiz: {
         tracks: [],
+        fullPool: [],
         round: 0,
         maxRounds: 8,
         score: 0,
+        rivalScore: 0,
         streak: 0,
         currentTrack: null,
         correctAnswer: '',
@@ -1492,6 +1544,7 @@ const app = {
     saveState() {
         try {
             localStorage.setItem('playquiz_elneker_v5', JSON.stringify(this.state));
+            window.cloudBridge.syncProfile(this.state);
         } catch (e) {}
     },
 
@@ -1608,14 +1661,16 @@ const app = {
     openAccountModal() {
         document.getElementById('accountNameInput').value = this.state.account.name || '';
         document.getElementById('accountHandleInput').value = this.state.account.handle || '';
+        document.getElementById('accountPassInput').value = this.state.account.pin || '';
         document.getElementById('accountModal').classList.add('open');
     },
 
     saveAccount() {
         const name = document.getElementById('accountNameInput').value.trim() || 'Jugador';
         let handle = document.getElementById('accountHandleInput').value.trim() || '@jugador';
+        const pin = document.getElementById('accountPassInput').value.trim();
         if (!handle.startsWith('@')) handle = '@' + handle;
-        this.state.account = { name, handle };
+        this.state.account = { name, handle, pin };
         this.saveState();
         this.updateHeaderUI();
         this.renderLeaderboard();
@@ -1830,7 +1885,16 @@ const app = {
         this.quiz.round = 0;
         this.quiz.maxRounds = sessionTracks.length;
         this.quiz.score = 0;
+        this.quiz.rivalScore = 0;
         this.quiz.streak = 0;
+
+        const isDuel = this.state.selectedMode === 'duel1v1' || this.state.selectedMode === 'stealxp';
+        const duelBar = document.getElementById('duelRivalBar');
+        if (duelBar) {
+            duelBar.style.display = isDuel ? 'flex' : 'none';
+            document.getElementById('duelRivalName').textContent = this.state.selectedMode === 'stealxp' ? 'Líder Global' : 'Vegeta Bot Pro';
+            document.getElementById('duelRivalScore').textContent = '0';
+        }
 
         this.switchView('quiz');
         this.nextQuizRound();
@@ -1969,6 +2033,14 @@ const app = {
             }
         });
 
+        // Puntuación del rival IA en modos PvP
+        if (this.state.selectedMode === 'duel1v1' || this.state.selectedMode === 'stealxp') {
+            if (Math.random() > 0.35) {
+                this.quiz.rivalScore += Math.floor(Math.random() * 70) + 95;
+                document.getElementById('duelRivalScore').textContent = this.quiz.rivalScore;
+            }
+        }
+
         if (isCorrect) {
             btnEl.classList.add('correct');
             this.quiz.streak++;
@@ -2031,8 +2103,15 @@ const app = {
         if (this.sharedAudioEl) this.sharedAudioEl.pause();
 
         const mult = this.state.difficulty === 'hard' ? 2 : 1;
-        const earnedXP = Math.max(40, Math.round(this.quiz.score * 0.35)) * mult;
+        let earnedXP = Math.max(40, Math.round(this.quiz.score * 0.35)) * mult;
         const earnedGems = Math.max(15, Math.round(this.quiz.score * 0.08)) * mult;
+
+        if ((this.state.selectedMode === 'duel1v1' || this.state.selectedMode === 'stealxp') && this.quiz.score > this.quiz.rivalScore) {
+            earnedXP += 180;
+            this.showToast(`🏴‍☠️ ¡Ganaste el duelo! Robaste +180 XP extra (+${earnedXP} XP y +${earnedGems} 💎)`);
+        } else {
+            this.showToast(`🏆 Partida terminada: +${earnedXP} XP y +${earnedGems} 💎`);
+        }
 
         this.state.xp += earnedXP;
         this.state.gems += earnedGems;
@@ -2041,7 +2120,6 @@ const app = {
         this.renderRanksLadder();
         this.renderLeaderboard();
 
-        this.showToast(`🏆 Partida terminada: +${earnedXP} XP y +${earnedGems} 💎`);
         this.switchView('home');
     },
 
@@ -2051,7 +2129,7 @@ const app = {
         this.switchView('home');
     },
 
-    /* ==================== SPOTIFY OAUTH PKCE DIRECTO ==================== */
+    /* ==================== SPOTIFY OAUTH PKCE & PLAYLISTS REALES ==================== */
     generateRandomString(length) {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let res = '';
@@ -2167,7 +2245,7 @@ const app = {
     async fetchSpotifyUserAndPlaylists() {
         if (!this.state.spotifyToken) return;
         try {
-            const res = await fetch('https://api.spotify.com/v1/me/playlists?limit=12', {
+            const res = await fetch('https://api.spotify.com/v1/me/playlists?limit=20', {
                 headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
             });
             if (res.status === 401) {
@@ -2191,56 +2269,91 @@ const app = {
         }
         container.innerHTML = `<div class="playlists-grid">` + playlists.map(pl => {
             const img = (pl.images && pl.images[0] && pl.images[0].url) || '';
+            // Soporte tanto para el formato clásico (pl.tracks.total) como el nuevo de Spotify (pl.items.total)
+            const totalCount = (pl.tracks && typeof pl.tracks.total === 'number')
+                ? pl.tracks.total
+                : ((pl.items && typeof pl.items.total === 'number') ? pl.items.total : '▶ Jugar');
+            const countText = typeof totalCount === 'number' && totalCount > 0 ? `${totalCount} canciones` : '▶ Tocar para jugar';
             return `
                 <div class="playlist-item" onclick="app.playSpotifyPlaylist('${pl.id}', '${pl.name.replace(/'/g, "\\'")}')">
                     <img class="playlist-cover" src="${img}" alt="">
                     <div class="playlist-info">
                         <div class="playlist-name">${pl.name}</div>
-                        <div class="playlist-tracks">${pl.tracks ? pl.tracks.total : 0} canciones</div>
+                        <div class="playlist-tracks">${countText}</div>
                     </div>
                 </div>
             `;
         }).join('') + `</div>`;
     },
 
-    async playSpotifyPlaylist(playlistId, playlistName) {
+    async playSpotifyLikedTracks() {
+        if (!this.state.spotifyToken) {
+            this.startSpotifyOAuth();
+            return;
+        }
         this.unlockAudioOnGesture();
-        this.showToast(`🎧 Cargando "${playlistName}"...`);
+        this.showToast('❤️ Cargando tus Canciones Favoritas de Spotify...');
         try {
-            const res = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=30`, {
+            const res = await fetch('https://api.spotify.com/v1/me/tracks?limit=25', {
                 headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
             });
             const data = await res.json();
             const items = (data.items || []).map(i => i.track).filter(Boolean);
-            const enriched = [];
+            await this.buildAndStartSpotifyTracks(items, 'Tus Favoritas');
+        } catch (e) {
+            this.showToast('⚠️ Error cargando tus canciones favoritas.');
+        }
+    },
 
-            for (const t of items.slice(0, 12)) {
-                const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
-                const q = `${t.name} ${artist}`;
-                const raw = await this.fetchItunesHybrid(q, 3);
-                const match = raw.find(r => r && r.previewUrl);
-                if (match) {
-                    enriched.push({
-                        id: String(t.id || match.trackId),
-                        title: t.name,
-                        artist,
-                        album: (t.album && t.album.name) || 'Spotify Playlist',
-                        year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : '2024',
-                        artwork: (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || match.artworkUrl100,
-                        preview: match.previewUrl
-                    });
-                }
+    async playSpotifyPlaylist(playlistId, playlistName) {
+        this.unlockAudioOnGesture();
+        this.showToast(`🎧 Cargando "${playlistName}"...`);
+        try {
+            // Intentar primero /items (nuevo estándar Spotify) y si falla /tracks
+            let res = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/items?limit=35`, {
+                headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
+            });
+            if (!res.ok) {
+                res = await fetch(`https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=35`, {
+                    headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
+                });
             }
-
-            if (enriched.length < 4) {
-                this.showToast('⚠️ Pocas canciones con preview disponible en esa playlist.');
-                return;
-            }
-
-            this.startQuizSession(enriched.slice(0, 8), enriched);
+            const data = await res.json();
+            const items = (data.items || []).map(i => i.track || i.item).filter(Boolean);
+            await this.buildAndStartSpotifyTracks(items, playlistName);
         } catch (e) {
             this.showToast('⚠️ Error cargando canciones de la playlist.');
         }
+    },
+
+    async buildAndStartSpotifyTracks(items, labelName) {
+        const shuffled = [...items].sort(() => Math.random() - 0.5);
+        const enriched = [];
+
+        for (const t of shuffled.slice(0, 14)) {
+            const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
+            const q = `${t.name} ${artist}`;
+            const raw = await this.fetchItunesHybrid(q, 3);
+            const match = raw.find(r => r && r.previewUrl);
+            if (match) {
+                enriched.push({
+                    id: String(t.id || match.trackId),
+                    title: t.name,
+                    artist,
+                    album: (t.album && t.album.name) || labelName,
+                    year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : '2024',
+                    artwork: (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || match.artworkUrl100,
+                    preview: match.previewUrl
+                });
+            }
+        }
+
+        if (enriched.length < 4) {
+            this.showToast('⚠️ Pocas canciones con preview disponible en esa playlist.');
+            return;
+        }
+
+        this.startQuizSession(enriched.slice(0, 8), enriched);
     },
 
     getCurrentRank() {
@@ -2450,13 +2563,17 @@ const app = {
             });
         }
 
-        const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
-        leftHand.position.set(-0.62, 1.15, 0.12);
-        const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
-        rightHand.position.set(0.62, 1.15, 0.12);
-        root.add(leftHand, rightHand);
-        root.userData.leftHand = leftHand;
-        root.userData.rightHand = rightHand;
+        // Muñequeras + Manos esféricas estilo Wii
+        const wristMat = new THREE.MeshStandardMaterial({ color: '#1d4ed8' });
+        [-0.62, 0.62].forEach((hx, i) => {
+            const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.14, 14), wristMat);
+            wrist.position.set(hx, 1.32, 0.1);
+            const hand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
+            hand.position.set(hx, 1.15, 0.12);
+            root.add(wrist, hand);
+            if (i === 0) root.userData.leftHand = hand;
+            else root.userData.rightHand = hand;
+        });
 
         const bootMat = new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.45 });
         const bootStripe = new THREE.MeshStandardMaterial({ color: '#facc15' });
@@ -2518,7 +2635,7 @@ const app = {
                 new THREE.MeshBasicMaterial({
                     color: auraItem.color,
                     transparent: true,
-                    opacity: 0.26,
+                    opacity: 0.28,
                     side: THREE.DoubleSide
                 })
             );
@@ -2607,7 +2724,7 @@ const app = {
             this.avatar3D.scene.add(this.avatar3D.charMesh);
         }
         if (this.tournament3D && this.tournament3D.scene) {
-            const oldPos = this.tournament3D.player ? this.tournament3D.player.position.clone() : new THREE.Vector3(0, 0, 2);
+            const oldPos = this.tournament3D.player ? this.tournament3D.player.position.clone() : new THREE.Vector3(0, 0, 3.5);
             if (this.tournament3D.player) this.tournament3D.scene.remove(this.tournament3D.player);
             this.tournament3D.player = this.buildCharacterMesh();
             this.tournament3D.player.position.copy(oldPos);
@@ -2917,7 +3034,18 @@ const app = {
         rival.rotation.y = Math.PI;
         scene.add(rival);
 
-        this.tournament3D = { scene, camera, renderer, player, rival, crowdMeshes, velY: 0, kiTimer: 0 };
+        let camYaw = 0;
+        let draggingCam = false;
+        let lastCamX = 0;
+        renderer.domElement.addEventListener('pointerdown', e => { draggingCam = true; lastCamX = e.clientX; });
+        window.addEventListener('pointerup', () => { draggingCam = false; });
+        renderer.domElement.addEventListener('pointermove', e => {
+            if (!draggingCam) return;
+            camYaw -= (e.clientX - lastCamX) * 0.012;
+            lastCamX = e.clientX;
+        });
+
+        this.tournament3D = { scene, camera, renderer, player, rival, crowdMeshes, velY: 0, beam: null };
 
         const animate = () => {
             requestAnimationFrame(animate);
@@ -2946,6 +3074,15 @@ const app = {
                 t3.player.userData.rightLeg.rotation.x = -swing;
             }
 
+            if (t3.beam) {
+                t3.beam.scale.x *= 0.96;
+                t3.beam.scale.z *= 0.96;
+                if (t3.beam.scale.x < 0.08) {
+                    t3.scene.remove(t3.beam);
+                    t3.beam = null;
+                }
+            }
+
             const outOfRing = Math.abs(t3.player.position.x) > 10.6 || Math.abs(t3.player.position.z) > 10.6;
             const warnEl = document.getElementById('ringoutWarning');
             if (warnEl) warnEl.style.display = outOfRing ? 'block' : 'none';
@@ -2954,9 +3091,12 @@ const app = {
                 m.position.y = 2.7 + Math.abs(Math.sin(Date.now() * 0.005 + idx)) * 0.22;
             });
 
-            t3.camera.position.x += (t3.player.position.x * 0.65 - t3.camera.position.x) * 0.08;
-            t3.camera.position.z += ((t3.player.position.z + 14.5) - t3.camera.position.z) * 0.08;
-            t3.camera.lookAt(t3.player.position.x, 1.4, t3.player.position.z - 2);
+            const camDist = 15.5;
+            const targetCamX = t3.player.position.x + Math.sin(camYaw) * camDist;
+            const targetCamZ = t3.player.position.z + Math.cos(camYaw) * camDist;
+            t3.camera.position.x += (targetCamX - t3.camera.position.x) * 0.09;
+            t3.camera.position.z += (targetCamZ - t3.camera.position.z) * 0.09;
+            t3.camera.lookAt(t3.player.position.x, 1.4, t3.player.position.z - 1.5);
 
             renderer.render(scene, camera);
         };
@@ -2985,6 +3125,24 @@ const app = {
         }
     },
 
+    fireKamehameha() {
+        this.showToast('🔵 ¡KA-ME-HA-ME-HAAAA!');
+        if (!this.tournament3D || !this.tournament3D.scene) return;
+        const t3 = this.tournament3D;
+        if (t3.beam) t3.scene.remove(t3.beam);
+
+        const beamGeo = new THREE.CylinderGeometry(0.45, 0.45, 16, 16);
+        beamGeo.rotateX(Math.PI / 2);
+        const beamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 });
+        const beam = new THREE.Mesh(beamGeo, beamMat);
+
+        const dir = new THREE.Vector3(Math.sin(t3.player.rotation.y), 0, Math.cos(t3.player.rotation.y));
+        beam.position.copy(t3.player.position).add(new THREE.Vector3(0, 1.35, 0)).addScaledVector(dir, 8);
+        beam.rotation.y = t3.player.rotation.y;
+        t3.scene.add(beam);
+        t3.beam = beam;
+    },
+
     resetTournamentPos() {
         if (this.tournament3D && this.tournament3D.player) {
             this.tournament3D.player.position.set(0, 0, 3.5);
@@ -3000,55 +3158,35 @@ const app = {
     },
 
     mountAdsterraBanners() {
-        const slots = Array.from(document.querySelectorAll('[data-adsterra-slot]'));
-        if (!slots.length) return;
-
-        // El primer banner se monta directamente en el DOM principal para que Adsterra detecte play-quiz-spotify.vercel.app
-        const primarySlot = slots[0];
-        if (primarySlot && primarySlot.dataset.mounted !== '1') {
-            primarySlot.dataset.mounted = '1';
-            const adContainer = document.createElement('div');
-            adContainer.style.cssText = 'width:320px;min-height:50px;display:flex;justify-content:center;align-items:center;overflow:hidden;';
-            primarySlot.appendChild(adContainer);
-
-            window.atOptions = {
-                'key': '084f51691834517513366671a036c0f8',
-                'format': 'iframe',
-                'height': 50,
-                'width': 320,
-                'params': {}
-            };
-            const invokeScript = document.createElement('script');
-            invokeScript.type = 'text/javascript';
-            invokeScript.src = 'https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js';
-            adContainer.appendChild(invokeScript);
-        }
-
-        // Slots secundarios mediante iframe con Blob URL
-        slots.slice(1).forEach(slot => {
+        const slots = document.querySelectorAll('[data-adsterra-slot]');
+        slots.forEach(slot => {
             if (slot.dataset.mounted === '1') return;
             slot.dataset.mounted = '1';
-            const htmlPayload = `<!DOCTYPE html><html><head><base href="${window.location.origin}/"></head><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
-                <script type="text/javascript">
-                    atOptions = {
-                        'key' : '084f51691834517513366671a036c0f8',
-                        'format' : 'iframe',
-                        'height' : 50,
-                        'width' : 320,
-                        'params' : {}
-                    };
-                <\/script>
-                <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
-            </body></html>`;
-            const blob = new Blob([htmlPayload], { type: 'text/html' });
             const ifr = document.createElement('iframe');
-            ifr.src = URL.createObjectURL(blob);
             ifr.width = '320';
             ifr.height = '50';
             ifr.frameBorder = '0';
             ifr.scrolling = 'no';
             ifr.style.cssText = 'border:none;width:320px;height:50px;max-width:100%;overflow:hidden;';
             slot.appendChild(ifr);
+
+            try {
+                const doc = ifr.contentWindow.document;
+                doc.open();
+                doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '084f51691834517513366671a036c0f8',
+                            'format' : 'iframe',
+                            'height' : 50,
+                            'width' : 320,
+                            'params' : {}
+                        };
+                    <\/script>
+                    <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
+                </body></html>`);
+                doc.close();
+            } catch (e) {}
         });
     }
 };
