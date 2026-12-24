@@ -220,6 +220,65 @@
             margin-bottom: 3px;
         }
 
+        .visual-ad-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            max-width: 660px;
+            min-height: 68px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            background: linear-gradient(115deg, #172554 0%, #1e1b4b 50%, #3b0764 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .visual-ad-banner:hover {
+            transform: translateY(-1px);
+            border-color: #00f5d4;
+        }
+
+        .visual-ad-badge {
+            background: rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .visual-ad-cta {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 900;
+            padding: 8px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+        }
+
+        .visual-side-banner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 156px;
+            min-height: 290px;
+            padding: 16px 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: center;
+            background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 55%, #311042 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.4);
+            color: #f8fafc;
+        }
+
         .hero-play-card {
             background: linear-gradient(160deg, #132238 0%, #0d1526 100%);
             border: 1.5px solid rgba(30, 215, 96, 0.35);
@@ -781,10 +840,133 @@
             touch-action: none;
         }
 
+        .canvas-3d-wrap.expanded-arena {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 95 !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+        }
+
         .canvas-3d-wrap canvas {
             width: 100% !important;
             height: 100% !important;
             display: block;
+        }
+
+        .ps-controller-overlay {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+            pointer-events: auto;
+            gap: 8px;
+        }
+
+        .ps-dpad-pad {
+            position: relative;
+            width: 126px;
+            height: 126px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            backdrop-filter: blur(6px);
+            flex-shrink: 0;
+        }
+
+        .ps-dir-btn {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-radius: 10px;
+            color: #f8fafc;
+            font-size: 16px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .ps-dir-btn:active {
+            background: #00f5d4;
+            color: #041311;
+            transform: scale(0.92);
+        }
+
+        .ps-face-pad {
+            position: relative;
+            width: 146px;
+            height: 146px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            backdrop-filter: blur(6px);
+            flex-shrink: 0;
+        }
+
+        .ps-face-btn {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #334155, #0f172a);
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+            line-height: 1;
+        }
+
+        .ps-face-btn small {
+            font-size: 7px;
+            font-weight: 800;
+            color: #e2e8f0;
+            margin-top: 1px;
+            letter-spacing: 0.2px;
+        }
+
+        .ps-face-btn:active {
+            transform: scale(0.9);
+            filter: brightness(1.3);
+        }
+
+        .ps-shoulder-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            pointer-events: auto;
+            margin-bottom: 4px;
+        }
+
+        .ps-shoulder-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid rgba(250, 204, 21, 0.55);
+            color: #fef08a;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .ps-shoulder-btn:active {
+            background: #facc15;
+            color: #090d16;
         }
 
         .tournament-hud {
@@ -1121,13 +1303,30 @@
     </header>
 
     <div class="page-ad-layout">
-        <!-- Columna Lateral Izquierda de Publicidad (estilo portal web en PC) -->
+        <!-- Columna Lateral Izquierda de Publicidad (160x600 Adsterra) -->
         <aside class="side-ad-rail" aria-label="Publicidad Lateral Izquierda">
             <span class="ad-label">Publicidad</span>
-            <div id="adsterra-left-rail" style="width:160px;min-height:260px;display:flex;flex-direction:column;align-items:center;gap:10px;"></div>
-            <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;background:linear-gradient(135deg,#0f3926,#132f4c);border:1px solid rgba(0,245,212,0.4);border-radius:12px;padding:12px 8px;text-align:center;color:#f8fafc;font-size:12px;font-weight:800;width:100%;">
-                🎁 Patrocinador<br><span style="color:#00f5d4;font-size:11px;">+250 💎 Gratis</span>
-            </a>
+            <div id="adsterra-left-host" style="width:160px;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '127433d2a7c1d0f54eece2cacfe6dbf2',
+                        'format' : 'iframe',
+                        'height' : 600,
+                        'width' : 160,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="https://www.highperformanceformat.com/127433d2a7c1d0f54eece2cacfe6dbf2/invoke.js"></script>
+                <a id="adsterraLeftFallback" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" class="visual-side-banner">
+                    <span class="visual-ad-badge">Anuncio</span>
+                    <div style="font-size:38px;">🎧</div>
+                    <div>
+                        <div style="font-size:14px;font-weight:900;color:#fff;margin-bottom:4px;">PLAYLIST PRO</div>
+                        <div style="font-size:11px;color:#94a3b8;line-height:1.3;">Desbloquea recompensas VIP y +250 Gemas</div>
+                    </div>
+                    <span class="visual-ad-cta" style="width:100%;">Abrir →</span>
+                </a>
+            </div>
         </aside>
 
     <main class="container" style="flex:1;margin:0;width:100%;">
@@ -1135,12 +1334,44 @@
         <!-- ==================== VISTA 1: INICIO ==================== -->
         <section id="view-home" class="view-section active">
 
-            <!-- Banner Superior Grande estilo Portal Web (Adsterra + Monetag) -->
-            <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:90px;position:relative;">
-                <span class="ad-label">Publicidad • Patrocinado</span>
-                <div id="adsterra-banner-host" style="width:100%;max-width:680px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;position:relative;z-index:2;"></div>
-                <a id="adsterraFallbackLink" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="display:inline-block;text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:6px 12px;">
-                    🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
+            <!-- Banner Superior Adsterra (728x90 PC / 320x50 Móvil) -->
+            <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:96px;position:relative;overflow-x:auto;">
+                <span class="ad-label">Publicidad</span>
+                <div id="adsterra-banner-host" style="width:100%;display:flex;justify-content:center;align-items:center;">
+                    <script type="text/javascript">
+                        if (window.innerWidth >= 768) {
+                            atOptions = {
+                                'key' : '9f095fb5abb480747f15ec2839906da3',
+                                'format' : 'iframe',
+                                'height' : 90,
+                                'width' : 728,
+                                'params' : {}
+                            };
+                            document.write('<scr' + 'ipt type="text/javascript" src="https://www.highperformanceformat.com/9f095fb5abb480747f15ec2839906da3/invoke.js"></scr' + 'ipt>');
+                        } else {
+                            atOptions = {
+                                'key' : '5fa4ed8f015f55e3120614ea5c62377e',
+                                'format' : 'iframe',
+                                'height' : 50,
+                                'width' : 320,
+                                'params' : {}
+                            };
+                            document.write('<scr' + 'ipt type="text/javascript" src="https://www.highperformanceformat.com/5fa4ed8f015f55e3120614ea5c62377e/invoke.js"></scr' + 'ipt>');
+                        }
+                    </script>
+                </div>
+                <a id="adsterraFallbackLink" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" class="visual-ad-banner" style="margin-top:4px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="font-size:28px;">💎</span>
+                        <div>
+                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                                <span class="visual-ad-badge">Patrocinado</span>
+                                <span style="font-size:14px;font-weight:900;color:#ffffff;">Recompensa Diaria +250 Gemas</span>
+                            </div>
+                            <div style="font-size:11px;color:#cbd5e1;">Explora la oferta del patrocinador y desbloquea trajes 3D</div>
+                        </div>
+                    </div>
+                    <span class="visual-ad-cta">Abrir ›</span>
                 </a>
             </div>
 
@@ -1238,17 +1469,38 @@
                 </div>
                 <div id="spotifyPlaylistsContainer">
                     <p style="font-size:13px;color:var(--text-muted);line-height:1.4;">
-                        Vincula tu cuenta oficial de <strong>Spotify</strong> para jugar con todas tus playlists y canciones guardadas.
+                        Pulsa <strong>Conectar</strong> para iniciar sesión con tu cuenta oficial de Spotify y jugar al instante con todas las canciones de tus playlists y tus Favoritas sin repetir temas.
                     </p>
                 </div>
             </div>
 
-            <!-- Banner Inferior Adsterra + Patrocinado -->
-            <div class="ad-slot-wrapper" style="min-height:90px;">
-                <span class="ad-label">Publicidad • Patrocinador</span>
-                <div id="adsterra-bottom-host" style="width:100%;max-width:680px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;"></div>
-                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:6px 12px;">
-                    🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
+            <!-- Banner Inferior Adsterra 300x250 -->
+            <div class="ad-slot-wrapper" style="min-height:260px;">
+                <span class="ad-label">Publicidad</span>
+                <div id="adsterra-bottom-host" style="width:100%;display:flex;justify-content:center;align-items:center;">
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '3f37c1b1826ee4484eb7f8941c3079d7',
+                            'format' : 'iframe',
+                            'height' : 250,
+                            'width' : 300,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="https://www.highperformanceformat.com/3f37c1b1826ee4484eb7f8941c3079d7/invoke.js"></script>
+                </div>
+                <a id="adsterraBottomFallback" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" class="visual-ad-banner" style="margin-top:6px;background:linear-gradient(115deg,#064e3b 0%,#0f172a 55%,#1e3a8a 100%);border-color:rgba(30,215,96,0.45);">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span style="font-size:28px;">🐉</span>
+                        <div>
+                            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                                <span class="visual-ad-badge">Anuncio</span>
+                                <span style="font-size:14px;font-weight:900;color:#ffffff;">Pack Super Saiyan & Auras Ki</span>
+                            </div>
+                            <div style="font-size:11px;color:#cbd5e1;">Consigue +250 Gemas gratis visitando el enlace patrocinado</div>
+                        </div>
+                    </div>
+                    <span class="visual-ad-cta">Reclamar ›</span>
                 </a>
             </div>
         </section>
@@ -1292,11 +1544,47 @@
         <section id="view-avatar" class="view-section">
             <div class="section-card">
                 <div class="section-header">
-                    <div class="section-title">👕 Estudio Avatar 3D</div>
-                    <button class="btn-secondary" onclick="app.openRewardModal()">+1.000 💎 Gratis</button>
+                    <div class="section-title">👕 Estudio Avatar 3D • Xenoverse</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button id="clearPreviewBtn" class="btn-secondary" style="display:none;border-color:#facc15;color:#fef08a;" onclick="app.clearPreviewItem()">↩ Quitar Prueba</button>
+                        <button class="btn-secondary" onclick="app.openRewardModal()">+1.000 💎 Gratis</button>
+                    </div>
                 </div>
 
-                <div id="avatarCanvasWrap" class="canvas-3d-wrap"></div>
+                <!-- Selector de Color Personalizado para Prendas y Accesorios -->
+                <div id="customColorBar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:8px 12px;margin-bottom:10px;flex-wrap:wrap;">
+                    <span style="font-size:11px;font-weight:900;color:#00f5d4;">🎨 Personalizar Color:</span>
+                    <select id="colorTargetCat" onchange="app.syncColorPickerFromEquipped()" style="background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;">
+                        <option value="hair">💇 Peinado</option>
+                        <option value="top">👕 Camiseta/Armadura</option>
+                        <option value="pants">👖 Pantalón</option>
+                        <option value="aura">🔥 Aura Ki</option>
+                        <option value="accessory">🕶️ Accesorio</option>
+                        <option value="weapon">⚔️ Espada/Arma</option>
+                        <option value="skin">🎨 Piel/Raza</option>
+                    </select>
+                    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                        <button onclick="app.applyCustomItemColor('#f97316')" style="width:20px;height:20px;border-radius:50%;background:#f97316;border:1.5px solid #fff;cursor:pointer;" title="Naranja Goku"></button>
+                        <button onclick="app.applyCustomItemColor('#facc15')" style="width:20px;height:20px;border-radius:50%;background:#facc15;border:1.5px solid #fff;cursor:pointer;" title="Dorado SSJ"></button>
+                        <button onclick="app.applyCustomItemColor('#00f5d4')" style="width:20px;height:20px;border-radius:50%;background:#00f5d4;border:1.5px solid #fff;cursor:pointer;" title="Azul Divino"></button>
+                        <button onclick="app.applyCustomItemColor('#ef4444')" style="width:20px;height:20px;border-radius:50%;background:#ef4444;border:1.5px solid #fff;cursor:pointer;" title="Rojo God"></button>
+                        <button onclick="app.applyCustomItemColor('#a855f7')" style="width:20px;height:20px;border-radius:50%;background:#a855f7;border:1.5px solid #fff;cursor:pointer;" title="Púrpura Ego"></button>
+                        <button onclick="app.applyCustomItemColor('#111827')" style="width:20px;height:20px;border-radius:50%;background:#111827;border:1.5px solid #fff;cursor:pointer;" title="Negro"></button>
+                        <button onclick="app.applyCustomItemColor('#f8fafc')" style="width:20px;height:20px;border-radius:50%;background:#f8fafc;border:1.5px solid #0f172a;cursor:pointer;" title="Blanco UI"></button>
+                        <input id="customColorInput" type="color" value="#f97316" oninput="app.applyCustomItemColor(this.value)" style="width:26px;height:24px;border:none;background:none;cursor:pointer;" title="Color libre">
+                        <button onclick="app.resetCustomItemColor()" class="btn-secondary" style="padding:4px 8px;font-size:10px;">Original</button>
+                    </div>
+                </div>
+
+                <div id="avatarCanvasWrap" class="canvas-3d-wrap" style="height:390px;">
+                    <div id="avatarPreviewBanner" style="display:none;position:absolute;bottom:10px;left:10px;right:10px;background:rgba(7,11,20,0.88);backdrop-filter:blur(8px);border:1.5px solid #00f5d4;border-radius:14px;padding:10px 12px;align-items:center;justify-content:space-between;gap:8px;z-index:5;">
+                        <div>
+                            <div style="font-size:10px;font-weight:900;color:#00f5d4;text-transform:uppercase;">👁️ Vista Previa en Vivo</div>
+                            <div id="avatarPreviewName" style="font-size:13px;font-weight:800;color:#fff;">Objeto</div>
+                        </div>
+                        <button id="avatarPreviewBuyBtn" class="item-action-btn btn-buy" style="width:auto;padding:8px 14px;">💎 Comprar</button>
+                    </div>
+                </div>
 
                 <div class="cat-tabs" id="avatarCatTabs"></div>
                 <div id="avatarItemsGrid" class="items-grid"></div>
@@ -1315,32 +1603,83 @@
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-title">🐉 Tenkaichi Budokai 3D</div>
-                    <span style="font-size:12px;color:var(--accent-gold);font-weight:800;">Budokai Edition</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <button class="btn-secondary" style="border-color:#00f5d4;color:#00f5d4;" onclick="app.toggleTournamentFullscreen()">⛶ Agrandar Pantalla</button>
+                        <span style="font-size:12px;color:var(--accent-gold);font-weight:800;">Budokai Edition</span>
+                    </div>
                 </div>
 
-                <div id="tournamentCanvasWrap" class="canvas-3d-wrap" style="height:410px;">
+                <div id="tournamentCanvasWrap" class="canvas-3d-wrap" style="height:430px;">
                     <div class="tournament-hud">
-                        <div class="tournament-top-hud">
-                            <span class="hud-badge">🏟️ Torneo Mundial • Arrastra para girar cámara</span>
-                            <button class="hud-badge" onclick="app.resetTournamentPos()">🔄 Centro Ring</button>
+                        <div class="tournament-top-hud" style="flex-direction:column;align-items:stretch;gap:6px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                                <span class="hud-badge">🏘️ Plaza Town of Salem • Flechas/WASD: Mover • Z/□: Golpe • X/△: Ki • C/○: Kamehameha • V/R1: Cargar Ki</span>
+                                <div style="display:flex;gap:6px;">
+                                    <button id="fsArenaToggleBtn" class="hud-badge" style="border-color:#00f5d4;color:#00f5d4;cursor:pointer;" onclick="app.toggleTournamentFullscreen()">⛶ Pantalla Completa</button>
+                                    <button class="hud-badge" style="cursor:pointer;" onclick="app.resetTournamentPos()">🔄 Reiniciar</button>
+                                </div>
+                            </div>
+                            <!-- Barras de Vida y Ki estilo Dragon Ball Z Budokai Tenkaichi -->
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(7,11,20,0.82);backdrop-filter:blur(8px);padding:8px 12px;border-radius:14px;border:1.5px solid rgba(250,204,21,0.35);">
+                                <div>
+                                    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#86efac;margin-bottom:3px;">
+                                        <span>🐉 TÚ (GUERRERO Z)</span>
+                                        <span id="playerHpText">100 / 100</span>
+                                    </div>
+                                    <div style="height:10px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,0.25);margin-bottom:4px;">
+                                        <div id="playerHpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#16a34a,#4ade80,#facc15);transition:width 0.15s;"></div>
+                                    </div>
+                                    <div style="display:flex;align-items:center;gap:6px;">
+                                        <span style="font-size:9px;font-weight:900;color:#38bdf8;">KI</span>
+                                        <div style="flex:1;height:6px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;">
+                                            <div id="playerKiFill" style="height:100%;width:60%;background:linear-gradient(90deg,#0284c7,#38bdf8,#fef08a);transition:width 0.15s;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#fca5a5;margin-bottom:3px;">
+                                        <span>🔥 RIVAL TENKAICHI</span>
+                                        <span id="rivalHpText">100 / 100</span>
+                                    </div>
+                                    <div style="height:10px;background:rgba(255,255,255,0.14);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,0.25);margin-bottom:4px;">
+                                        <div id="rivalHpFill" style="height:100%;width:100%;background:linear-gradient(90deg,#dc2626,#f97316,#facc15);transition:width 0.15s;"></div>
+                                    </div>
+                                    <div style="display:flex;align-items:center;gap:6px;">
+                                        <span style="font-size:9px;font-weight:900;color:#fb923c;">KI</span>
+                                        <div style="flex:1;height:6px;background:rgba(255,255,255,0.12);border-radius:999px;overflow:hidden;">
+                                            <div id="rivalKiFill" style="height:100%;width:75%;background:linear-gradient(90deg,#ea580c,#facc15);transition:width 0.15s;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div id="ringoutWarning" class="ringout-warning">⚠️ ¡FUERA DEL RING (RING OUT)!</div>
+                        <div id="battleCalloutBadge" style="display:none;position:absolute;top:118px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,rgba(250,204,21,0.95),rgba(249,115,22,0.95));color:#050811;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,0.5);white-space:nowrap;z-index:10;">🔥 ¡Toma esto!</div>
 
-                        <div class="tournament-controls">
-                            <div class="dpad-grid">
-                                <div></div>
-                                <button class="pad-btn" onpointerdown="app.setMove('up', true)" onpointerup="app.setMove('up', false)" onpointerleave="app.setMove('up', false)">▲</button>
-                                <div></div>
-                                <button class="pad-btn" onpointerdown="app.setMove('left', true)" onpointerup="app.setMove('left', false)" onpointerleave="app.setMove('left', false)">◀</button>
-                                <button class="pad-btn" onpointerdown="app.setMove('down', true)" onpointerup="app.setMove('down', false)" onpointerleave="app.setMove('down', false)">▼</button>
-                                <button class="pad-btn" onpointerdown="app.setMove('right', true)" onpointerup="app.setMove('right', false)" onpointerleave="app.setMove('right', false)">▶</button>
+                        <!-- Mando Táctil Estilo Emulador PlayStation (PS2/PSP Budokai Tenkaichi) para Android & iOS -->
+                        <div style="display:flex;flex-direction:column;width:100%;">
+                            <div class="ps-shoulder-row">
+                                <button class="ps-shoulder-btn" onclick="app.triggerZVanish()">L1 • 💨 ESQUIVE Z</button>
+                                <button class="ps-shoulder-btn" onclick="app.triggerTaunt()">SELECT • 🗣️ PROVOCAR</button>
+                                <button class="ps-shoulder-btn" onclick="app.triggerKiCharge()">R1 • ⚡ CARGAR KI</button>
                             </div>
+                            <div class="ps-controller-overlay">
+                                <!-- Cruceta Direccional PS -->
+                                <div class="ps-dpad-pad">
+                                    <button class="ps-dir-btn" style="top:6px;left:43px;" onpointerdown="app.setMove('up', true)" onpointerup="app.setMove('up', false)" onpointerleave="app.setMove('up', false)" onpointercancel="app.setMove('up', false)">▲</button>
+                                    <button class="ps-dir-btn" style="bottom:6px;left:43px;" onpointerdown="app.setMove('down', true)" onpointerup="app.setMove('down', false)" onpointerleave="app.setMove('down', false)" onpointercancel="app.setMove('down', false)">▼</button>
+                                    <button class="ps-dir-btn" style="left:6px;top:43px;" onpointerdown="app.setMove('left', true)" onpointerup="app.setMove('left', false)" onpointerleave="app.setMove('left', false)" onpointercancel="app.setMove('left', false)">◀</button>
+                                    <button class="ps-dir-btn" style="right:6px;top:43px;" onpointerdown="app.setMove('right', true)" onpointerup="app.setMove('right', false)" onpointerleave="app.setMove('right', false)" onpointercancel="app.setMove('right', false)">▶</button>
+                                </div>
 
-                            <div class="action-btns">
-                                <button class="ki-btn" style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;" onclick="app.fireKamehameha()">🔵 KAMEHAMEHA</button>
-                                <button class="ki-btn" onclick="app.triggerKiCharge()">⚡ CARGAR KI</button>
-                                <button class="ki-btn" style="background:linear-gradient(135deg,#00f5d4,#22c55e);" onclick="app.triggerJump()">🦘 SALTAR</button>
+                                <!-- Botonera PlayStation (Triángulo, Círculo, Equis, Cuadrado) -->
+                                <div class="ps-face-pad">
+                                    <button class="ps-face-btn" style="top:6px;left:51px;color:#4ade80;border-color:#4ade80;" onclick="app.fireKiBlast()">△<small>KI</small></button>
+                                    <button class="ps-face-btn" style="top:51px;right:6px;color:#f87171;border-color:#f87171;" onclick="app.fireKamehameha()">○<small>KAME</small></button>
+                                    <button class="ps-face-btn" style="bottom:6px;left:51px;color:#60a5fa;border-color:#60a5fa;" onclick="app.triggerJump()">✕<small>SALTO</small></button>
+                                    <button class="ps-face-btn" style="top:51px;left:6px;color:#f472b6;border-color:#f472b6;" onclick="app.triggerMeleeAttack()">□<small>GOLPE</small></button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1389,13 +1728,30 @@
 
     </main>
 
-        <!-- Columna Lateral Derecha de Publicidad (estilo portal web en PC) -->
+        <!-- Columna Lateral Derecha de Publicidad (160x600 Adsterra) -->
         <aside class="side-ad-rail" aria-label="Publicidad Lateral Derecha">
             <span class="ad-label">Publicidad</span>
-            <div id="adsterra-right-rail" style="width:160px;min-height:260px;display:flex;flex-direction:column;align-items:center;gap:10px;"></div>
-            <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;background:linear-gradient(135deg,#43230d,#171426);border:1px solid rgba(250,204,21,0.45);border-radius:12px;padding:12px 8px;text-align:center;color:#f8fafc;font-size:12px;font-weight:800;width:100%;">
-                ⚡ Bonus Torneo<br><span style="color:#facc15;font-size:11px;">+250 💎 Gratis</span>
-            </a>
+            <div id="adsterra-right-host" style="width:160px;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '127433d2a7c1d0f54eece2cacfe6dbf2',
+                        'format' : 'iframe',
+                        'height' : 600,
+                        'width' : 160,
+                        'params' : {}
+                    };
+                </script>
+                <script type="text/javascript" src="https://www.highperformanceformat.com/127433d2a7c1d0f54eece2cacfe6dbf2/invoke.js"></script>
+                <a id="adsterraRightFallback" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" class="visual-side-banner">
+                    <span class="visual-ad-badge">Anuncio</span>
+                    <div style="font-size:38px;">⚡</div>
+                    <div>
+                        <div style="font-size:14px;font-weight:900;color:#facc15;margin-bottom:4px;">TORNEO Z</div>
+                        <div style="font-size:11px;color:#94a3b8;line-height:1.3;">Gana +250 Gemas gratis para tu personaje 3D</div>
+                    </div>
+                    <span class="visual-ad-cta" style="width:100%;">Abrir →</span>
+                </a>
+            </div>
         </aside>
     </div>
 
@@ -1510,52 +1866,140 @@ const GENRE_ARTISTS_POOL = {
 const CATALOG_ITEMS = (() => {
     const categories = [
         { id: 'hair', label: '💇 Peinados', basePrice: 120 },
-        { id: 'outfit', label: '🥋 Trajes & Gi', basePrice: 180 },
+        { id: 'top', label: '👕 Camisetas', basePrice: 160 },
+        { id: 'pants', label: '👖 Pantalones', basePrice: 140 },
         { id: 'aura', label: '🔥 Auras Ki', basePrice: 250 },
-        { id: 'accessory', label: '🕶️ Scouter & Acc.', basePrice: 150 },
-        { id: 'weapon', label: '⚔️ Espadas & Nube', basePrice: 220 },
-        { id: 'skin', label: '🎨 Piel & Ojos', basePrice: 90 }
+        { id: 'accessory', label: '🕶️ Accesorios', basePrice: 140 },
+        { id: 'weapon', label: '⚔️ Espadas', basePrice: 210 },
+        { id: 'skin', label: '🎨 Piel/Razas', basePrice: 90 }
     ];
 
     const presetSpecials = [
-        { id: 'hair_ssj', cat: 'hair', name: 'Pelo Super Saiyan Dorado', price: 300, rarity: 'legendary', color: '#facc15', style: 'spiky' },
-        { id: 'hair_ssb', cat: 'hair', name: 'Pelo Super Saiyan Blue', price: 420, rarity: 'legendary', color: '#00f5d4', style: 'spiky' },
-        { id: 'hair_ui', cat: 'hair', name: 'Pelo Ultra Instinto Plata', price: 550, rarity: 'legendary', color: '#e2e8f0', style: 'spiky' },
-        { id: 'hair_vegeta', cat: 'hair', name: 'Pelo Príncipe Saiyan', price: 280, rarity: 'epic', color: '#111827', style: 'vegeta' },
-        { id: 'hair_gohan', cat: 'hair', name: 'Pelo Gohan Definitivo', price: 240, rarity: 'rare', color: '#1e293b', style: 'spiky' },
-        { id: 'outfit_goku', cat: 'outfit', name: 'Gi Naranja Escuela Tortuga', price: 260, rarity: 'epic', color: '#f97316', style: 'gi_turtle' },
-        { id: 'outfit_vegeta', cat: 'outfit', name: 'Armadura Saiyan Real', price: 340, rarity: 'legendary', color: '#1d4ed8', style: 'saiyan_armor' },
-        { id: 'outfit_piccolo', cat: 'outfit', name: 'Traje Namekiano Morado', price: 250, rarity: 'rare', color: '#7e22ce', style: 'gi_turtle' },
-        { id: 'outfit_black', cat: 'outfit', name: 'Gi Oscuro Goku Black', price: 390, rarity: 'legendary', color: '#1f2937', style: 'gi_turtle' },
-        { id: 'aura_gold', cat: 'aura', name: 'Aura Ki Super Saiyan', price: 350, rarity: 'legendary', color: '#facc15', style: 'aura' },
-        { id: 'aura_blue', cat: 'aura', name: 'Aura Divina Blue', price: 450, rarity: 'legendary', color: '#38bdf8', style: 'aura' },
-        { id: 'aura_rose', cat: 'aura', name: 'Aura Super Saiyan Rosé', price: 480, rarity: 'legendary', color: '#f43f5e', style: 'aura' },
-        { id: 'acc_scouter_red', cat: 'accessory', name: 'Scouter Saiyan Rojo', price: 200, rarity: 'epic', color: '#ef4444', style: 'scouter' },
-        { id: 'acc_scouter_green', cat: 'accessory', name: 'Scouter Freezer Verde', price: 200, rarity: 'epic', color: '#22c55e', style: 'scouter' },
-        { id: 'acc_roshi', cat: 'accessory', name: 'Gafas Maestro Roshi', price: 160, rarity: 'rare', color: '#fb923c', style: 'glasses' },
-        { id: 'weap_z_sword', cat: 'weapon', name: 'Espada Z Legendaria', price: 320, rarity: 'legendary', color: '#94a3b8', style: 'sword' },
-        { id: 'weap_kinton', cat: 'weapon', name: 'Nube Kinton Voladora', price: 360, rarity: 'legendary', color: '#facc15', style: 'kinton' },
-        { id: 'skin_default', cat: 'skin', name: 'Tono Clásico Guerrero', price: 0, rarity: 'common', color: '#f1c27d', style: 'skin' },
-        { id: 'skin_namek', cat: 'skin', name: 'Piel Namekiana Verde', price: 220, rarity: 'epic', color: '#4ade80', style: 'skin' }
+        // PEINADOS FIELES AL ANIME DRAGON BALL
+        { id: 'hair_goku_base', cat: 'hair', name: 'Goku Base (Mechones Clásicos)', price: 0, rarity: 'common', color: '#0f172a', style: 'goku_base' },
+        { id: 'hair_ssj', cat: 'hair', name: 'Super Saiyan Dorado', price: 280, rarity: 'legendary', color: '#facc15', style: 'spiky' },
+        { id: 'hair_ssj2', cat: 'hair', name: 'Super Saiyan 2 (Flequillo)', price: 330, rarity: 'legendary', color: '#fde047', style: 'ssj2' },
+        { id: 'hair_ssj3', cat: 'hair', name: 'Super Saiyan 3 Melena Larga', price: 520, rarity: 'legendary', color: '#fde047', style: 'ssj3' },
+        { id: 'hair_ssg', cat: 'hair', name: 'Super Saiyan God (Rojo Divino)', price: 390, rarity: 'legendary', color: '#ef4444', style: 'goku_base' },
+        { id: 'hair_ssb', cat: 'hair', name: 'Super Saiyan Blue Divino', price: 420, rarity: 'legendary', color: '#00f5d4', style: 'spiky' },
+        { id: 'hair_rose', cat: 'hair', name: 'Super Saiyan Rosé', price: 460, rarity: 'legendary', color: '#fb7185', style: 'spiky' },
+        { id: 'hair_ui_sign', cat: 'hair', name: 'Ultra Instinto Señal (Negro/Plata)', price: 500, rarity: 'legendary', color: '#1e293b', style: 'goku_base' },
+        { id: 'hair_ui', cat: 'hair', name: 'Ultra Instinto Dominado', price: 580, rarity: 'legendary', color: '#f1f5f9', style: 'spiky' },
+        { id: 'hair_vegeta', cat: 'hair', name: 'Príncipe Vegeta (Entradas M)', price: 240, rarity: 'epic', color: '#0f172a', style: 'vegeta' },
+        { id: 'hair_vegeta_ssj', cat: 'hair', name: 'Vegeta Super Saiyan', price: 340, rarity: 'legendary', color: '#facc15', style: 'vegeta' },
+        { id: 'hair_vegeta_blue', cat: 'hair', name: 'Vegeta SSJ Blue Evolution', price: 440, rarity: 'legendary', color: '#2563eb', style: 'vegeta' },
+        { id: 'hair_trunks', cat: 'hair', name: 'Trunks del Futuro (Lila)', price: 260, rarity: 'epic', color: '#c084fc', style: 'trunks' },
+        { id: 'hair_trunks_ssj', cat: 'hair', name: 'Trunks Super Saiyan', price: 330, rarity: 'legendary', color: '#facc15', style: 'spiky' },
+        { id: 'hair_gohan', cat: 'hair', name: 'Gohan Místico Definitivo', price: 250, rarity: 'rare', color: '#0f172a', style: 'gohan' },
+        { id: 'hair_gohan_ssj2', cat: 'hair', name: 'Gohan Joven SSJ2 (Torneo Cell)', price: 370, rarity: 'legendary', color: '#facc15', style: 'ssj2' },
+        { id: 'hair_broly', cat: 'hair', name: 'Broly Legendario (Verde)', price: 490, rarity: 'legendary', color: '#a3e635', style: 'spiky' },
+        { id: 'hair_bardock', cat: 'hair', name: 'Bardock Base + Cinta Roja', price: 310, rarity: 'epic', color: '#0f172a', style: 'bardock' },
+        { id: 'hair_gogeta_ssb', cat: 'hair', name: 'Gogeta Super Saiyan Blue', price: 540, rarity: 'legendary', color: '#06b6d4', style: 'ssj2' },
+        { id: 'hair_vegito_ssb', cat: 'hair', name: 'Vegetto Blue (Dos Mechones)', price: 550, rarity: 'legendary', color: '#38bdf8', style: 'vegito' },
+        { id: 'hair_piccolo', cat: 'hair', name: 'Turbante & Antenas Namek', price: 270, rarity: 'epic', color: '#f8fafc', style: 'piccolo_turban' },
+        { id: 'hair_krillin', cat: 'hair', name: 'Cabeza Monje Orin (6 Puntos)', price: 180, rarity: 'rare', color: '#f1c27d', style: 'monk_dots' },
+
+        // CAMISETAS / PARTE SUPERIOR (SEPARADAS)
+        { id: 'top_goku', cat: 'top', name: 'Camiseta Gi Escuela Tortuga (亀)', price: 0, rarity: 'epic', color: '#f97316', style: 'gi_turtle' },
+        { id: 'top_goku_blue', cat: 'top', name: 'Camiseta Interior Azul Combate', price: 170, rarity: 'rare', color: '#1d4ed8', style: 'compression_shirt' },
+        { id: 'top_vegeta', cat: 'top', name: 'Peto Armadura Saiyan Real', price: 290, rarity: 'legendary', color: '#1d4ed8', style: 'saiyan_armor' },
+        { id: 'top_vegeta_namek', cat: 'top', name: 'Armadura Saiyan con Hombreras', price: 320, rarity: 'legendary', color: '#1e3a8a', style: 'saiyan_armor_old' },
+        { id: 'top_trunks', cat: 'top', name: 'Chaqueta Capsule Corp (Trunks)', price: 280, rarity: 'epic', color: '#60a5fa', style: 'trunks_jacket' },
+        { id: 'top_piccolo', cat: 'top', name: 'Túnica Namekiana + Capa Blanca', price: 310, rarity: 'epic', color: '#7e22ce', style: 'piccolo_cape' },
+        { id: 'top_black', cat: 'top', name: 'Camiseta Gi Oscuro Goku Black', price: 330, rarity: 'legendary', color: '#1f2937', style: 'gi_black' },
+        { id: 'top_gogeta', cat: 'top', name: 'Chaleco Fusión Metamoru', price: 380, rarity: 'legendary', color: '#facc15', style: 'metamoru' },
+        { id: 'top_whis', cat: 'top', name: 'Camiseta Gi Entrenamiento Whis', price: 310, rarity: 'legendary', color: '#ea580c', style: 'gi_whis' },
+        { id: 'top_gohan_purple', cat: 'top', name: 'Camiseta Gi Morado Gohan', price: 240, rarity: 'epic', color: '#6b21a8', style: 'gi_turtle' },
+        { id: 'top_timepatrol', cat: 'top', name: 'Chaqueta Patrullero del Tiempo', price: 350, rarity: 'legendary', color: '#991b1b', style: 'trunks_jacket' },
+        { id: 'top_bardock', cat: 'top', name: 'Armadura Verde Escuadrón Bardock', price: 340, rarity: 'legendary', color: '#15803d', style: 'saiyan_armor_old' },
+        { id: 'top_ginyu', cat: 'top', name: 'Armadura Fuerzas Especiales Ginyu', price: 330, rarity: 'epic', color: '#0f172a', style: 'saiyan_armor_old' },
+        { id: 'top_roshi', cat: 'top', name: 'Camisa Hawaiana Maestro Roshi', price: 210, rarity: 'rare', color: '#f97316', style: 'trunks_jacket' },
+        { id: 'top_gt_goku', cat: 'top', name: 'Gi Azul Celeste Dragon Ball GT', price: 295, rarity: 'epic', color: '#0284c7', style: 'gi_turtle' },
+        { id: 'top_android17', cat: 'top', name: 'Camiseta Androide 17 + Pañuelo', price: 275, rarity: 'epic', color: '#111827', style: 'compression_shirt' },
+        { id: 'top_jiren', cat: 'top', name: 'Uniforme Tropas del Orgullo (Jiren)', price: 410, rarity: 'legendary', color: '#dc2626', style: 'compression_shirt' },
+
+        // PANTALONES + BOTAS (SEPARADOS)
+        { id: 'pants_goku', cat: 'pants', name: 'Pantalón Gi Naranja + Botas Z', price: 0, rarity: 'common', color: '#f97316', style: 'gi_pants' },
+        { id: 'pants_blue_gi', cat: 'pants', name: 'Pantalón Gi Azul Marino', price: 150, rarity: 'rare', color: '#1e3a8a', style: 'gi_pants' },
+        { id: 'pants_saiyan', cat: 'pants', name: 'Mallas Saiyan + Botas Blancas', price: 220, rarity: 'epic', color: '#1d4ed8', style: 'saiyan_pants' },
+        { id: 'pants_trunks', cat: 'pants', name: 'Pantalón Trunks + Botas Doradas', price: 240, rarity: 'epic', color: '#334155', style: 'trunks_pants' },
+        { id: 'pants_metamoru', cat: 'pants', name: 'Pantalón Bombacho Fusión Blanco', price: 280, rarity: 'legendary', color: '#f8fafc', style: 'metamoru_pants' },
+        { id: 'pants_purple', cat: 'pants', name: 'Pantalón Gi Morado Gohan', price: 200, rarity: 'epic', color: '#6b21a8', style: 'gi_pants' },
+        { id: 'pants_black', cat: 'pants', name: 'Pantalón Negro Goku Black', price: 250, rarity: 'legendary', color: '#111827', style: 'black_pants' },
+        { id: 'pants_red', cat: 'pants', name: 'Pantalón Gi Rojo Carmesí', price: 190, rarity: 'rare', color: '#dc2626', style: 'gi_pants' },
+        { id: 'pants_gt_yellow', cat: 'pants', name: 'Pantalón Amarillo Dragon Ball GT', price: 230, rarity: 'epic', color: '#eab308', style: 'gi_pants' },
+        { id: 'pants_jiren', cat: 'pants', name: 'Pantalón Tropas del Orgullo', price: 290, rarity: 'legendary', color: '#111827', style: 'saiyan_pants' },
+
+        // AURAS KI XENOVERSE
+        { id: 'aura_gold', cat: 'aura', name: 'Aura Ki Super Saiyan + Rayos', price: 350, rarity: 'legendary', color: '#facc15', style: 'aura' },
+        { id: 'aura_blue', cat: 'aura', name: 'Aura Divina Super Saiyan Blue', price: 450, rarity: 'legendary', color: '#38bdf8', style: 'aura' },
+        { id: 'aura_rose', cat: 'aura', name: 'Aura Divina Rosé', price: 480, rarity: 'legendary', color: '#f43f5e', style: 'aura' },
+        { id: 'aura_ui', cat: 'aura', name: 'Aura Ultra Instinto Plateada', price: 560, rarity: 'legendary', color: '#e2e8f0', style: 'aura' },
+        { id: 'aura_kaioken', cat: 'aura', name: 'Aura Kaioken x20 Carmesí', price: 380, rarity: 'epic', color: '#ef4444', style: 'aura' },
+        { id: 'aura_broly', cat: 'aura', name: 'Aura Berserker Verde Esmeralda', price: 490, rarity: 'legendary', color: '#22c55e', style: 'aura' },
+        { id: 'aura_ego', cat: 'aura', name: 'Aura Mega Instinto (Ultra Ego)', price: 590, rarity: 'legendary', color: '#a855f7', style: 'aura' },
+
+        // ACCESORIOS FIELES AL ANIME
+        { id: 'acc_scouter_red', cat: 'accessory', name: 'Scouter Saiyan Rojo', price: 190, rarity: 'epic', color: '#ef4444', style: 'scouter' },
+        { id: 'acc_scouter_green', cat: 'accessory', name: 'Scouter Freezer Verde', price: 190, rarity: 'epic', color: '#22c55e', style: 'scouter' },
+        { id: 'acc_scouter_blue', cat: 'accessory', name: 'Scouter Fuerzas Ginyu Azul', price: 210, rarity: 'epic', color: '#38bdf8', style: 'scouter' },
+        { id: 'acc_pothala', cat: 'accessory', name: 'Pendientes Pothala Supremos', price: 340, rarity: 'legendary', color: '#facc15', style: 'pothala' },
+        { id: 'acc_pothala_green', cat: 'accessory', name: 'Pendientes Pothala Zamasu (Verde)', price: 360, rarity: 'legendary', color: '#22c55e', style: 'pothala' },
+        { id: 'acc_halo', cat: 'accessory', name: 'Halo Dorado del Otro Mundo', price: 290, rarity: 'epic', color: '#fde047', style: 'halo' },
+        { id: 'acc_tail', cat: 'accessory', name: 'Cola de Saiyan Clásica', price: 240, rarity: 'epic', color: '#78350f', style: 'tail' },
+        { id: 'acc_tail_gold', cat: 'accessory', name: 'Cola Saiyan Dorada SSJ4', price: 350, rarity: 'legendary', color: '#facc15', style: 'tail' },
+        { id: 'acc_roshi', cat: 'accessory', name: 'Gafas de Sol Maestro Roshi', price: 160, rarity: 'rare', color: '#fb923c', style: 'glasses' },
+        { id: 'acc_mask_saiyan', cat: 'accessory', name: 'Máscara Saiyan Enmascarado', price: 430, rarity: 'legendary', color: '#1e293b', style: 'timebreaker_mask' },
+        { id: 'acc_dragonballs', cat: 'accessory', name: '7 Esferas del Dragón Orbitando', price: 520, rarity: 'legendary', color: '#f97316', style: 'dragonballs' },
+        { id: 'acc_radar', cat: 'accessory', name: 'Radar del Dragón Capsule Corp', price: 220, rarity: 'rare', color: '#22c55e', style: 'scouter' },
+
+        // ESPADAS Y ACCESORIOS DE ESPALDA
+        { id: 'weap_trunks_sword', cat: 'weapon', name: 'Espada de Trunks + Vaina Roja', price: 340, rarity: 'legendary', color: '#e2e8f0', style: 'trunks_sword' },
+        { id: 'weap_nyoibo', cat: 'weapon', name: 'Báculo Sagrado (Nyoibo)', price: 300, rarity: 'epic', color: '#dc2626', style: 'nyoibo' },
+        { id: 'weap_z_sword', cat: 'weapon', name: 'Espada Z Kaioshin', price: 350, rarity: 'legendary', color: '#94a3b8', style: 'sword' },
+        { id: 'weap_tapion_sword', cat: 'weapon', name: 'Espada Legendaria de Tapion', price: 390, rarity: 'legendary', color: '#facc15', style: 'trunks_sword' },
+        { id: 'weap_turtle_shell', cat: 'weapon', name: 'Caparazón Escuela Tortuga', price: 270, rarity: 'epic', color: '#92400e', style: 'turtle_shell' },
+        { id: 'weap_kinton', cat: 'weapon', name: 'Nube Kinton Voladora', price: 380, rarity: 'legendary', color: '#facc15', style: 'kinton' },
+        { id: 'weap_kinton_dark', cat: 'weapon', name: 'Nube Kinton Oscura', price: 390, rarity: 'legendary', color: '#475569', style: 'kinton' },
+        { id: 'weap_ki_scythe', cat: 'weapon', name: 'Guadaña de Ki Rosé (Goku Black)', price: 540, rarity: 'legendary', color: '#f43f5e', style: 'ki_scythe' },
+        { id: 'weap_dabura_sword', cat: 'weapon', name: 'Espada Demoníaca de Dabura', price: 360, rarity: 'epic', color: '#a855f7', style: 'sword' },
+
+        // PIEL & RAZAS XENOVERSE
+        { id: 'skin_default', cat: 'skin', name: 'Saiyan / Terrícola Clásico', price: 0, rarity: 'common', color: '#f1c27d', style: 'skin' },
+        { id: 'skin_tan', cat: 'skin', name: 'Guerrero Bronceado (Uub)', price: 110, rarity: 'common', color: '#c68642', style: 'skin' },
+        { id: 'skin_namek', cat: 'skin', name: 'Raza Namekiana Verde', price: 230, rarity: 'epic', color: '#4ade80', style: 'skin' },
+        { id: 'skin_frieza', cat: 'skin', name: 'Raza de Freezer Blanco/Púrpura', price: 280, rarity: 'legendary', color: '#f8fafc', style: 'skin' },
+        { id: 'skin_majin', cat: 'skin', name: 'Raza Majin Rosa', price: 260, rarity: 'epic', color: '#f472b6', style: 'skin' },
+        { id: 'skin_zamasu', cat: 'skin', name: 'Kaioshin Verde Menta (Zamasu)', price: 320, rarity: 'legendary', color: '#6ee7b7', style: 'skin' }
     ];
 
     const items = [...presetSpecials];
     const palette = ['#f97316', '#3b82f6', '#ef4444', '#22c55e', '#a855f7', '#eab308', '#ec4899', '#14b8a6', '#f8fafc', '#1e293b'];
     const rarities = ['common', 'rare', 'epic', 'legendary'];
+    const styleByCat = {
+        hair: ['spiky', 'vegeta', 'trunks', 'gohan', 'goku_base', 'ssj2'],
+        top: ['gi_turtle', 'saiyan_armor', 'trunks_jacket', 'metamoru', 'gi_black', 'compression_shirt'],
+        pants: ['gi_pants', 'saiyan_pants', 'trunks_pants', 'metamoru_pants', 'black_pants'],
+        aura: ['aura'],
+        accessory: ['scouter', 'pothala', 'halo', 'tail', 'glasses'],
+        weapon: ['trunks_sword', 'nyoibo', 'turtle_shell', 'kinton'],
+        skin: ['skin']
+    };
 
     let idx = 1;
-    while (items.length < 556) {
+    while (items.length < 560) {
         const catObj = categories[idx % categories.length];
         const col = palette[idx % palette.length];
         const rar = rarities[idx % rarities.length];
+        const styles = styleByCat[catObj.id];
         items.push({
             id: `${catObj.id}_gen_${idx}`,
             cat: catObj.id,
-            name: `${catObj.label.split(' ')[1]} Edición #${idx}`,
-            price: catObj.basePrice + (idx % 5) * 45,
+            name: `${catObj.label.split(' ')[1]} Xenoverse #${idx}`,
+            price: catObj.basePrice + (idx % 5) * 40,
             rarity: rar,
             color: col,
-            style: catObj.id === 'hair' ? 'spiky' : catObj.id === 'outfit' ? 'gi_turtle' : catObj.id
+            style: styles[idx % styles.length]
         });
         idx++;
     }
@@ -1570,15 +2014,17 @@ const app = {
         difficulty: 'normal',
         platformMode: 'auto',
         playedTrackIds: [],
-        ownedItems: ['skin_default', 'hair_vegeta', 'outfit_goku'],
+        ownedItems: ['skin_default', 'hair_goku_base', 'hair_vegeta', 'top_goku', 'pants_goku'],
         equipped: {
-            hair: 'hair_vegeta',
-            outfit: 'outfit_goku',
+            hair: 'hair_goku_base',
+            top: 'top_goku',
+            pants: 'pants_goku',
             aura: null,
             accessory: null,
             weapon: null,
             skin: 'skin_default'
         },
+        customColors: {},
         account: {
             name: 'Jugador Invitado',
             handle: '@invitado',
@@ -1591,6 +2037,9 @@ const app = {
         ],
         spotifyToken: null
     },
+
+    previewItemId: null,
+    activeShopCat: 'all',
 
     quiz: {
         tracks: [],
@@ -1618,6 +2067,12 @@ const app = {
 
     init() {
         this.loadState();
+        if (!this.state.equipped.top) {
+            this.state.equipped.top = this.state.equipped.outfit || 'top_goku';
+        }
+        if (!this.state.equipped.pants) {
+            this.state.equipped.pants = 'pants_goku';
+        }
         this.initAudioEngine();
         this.applyPlatformSetting();
         this.renderModes('all');
@@ -1626,6 +2081,7 @@ const app = {
         this.renderRanksLadder();
         this.renderLeaderboard();
         this.initAvatarShopTabs();
+        this.bindTournamentKeyboard();
         this.handleSpotifyCallback();
         this.registerMonetagServiceWorker();
         this.loadAdsterraSlots();
@@ -2676,41 +3132,85 @@ const app = {
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, 256, 256);
 
-        ctx.fillStyle = '#0f172a';
+        const eq = this.getEffectiveEquipped();
+        const hairItem = CATALOG_ITEMS.find(i => i.id === eq.hair);
+        const hairColorOverride = hairItem ? this.getItemEffectiveColor(hairItem) : null;
+        let eyeColor = '#0f172a';
+        let browColor = '#0f172a';
+        if (hairItem) {
+            if (hairItem.id.includes('ssj') || hairColorOverride === '#facc15') { eyeColor = '#10b981'; browColor = '#eab308'; }
+            else if (hairItem.id.includes('ssb') || hairColorOverride === '#00f5d4') { eyeColor = '#00f5d4'; browColor = '#0284c7'; }
+            else if (hairItem.id.includes('rose') || hairColorOverride === '#ef4444') { eyeColor = '#9ca3af'; browColor = '#e11d48'; }
+            else if (hairItem.id.includes('ui') || hairColorOverride === '#f8fafc') { eyeColor = '#cbd5e1'; browColor = '#94a3b8'; }
+        }
+
+        // Cejas estilo Akira Toriyama (fruncidas hacia el centro)
+        ctx.fillStyle = browColor;
         ctx.beginPath();
-        ctx.moveTo(56, 92); ctx.lineTo(110, 108); ctx.lineTo(106, 116); ctx.lineTo(52, 102);
+        ctx.moveTo(50, 92); ctx.lineTo(114, 110); ctx.lineTo(110, 119); ctx.lineTo(48, 102);
         ctx.fill();
         ctx.beginPath();
-        ctx.moveTo(200, 92); ctx.lineTo(146, 108); ctx.lineTo(150, 116); ctx.lineTo(204, 102);
+        ctx.moveTo(206, 92); ctx.lineTo(142, 110); ctx.lineTo(146, 119); ctx.lineTo(208, 102);
         ctx.fill();
 
-        [84, 172].forEach(cx => {
+        // Ojos angulares estilo Dragon Ball Z bien definidos
+        [82, 174].forEach((cx, side) => {
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.ellipse(cx, 126, 22, 16, 0, 0, Math.PI * 2);
+            if (side === 0) {
+                ctx.moveTo(54, 116);
+                ctx.lineTo(110, 120);
+                ctx.lineTo(104, 141);
+                ctx.lineTo(60, 139);
+            } else {
+                ctx.moveTo(202, 116);
+                ctx.lineTo(146, 120);
+                ctx.lineTo(152, 141);
+                ctx.lineTo(196, 139);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 3.2;
+            ctx.stroke();
+
+            ctx.fillStyle = eyeColor;
+            ctx.beginPath();
+            ctx.arc(cx, 129, 9.5, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#020617';
             ctx.beginPath();
-            ctx.arc(cx, 126, 11, 0, Math.PI * 2);
+            ctx.arc(cx, 129, 4.2, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
-            ctx.arc(cx - 4, 121, 4, 0, Math.PI * 2);
+            ctx.arc(cx - 3.2, 125, 2.8, 0, Math.PI * 2);
             ctx.fill();
         });
 
+        // Nariz sombreada estilo anime
         ctx.strokeStyle = '#7c2d12';
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.arc(128, 166, 20, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.moveTo(128, 136);
+        ctx.lineTo(123, 154);
+        ctx.lineTo(132, 156);
+        ctx.stroke();
+
+        // Sonrisa confiada Saiyan
+        ctx.strokeStyle = '#7c2d12';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(105, 176);
+        ctx.quadraticCurveTo(128, 185, 153, 173);
         ctx.stroke();
 
         return new THREE.CanvasTexture(c);
     },
 
-    createKanjiTexture() {
+    createKanjiTexture(symbol = '亀') {
         const c = document.createElement('canvas');
         c.width = 128;
         c.height = 128;
@@ -2726,127 +3226,488 @@ const app = {
         ctx.font = 'bold 64px serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('亀', 64, 68);
+        ctx.fillText(symbol, 64, 68);
         return new THREE.CanvasTexture(c);
+    },
+
+    getEffectiveEquipped() {
+        const eq = { ...this.state.equipped };
+        if (this.previewItemId) {
+            const pItem = CATALOG_ITEMS.find(i => i.id === this.previewItemId);
+            if (pItem) {
+                eq[pItem.cat] = pItem.id;
+            }
+        }
+        return eq;
+    },
+
+    getItemEffectiveColor(item) {
+        if (!item) return '#ffffff';
+        if (this.state.customColors && this.state.customColors[item.id]) {
+            return this.state.customColors[item.id];
+        }
+        return item.color;
+    },
+
+    applyCustomItemColor(hexColor) {
+        const catSel = document.getElementById('colorTargetCat');
+        const cat = catSel ? catSel.value : 'top';
+        const eq = this.getEffectiveEquipped();
+        const itemId = eq[cat];
+        if (!itemId) {
+            this.showToast('⚠️ Primero equipa o prueba un objeto en esa categoría');
+            return;
+        }
+        if (!this.state.customColors) this.state.customColors = {};
+        this.state.customColors[itemId] = hexColor;
+        const picker = document.getElementById('customColorInput');
+        if (picker) picker.value = hexColor;
+        this.saveState();
+        this.refresh3DCharacters();
+    },
+
+    resetCustomItemColor() {
+        const catSel = document.getElementById('colorTargetCat');
+        const cat = catSel ? catSel.value : 'top';
+        const eq = this.getEffectiveEquipped();
+        const itemId = eq[cat];
+        if (itemId && this.state.customColors && this.state.customColors[itemId]) {
+            delete this.state.customColors[itemId];
+            this.saveState();
+            this.refresh3DCharacters();
+            this.showToast('🎨 Color original restaurado');
+        }
+    },
+
+    syncColorPickerFromEquipped() {
+        const catSel = document.getElementById('colorTargetCat');
+        const picker = document.getElementById('customColorInput');
+        if (!catSel || !picker) return;
+        const eq = this.getEffectiveEquipped();
+        const item = CATALOG_ITEMS.find(i => i.id === eq[catSel.value]);
+        if (item) picker.value = this.getItemEffectiveColor(item);
     },
 
     buildCharacterMesh() {
         const root = new THREE.Group();
-        const eq = this.state.equipped;
+        const eq = this.getEffectiveEquipped();
         const skinItem = CATALOG_ITEMS.find(i => i.id === eq.skin) || CATALOG_ITEMS.find(i => i.id === 'skin_default');
         const hairItem = CATALOG_ITEMS.find(i => i.id === eq.hair);
-        const outfitItem = CATALOG_ITEMS.find(i => i.id === eq.outfit);
+        const topItem = CATALOG_ITEMS.find(i => i.id === (eq.top || eq.outfit)) || CATALOG_ITEMS.find(i => i.id === 'top_goku');
+        const pantsItem = CATALOG_ITEMS.find(i => i.id === eq.pants) || CATALOG_ITEMS.find(i => i.id === 'pants_goku');
         const auraItem = CATALOG_ITEMS.find(i => i.id === eq.aura);
         const accItem = CATALOG_ITEMS.find(i => i.id === eq.accessory);
         const weapItem = CATALOG_ITEMS.find(i => i.id === eq.weapon);
 
-        const skinMat = new THREE.MeshStandardMaterial({ color: skinItem ? skinItem.color : '#f1c27d', roughness: 0.45 });
-        const outfitColor = outfitItem ? outfitItem.color : '#f97316';
-        const outfitMat = new THREE.MeshStandardMaterial({ color: outfitColor, roughness: 0.55 });
-        const blueUnderMat = new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.6 });
+        const skinColor = skinItem ? this.getItemEffectiveColor(skinItem) : '#f1c27d';
+        const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.42 });
+        const topColor = topItem ? this.getItemEffectiveColor(topItem) : '#f97316';
+        const topMat = new THREE.MeshStandardMaterial({ color: topColor, roughness: 0.5 });
+        const topStyle = topItem ? topItem.style : 'gi_turtle';
 
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.36, 0.95, 20), outfitMat);
-        torso.position.y = 1.25;
+        const pantsColor = pantsItem ? this.getItemEffectiveColor(pantsItem) : '#f97316';
+        const pantsMat = new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.52 });
+        const pantsStyle = pantsItem ? pantsItem.style : 'gi_pants';
+        const hairColor = hairItem ? this.getItemEffectiveColor(hairItem) : '#0f172a';
+        const auraColor = auraItem ? this.getItemEffectiveColor(auraItem) : '#facc15';
+        const accColor = accItem ? this.getItemEffectiveColor(accItem) : '#ef4444';
+        const weapColor = weapItem ? this.getItemEffectiveColor(weapItem) : '#e2e8f0';
+
+        const blueUnderMat = new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.55 });
+
+        // Torso musculoso estilo Xenoverse
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.35, 0.98, 22), topMat);
+        torso.position.y = 1.26;
         root.add(torso);
 
-        if (outfitItem && outfitItem.style === 'saiyan_armor') {
-            const armorMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.3 });
-            const goldPlateMat = new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.35 });
-            const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.68, 0.52), armorMat);
+        // Cuello
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.22, 16), skinMat);
+        neck.position.y = 1.78;
+        root.add(neck);
+
+        if (topStyle === 'saiyan_armor' || topStyle === 'saiyan_armor_old') {
+            const armorMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.28 });
+            const goldPlateMat = new THREE.MeshStandardMaterial({ color: '#eab308', roughness: 0.32 });
+            const bodySuitMat = new THREE.MeshStandardMaterial({ color: topColor, roughness: 0.55 });
+            torso.material = bodySuitMat;
+
+            const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.72, 0.54), armorMat);
             chestPlate.position.y = 1.32;
-            const ribGold = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.25, 0.54), goldPlateMat);
-            ribGold.position.y = 1.35;
-            [-0.54, 0.54].forEach(sx => {
-                const pad = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.14, 0.48), armorMat);
-                pad.position.set(sx, 1.72, 0);
-                pad.rotation.z = sx < 0 ? 0.25 : -0.25;
-                root.add(pad);
+            const ribGoldL = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.36, 0.56), goldPlateMat);
+            ribGoldL.position.set(-0.24, 1.36, 0);
+            const ribGoldR = ribGoldL.clone();
+            ribGoldR.position.x = 0.24;
+            root.add(chestPlate, ribGoldL, ribGoldR);
+
+            if (topStyle === 'saiyan_armor_old') {
+                [-0.56, 0.56].forEach(sx => {
+                    const pad = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.52), armorMat);
+                    pad.position.set(sx, 1.72, 0);
+                    pad.rotation.z = sx < 0 ? 0.28 : -0.28;
+                    const trim = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.05, 0.54), goldPlateMat);
+                    trim.position.set(sx, 1.76, 0);
+                    trim.rotation.z = sx < 0 ? 0.28 : -0.28;
+                    root.add(pad, trim);
+                });
+            }
+        } else if (topStyle === 'trunks_jacket') {
+            const blackShirt = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.34, 0.96, 20), new THREE.MeshStandardMaterial({ color: '#0f172a' }));
+            blackShirt.position.y = 1.25;
+            const jacket = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.45, 0.56, 20), topMat);
+            jacket.position.y = 1.48;
+            root.add(blackShirt, jacket);
+        } else if (topStyle === 'metamoru') {
+            torso.material = skinMat;
+            const vestMat = new THREE.MeshStandardMaterial({ color: '#0f172a' });
+            const puffMat = new THREE.MeshStandardMaterial({ color: topColor, roughness: 0.35 });
+            [-0.26, 0.26].forEach(vx => {
+                const panel = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.76, 0.52), vestMat);
+                panel.position.set(vx, 1.34, 0);
+                root.add(panel);
             });
-            root.add(chestPlate, ribGold);
+            [-0.42, 0.42].forEach(px => {
+                const puff = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), puffMat);
+                puff.position.set(px, 1.72, 0);
+                root.add(puff);
+            });
+        } else if (topStyle === 'compression_shirt') {
+            // Camiseta interior ajustada de combate
+            const collar = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.04, 10, 20), new THREE.MeshStandardMaterial({ color: '#0f172a' }));
+            collar.rotation.x = Math.PI / 2;
+            collar.position.y = 1.74;
+            root.add(collar);
         } else {
-            const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.14, 20), blueUnderMat);
-            belt.position.y = 0.85;
-            const kanjiBadge = new THREE.Mesh(
-                new THREE.CircleGeometry(0.14, 20),
-                new THREE.MeshBasicMaterial({ map: this.createKanjiTexture() })
-            );
-            kanjiBadge.position.set(0.18, 1.42, 0.41);
-            root.add(belt, kanjiBadge);
+            // Gi clásico (Goku / Piccolo / Goku Black / Whis)
+            const underShirt = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.42, 0.32, 20), topStyle === 'gi_black' ? new THREE.MeshStandardMaterial({ color: '#090d16' }) : blueUnderMat);
+            underShirt.position.y = 1.62;
+            root.add(underShirt);
+
+            if (topStyle === 'gi_turtle' || topStyle === 'gi_whis') {
+                const kanjiBadge = new THREE.Mesh(
+                    new THREE.CircleGeometry(0.14, 20),
+                    new THREE.MeshBasicMaterial({ map: this.createKanjiTexture(topStyle === 'gi_whis' ? '悟' : '亀') })
+                );
+                kanjiBadge.position.set(0.19, 1.42, 0.43);
+                root.add(kanjiBadge);
+            }
+
+            if (topStyle === 'piccolo_cape') {
+                const capeMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.45, side: THREE.DoubleSide });
+                const shoulderPad = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.18, 0.66), capeMat);
+                shoulderPad.position.y = 1.76;
+                const capeBack = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.45, 0.08), capeMat);
+                capeBack.position.set(0, 1.05, -0.36);
+                capeBack.rotation.x = 0.1;
+                root.add(shoulderPad, capeBack);
+            }
         }
 
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 28, 28), skinMat);
-        head.position.y = 2.18;
-        const facePlane = new THREE.Mesh(
-            new THREE.PlaneGeometry(0.68, 0.68),
-            new THREE.MeshBasicMaterial({ map: this.createAnimeFaceTexture(), transparent: true })
-        );
-        facePlane.position.set(0, 2.16, 0.45);
-        root.add(head, facePlane);
+        // Cinturón / Obi estilo artes marciales
+        const beltColor = topStyle === 'gi_black' ? '#dc2626' : (topStyle === 'metamoru' ? '#06b6d4' : '#1e3a8a');
+        const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.13, 20), new THREE.MeshStandardMaterial({ color: beltColor }));
+        belt.position.y = 0.82;
+        root.add(belt);
 
+        // Cabeza + Cara Anime expresiva estilo Dragon Ball Z
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 2.22, 0);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 28, 28), skinMat);
+        head.scale.set(0.95, 1.05, 0.96);
+        headGroup.add(head);
+
+        [-0.43, 0.43].forEach(ex => {
+            const ear = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), skinMat);
+            ear.scale.set(0.55, 1.25, 0.75);
+            ear.position.set(ex, -0.02, -0.02);
+            headGroup.add(ear);
+        });
+
+        // Plano facial adelantado para que jamás sea tapado por el casco del cabello
+        const facePlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.66, 0.66),
+            new THREE.MeshBasicMaterial({ map: this.createAnimeFaceTexture(), transparent: true, depthWrite: false })
+        );
+        facePlane.position.set(0, -0.02, 0.448);
+        headGroup.add(facePlane);
+        root.add(headGroup);
+        root.userData.headGroup = headGroup;
+
+        // PEINADOS FIELES AL ANIME (Anclados detrás de la frente para dejar la cara 100% despejada y limpia)
         if (hairItem) {
             const hairMat = new THREE.MeshStandardMaterial({
-                color: hairItem.color,
-                roughness: 0.35,
-                emissive: hairItem.rarity === 'legendary' ? hairItem.color : '#000000',
-                emissiveIntensity: hairItem.rarity === 'legendary' ? 0.25 : 0
+                color: hairColor,
+                roughness: 0.34,
+                emissive: hairItem.rarity === 'legendary' ? hairColor : '#000000',
+                emissiveIntensity: hairItem.rarity === 'legendary' ? 0.18 : 0
             });
-            const hairBase = new THREE.Mesh(new THREE.SphereGeometry(0.48, 22, 22), hairMat);
-            hairBase.position.set(0, 2.26, -0.05);
-            root.add(hairBase);
+            const hStyle = hairItem.style || 'spiky';
 
-            const spikes = [
-                [0, 2.86, -0.05, 0, 0, 0.42],
-                [-0.32, 2.74, -0.05, 0.45, 0, 0.36],
-                [0.32, 2.74, -0.05, -0.45, 0, 0.36],
-                [-0.22, 2.66, 0.22, 0.35, 0.35, 0.28],
-                [0.22, 2.66, 0.22, -0.35, 0.35, 0.28],
-                [0, 2.68, -0.32, 0, -0.5, 0.36]
-            ];
-            spikes.forEach(([sx, sy, sz, rz, rx, rad]) => {
-                const cone = new THREE.Mesh(new THREE.ConeGeometry(rad, 0.62, 10), hairMat);
-                cone.position.set(sx, sy, sz);
-                cone.rotation.set(rx, 0, rz);
-                root.add(cone);
-            });
+            const makeAnimeLock = (len, thick, curveZ = 0.2) => {
+                const lockGrp = new THREE.Group();
+                const seg1 = new THREE.Mesh(new THREE.CylinderGeometry(thick * 0.68, thick, len * 0.52, 12), hairMat);
+                seg1.position.y = len * 0.26;
+                const seg2 = new THREE.Mesh(new THREE.ConeGeometry(thick * 0.7, len * 0.54, 12), hairMat);
+                seg2.position.set(0, len * 0.74, curveZ * 0.12);
+                seg2.rotation.x = curveZ;
+                lockGrp.add(seg1, seg2);
+                return lockGrp;
+            };
+
+            // Casquete base desplazado hacia atrás (z = -0.11) para nunca invadir la cara frontal
+            const createBackHairCap = (radius = 0.465) => {
+                const cap = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 24), hairMat);
+                cap.scale.set(0.97, 1.02, 0.94);
+                cap.position.set(0, 2.28, -0.11);
+                return cap;
+            };
+
+            if (hStyle === 'monk_dots') {
+                [[-0.07, 2.45], [0.07, 2.45], [-0.07, 2.38], [0.07, 2.38], [-0.07, 2.31], [0.07, 2.31]].forEach(([dx, dy]) => {
+                    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.02, 10), new THREE.MeshBasicMaterial({ color: '#78350f' }));
+                    dot.position.set(dx, dy, 0.442);
+                    root.add(dot);
+                });
+            } else if (hStyle === 'piccolo_turban') {
+                const turban = new THREE.Mesh(new THREE.SphereGeometry(0.49, 24, 24), new THREE.MeshStandardMaterial({ color: hairColor === '#0f172a' ? '#f8fafc' : hairColor }));
+                turban.position.set(0, 2.39, -0.07);
+                const gem = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), new THREE.MeshStandardMaterial({ color: '#a855f7', emissive: '#7e22ce', emissiveIntensity: 0.4 }));
+                gem.position.set(0, 2.52, 0.36);
+                [-0.18, 0.18].forEach(ax => {
+                    const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.036, 0.32, 10), skinMat);
+                    ant.position.set(ax, 2.46, 0.36);
+                    ant.rotation.x = 0.55;
+                    root.add(ant);
+                });
+                root.add(turban, gem);
+            } else if (hStyle === 'trunks') {
+                root.add(createBackHairCap(0.465));
+                // Patillas laterales estilizadas que enmarcan el rostro sin taparlo
+                [-0.41, 0.41].forEach((sx) => {
+                    const sideLock = makeAnimeLock(0.56, 0.11, -0.1);
+                    sideLock.position.set(sx, 2.46, 0.02);
+                    sideLock.rotation.x = Math.PI - 0.08;
+                    sideLock.rotation.z = sx < 0 ? 0.14 : -0.14;
+                    root.add(sideLock);
+                });
+                [-0.22, 0.22].forEach((fx) => {
+                    const topBang = makeAnimeLock(0.28, 0.08, 0.16);
+                    topBang.position.set(fx, 2.58, 0.18);
+                    topBang.rotation.set(Math.PI - 0.32, 0, fx < 0 ? 0.24 : -0.24);
+                    root.add(topBang);
+                });
+            } else if (hStyle === 'vegeta') {
+                root.add(createBackHairCap(0.46));
+                const widowPeak = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.16, 8), hairMat);
+                widowPeak.position.set(0, 2.52, 0.33);
+                widowPeak.rotation.x = Math.PI - 0.25;
+                const centerFlame = makeAnimeLock(0.98, 0.31, -0.24);
+                centerFlame.position.set(0, 2.54, -0.12);
+                const leftWing = makeAnimeLock(0.7, 0.21, -0.2);
+                leftWing.position.set(-0.25, 2.48, -0.12);
+                leftWing.rotation.z = 0.34;
+                const rightWing = makeAnimeLock(0.7, 0.21, -0.2);
+                rightWing.position.set(0.25, 2.48, -0.12);
+                rightWing.rotation.z = -0.34;
+                root.add(widowPeak, centerFlame, leftWing, rightWing);
+            } else if (hStyle === 'goku_base' || hStyle === 'bardock') {
+                root.add(createBackHairCap(0.465));
+                const gokuLocks = [
+                    [-0.35, 2.48, -0.06, 0.85, -0.08, 0.2, 0.68],
+                    [-0.41, 2.26, -0.06, 1.24, -0.06, 0.18, 0.64],
+                    [-0.37, 2.04, -0.08, 1.58, -0.04, 0.16, 0.56],
+                    [-0.25, 1.88, -0.12, 1.9, 0, 0.14, 0.46],
+                    [0.35, 2.44, -0.06, -0.88, -0.08, 0.19, 0.64],
+                    [0.39, 2.18, -0.06, -1.32, -0.06, 0.17, 0.58],
+                    [0.31, 1.94, -0.1, -1.74, 0, 0.15, 0.48],
+                    [0.06, 2.58, -0.14, -0.22, -0.26, 0.22, 0.62],
+                    [-0.14, 2.54, -0.16, 0.3, -0.26, 0.2, 0.58]
+                ];
+                gokuLocks.forEach(([sx, sy, sz, rz, rx, rad, len]) => {
+                    const lock = makeAnimeLock(len, rad, 0.2);
+                    lock.position.set(sx, sy, sz);
+                    lock.rotation.set(rx, 0, rz);
+                    root.add(lock);
+                });
+
+                // Flequillo superior alto sobre la frente (sin bajar a los ojos)
+                [[-0.14, 0.22], [0.02, -0.1], [0.16, -0.25]].forEach(([bx, bz]) => {
+                    const fBang = makeAnimeLock(0.24, 0.068, 0.16);
+                    fBang.position.set(bx, 2.59, 0.26);
+                    fBang.rotation.set(Math.PI - 0.38, 0, bz);
+                    root.add(fBang);
+                });
+
+                if (hStyle === 'bardock') {
+                    const headband = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.455, 0.455, 0.075, 24),
+                        new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.4 })
+                    );
+                    headband.position.set(0, 2.46, -0.01);
+                    const knotL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.03), new THREE.MeshStandardMaterial({ color: '#dc2626' }));
+                    knotL.position.set(-0.08, 2.28, -0.49);
+                    knotL.rotation.z = 0.25;
+                    const knotR = knotL.clone();
+                    knotR.position.x = 0.08;
+                    knotR.rotation.z = -0.25;
+                    root.add(headband, knotL, knotR);
+                }
+            } else {
+                // Super Saiyan / SSJ2 / SSB / Rosé / UI / SSJ3 / Gohan / Vegetto
+                root.add(createBackHairCap(0.465));
+
+                const ssjLocks = [
+                    [0, 2.58, -0.1, 0, -0.16, 0.26, 0.88],
+                    [-0.25, 2.54, -0.1, 0.4, -0.14, 0.22, 0.8],
+                    [0.25, 2.54, -0.1, -0.4, -0.14, 0.22, 0.8],
+                    [-0.17, 2.52, 0.06, 0.28, 0.08, 0.17, 0.66],
+                    [0.17, 2.52, 0.06, -0.28, 0.08, 0.17, 0.66],
+                    [0, 2.48, -0.3, 0, -0.48, 0.24, 0.78],
+                    [-0.36, 2.34, -0.12, 0.75, -0.05, 0.18, 0.64],
+                    [0.36, 2.34, -0.12, -0.75, -0.05, 0.18, 0.64]
+                ];
+                ssjLocks.forEach(([sx, sy, sz, rz, rx, rad, len]) => {
+                    const lock = makeAnimeLock(len, rad, 0.18);
+                    lock.position.set(sx, sy, sz);
+                    lock.rotation.set(rx, 0, rz);
+                    root.add(lock);
+                });
+
+                if (hStyle === 'ssj2' || hStyle === 'gohan') {
+                    const bang = makeAnimeLock(0.28, 0.065, 0.14);
+                    bang.position.set(0.11, 2.58, 0.28);
+                    bang.rotation.set(Math.PI - 0.34, 0, -0.18);
+                    root.add(bang);
+                }
+
+                if (hStyle === 'vegito') {
+                    [-0.13, 0.13].forEach((bx, bi) => {
+                        const vBang = makeAnimeLock(0.28, 0.062, 0.14);
+                        vBang.position.set(bx, 2.58, 0.28);
+                        vBang.rotation.set(Math.PI - 0.34, 0, bi === 0 ? 0.2 : -0.2);
+                        root.add(vBang);
+                    });
+                }
+
+                if (hStyle === 'ssj3') {
+                    [-0.22, 0, 0.22].forEach((mx, mi) => {
+                        const mane = makeAnimeLock(1.8, 0.24 - Math.abs(mi - 1) * 0.03, -0.15);
+                        mane.position.set(mx, 2.35, -0.38);
+                        mane.rotation.x = Math.PI - 0.14;
+                        mane.rotation.z = mx * -0.25;
+                        root.add(mane);
+                    });
+                }
+            }
         }
 
-        const wristMat = new THREE.MeshStandardMaterial({ color: '#1d4ed8' });
+        // Brazos articulados (pivote en el hombro para animar puñetazos, bloqueos y Kamehameha)
+        const wristColor = topStyle === 'saiyan_armor' || topStyle === 'saiyan_armor_old' ? '#f8fafc' : '#1d4ed8';
+        const wristMat = new THREE.MeshStandardMaterial({ color: wristColor });
         [-0.62, 0.62].forEach((hx, i) => {
-            const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.14, 14), wristMat);
-            wrist.position.set(hx, 1.32, 0.1);
+            const armGroup = new THREE.Group();
+            armGroup.position.set(hx * 0.9, 1.62, 0);
+
+            const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 14), skinMat);
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.42, 14), skinMat);
+            arm.position.set(hx * 0.1, -0.18, 0.04);
+            const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.16, 14), wristMat);
+            wrist.position.set(hx * 0.1, -0.4, 0.08);
             const hand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
-            hand.position.set(hx, 1.15, 0.12);
-            root.add(wrist, hand);
-            if (i === 0) root.userData.leftHand = hand;
-            else root.userData.rightHand = hand;
+            hand.position.set(hx * 0.1, -0.56, 0.1);
+
+            armGroup.add(shoulder, arm, wrist, hand);
+            root.add(armGroup);
+            if (i === 0) {
+                root.userData.leftArm = armGroup;
+                root.userData.leftHand = hand;
+            } else {
+                root.userData.rightArm = armGroup;
+                root.userData.rightHand = hand;
+            }
         });
 
-        const bootMat = new THREE.MeshStandardMaterial({ color: '#1e3a8a', roughness: 0.45 });
+        // Piernas articuladas (pivote en la cadera para correr, saltar y dar patadas altas)
+        const bootColor = pantsStyle === 'saiyan_pants' ? '#f8fafc'
+            : (pantsStyle === 'trunks_pants' ? '#d97706' : '#1e3a8a');
+        const bootMat = new THREE.MeshStandardMaterial({ color: bootColor, roughness: 0.42 });
         const bootStripe = new THREE.MeshStandardMaterial({ color: '#facc15' });
+        const legTopRad = pantsStyle === 'metamoru_pants' ? 0.21 : 0.16;
         [-0.2, 0.2].forEach((lx, idx) => {
-            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.55, 14), outfitMat);
-            leg.position.set(lx, 0.52, 0);
-            const boot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.38), bootMat);
-            boot.position.set(lx, 0.14, 0.06);
+            const legGroup = new THREE.Group();
+            legGroup.position.set(lx, 0.8, 0);
+
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(legTopRad, 0.13, 0.56, 14), pantsMat);
+            leg.position.set(0, -0.28, 0);
+            const boot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 0.38), bootMat);
+            boot.position.set(0, -0.66, 0.06);
             const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.05, 0.39), bootStripe);
-            stripe.position.set(lx, 0.22, 0.06);
-            root.add(leg, boot, stripe);
-            if (idx === 0) root.userData.leftLeg = leg;
-            else root.userData.rightLeg = leg;
+            stripe.position.set(0, -0.57, 0.06);
+
+            legGroup.add(leg, boot, stripe);
+            root.add(legGroup);
+            if (idx === 0) root.userData.leftLeg = legGroup;
+            else root.userData.rightLeg = legGroup;
         });
 
+        // ACCESORIOS (Scouter, Pothala, Halo, Cola Saiyan, Gafas Roshi, Máscara)
         if (accItem) {
             if (accItem.style === 'scouter') {
                 const ear = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.18), new THREE.MeshStandardMaterial({ color: '#e2e8f0' }));
                 ear.position.set(0.48, 2.18, 0.05);
+                const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.28, 8), new THREE.MeshStandardMaterial({ color: '#94a3b8' }));
+                ant.position.set(0.5, 2.34, 0.05);
                 const lens = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.24, 0.14, 0.04),
-                    new THREE.MeshBasicMaterial({ color: accItem.color, transparent: true, opacity: 0.72 })
+                    new THREE.BoxGeometry(0.25, 0.15, 0.04),
+                    new THREE.MeshBasicMaterial({ color: accColor, transparent: true, opacity: 0.72 })
                 );
                 lens.position.set(0.22, 2.21, 0.47);
-                root.add(ear, lens);
+                root.add(ear, ant, lens);
+            } else if (accItem.style === 'pothala') {
+                [-0.47, 0.47].forEach(px => {
+                    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshStandardMaterial({ color: accColor, emissive: accColor, emissiveIntensity: 0.35 }));
+                    orb.position.set(px, 2.02, 0.04);
+                    root.add(orb);
+                });
+            } else if (accItem.style === 'halo') {
+                const halo = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.32, 0.035, 12, 32),
+                    new THREE.MeshBasicMaterial({ color: accColor })
+                );
+                halo.rotation.x = Math.PI / 2;
+                halo.position.set(0, 3.12, -0.05);
+                root.add(halo);
+            } else if (accItem.style === 'tail') {
+                const tailMat = new THREE.MeshStandardMaterial({ color: accColor, roughness: 0.8 });
+                const t1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.55, 10), tailMat);
+                t1.position.set(0, 0.78, -0.46);
+                t1.rotation.x = -0.8;
+                const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.55, 10), tailMat);
+                t2.position.set(0.18, 0.96, -0.68);
+                t2.rotation.z = -0.6;
+                root.add(t1, t2);
+            } else if (accItem.style === 'timebreaker_mask') {
+                const mask = new THREE.Mesh(
+                    new THREE.SphereGeometry(0.47, 20, 20, -Math.PI / 2.4, Math.PI / 1.2, 0.2, 1.3),
+                    new THREE.MeshStandardMaterial({ color: accColor === '#1e293b' ? '#0f172a' : accColor, roughness: 0.25 })
+                );
+                mask.rotation.y = Math.PI / 2;
+                mask.position.set(0, 2.2, 0.02);
+                root.add(mask);
+            } else if (accItem.style === 'dragonballs') {
+                const dbGroup = new THREE.Group();
+                for (let b = 0; b < 7; b++) {
+                    const ang = (b / 7) * Math.PI * 2;
+                    const ball = new THREE.Mesh(
+                        new THREE.SphereGeometry(0.11, 14, 14),
+                        new THREE.MeshStandardMaterial({ color: accColor, emissive: accColor, emissiveIntensity: 0.45 })
+                    );
+                    ball.position.set(Math.cos(ang) * 0.95, 1.45 + Math.sin(b * 1.5) * 0.35, Math.sin(ang) * 0.95);
+                    dbGroup.add(ball);
+                }
+                root.add(dbGroup);
+                root.userData.dragonBallsGroup = dbGroup;
             } else {
-                const glassMat = new THREE.MeshStandardMaterial({ color: accItem.color });
+                const glassMat = new THREE.MeshStandardMaterial({ color: accColor });
                 const g1 = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.04, 16), glassMat);
                 g1.rotation.x = Math.PI / 2;
                 g1.position.set(-0.18, 2.2, 0.47);
@@ -2856,38 +3717,99 @@ const app = {
             }
         }
 
+        // ARMAS Y ESPALDA (Espada Trunks, Nyoibo, Caparazón Tortuga, Kinton, Guadaña Rosé)
         if (weapItem) {
-            if (weapItem.style === 'kinton') {
-                const cloudMat = new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#eab308', emissiveIntensity: 0.25 });
-                [[-0.3, -0.05, 0, 0.45], [0, -0.02, 0.1, 0.55], [0.35, -0.06, -0.05, 0.42]].forEach(([cx, cy, cz, r]) => {
+            if (weapItem.style === 'ki_scythe') {
+                const handle = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.035, 0.035, 2.05, 12),
+                    new THREE.MeshBasicMaterial({ color: weapColor })
+                );
+                handle.position.set(0.66, 1.35, 0.18);
+                handle.rotation.x = 0.35;
+                const scytheBlade = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.55, 0.07, 10, 24, Math.PI * 0.85),
+                    new THREE.MeshBasicMaterial({ color: weapColor })
+                );
+                scytheBlade.position.set(0.66, 2.25, 0.48);
+                scytheBlade.rotation.y = Math.PI / 2;
+                root.add(handle, scytheBlade);
+            } else if (weapItem.style === 'kinton') {
+                const cloudMat = new THREE.MeshStandardMaterial({ color: weapColor, emissive: weapColor, emissiveIntensity: 0.22 });
+                [[-0.32, -0.05, 0, 0.46], [0, -0.02, 0.1, 0.58], [0.36, -0.06, -0.05, 0.44], [-0.15, -0.08, -0.22, 0.38]].forEach(([cx, cy, cz, r]) => {
                     const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 16), cloudMat);
                     puff.position.set(cx, cy, cz);
                     root.add(puff);
                 });
+            } else if (weapItem.style === 'nyoibo') {
+                const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.85, 12), new THREE.MeshStandardMaterial({ color: weapColor, roughness: 0.3 }));
+                staff.position.set(0, 1.45, -0.4);
+                staff.rotation.z = -0.48;
+                root.add(staff);
+            } else if (weapItem.style === 'turtle_shell') {
+                const shell = new THREE.Mesh(new THREE.SphereGeometry(0.46, 20, 20), new THREE.MeshStandardMaterial({ color: weapColor, roughness: 0.5 }));
+                shell.scale.set(0.95, 1.15, 0.55);
+                shell.position.set(0, 1.32, -0.42);
+                const rim = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.05, 10, 24), new THREE.MeshStandardMaterial({ color: '#f8fafc' }));
+                rim.scale.set(0.95, 1.15, 1);
+                rim.position.set(0, 1.32, -0.34);
+                root.add(shell, rim);
+            } else if (weapItem.style === 'trunks_sword') {
+                const scabbard = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.32, 0.06), new THREE.MeshStandardMaterial({ color: weapColor === '#e2e8f0' ? '#dc2626' : weapColor }));
+                scabbard.position.set(-0.08, 1.35, -0.4);
+                scabbard.rotation.z = -0.45;
+                const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.36, 10), new THREE.MeshStandardMaterial({ color: '#1e3a8a' }));
+                hilt.position.set(0.28, 1.98, -0.4);
+                hilt.rotation.z = -0.45;
+                const guard = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.1), new THREE.MeshStandardMaterial({ color: '#facc15', metalness: 0.7 }));
+                guard.position.set(0.19, 1.82, -0.4);
+                guard.rotation.z = -0.45;
+                root.add(scabbard, hilt, guard);
             } else {
                 const blade = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.1, 1.45, 0.03),
-                    new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.85, roughness: 0.15 })
+                    new THREE.BoxGeometry(0.11, 1.5, 0.03),
+                    new THREE.MeshStandardMaterial({ color: weapColor, metalness: 0.85, roughness: 0.15 })
                 );
-                blade.position.set(-0.35, 1.65, -0.35);
+                blade.position.set(-0.35, 1.65, -0.38);
                 blade.rotation.z = -0.42;
                 root.add(blade);
             }
         }
 
+        // AURAS KI XENOVERSE (Doble capa interior/exterior + anillo de energía en el suelo)
         if (auraItem) {
-            const auraMesh = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.75, 0.95, 2.8, 20, 1, true),
+            const auraGroup = new THREE.Group();
+            const outerAura = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.72, 1.05, 3.05, 22, 1, true),
                 new THREE.MeshBasicMaterial({
-                    color: auraItem.color,
+                    color: auraColor,
                     transparent: true,
-                    opacity: 0.28,
+                    opacity: 0.32,
                     side: THREE.DoubleSide
                 })
             );
-            auraMesh.position.y = 1.4;
-            root.add(auraMesh);
-            root.userData.auraMesh = auraMesh;
+            outerAura.position.y = 1.5;
+
+            const innerAura = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.55, 0.82, 2.75, 18, 1, true),
+                new THREE.MeshBasicMaterial({
+                    color: '#ffffff',
+                    transparent: true,
+                    opacity: 0.22,
+                    side: THREE.DoubleSide
+                })
+            );
+            innerAura.position.y = 1.4;
+
+            const groundRing = new THREE.Mesh(
+                new THREE.RingGeometry(0.65, 1.15, 28),
+                new THREE.MeshBasicMaterial({ color: auraColor, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+            );
+            groundRing.rotation.x = -Math.PI / 2;
+            groundRing.position.y = 0.03;
+
+            auraGroup.add(outerAura, innerAura, groundRing);
+            root.add(auraGroup);
+            root.userData.auraMesh = auraGroup;
         }
 
         return root;
@@ -2897,21 +3819,24 @@ const app = {
         const tabsEl = document.getElementById('avatarCatTabs');
         if (!tabsEl) return;
         const cats = [
-            { id: 'all', label: '✨ Todos (556)' },
+            { id: 'owned', label: `🎒 Mis Objetos (${this.state.ownedItems.length})` },
+            { id: 'all', label: '✨ Todos (570+)' },
             { id: 'hair', label: '💇 Peinados' },
-            { id: 'outfit', label: '🥋 Trajes' },
-            { id: 'aura', label: '🔥 Auras' },
-            { id: 'accessory', label: '🕶️ Scouter' },
-            { id: 'weapon', label: '⚔️ Armas/Nube' },
-            { id: 'skin', label: '🎨 Piel' }
+            { id: 'top', label: '👕 Camisetas' },
+            { id: 'pants', label: '👖 Pantalones' },
+            { id: 'aura', label: '🔥 Auras Ki' },
+            { id: 'accessory', label: '🕶️ Accesorios' },
+            { id: 'weapon', label: '⚔️ Espadas' },
+            { id: 'skin', label: '🎨 Piel/Razas' }
         ];
-        tabsEl.innerHTML = cats.map((c, i) => `
-            <button class="mode-tab ${i === 0 ? 'active' : ''}" onclick="app.renderAvatarItems('${c.id}', this)">${c.label}</button>
+        tabsEl.innerHTML = cats.map((c) => `
+            <button class="mode-tab ${this.activeShopCat === c.id ? 'active' : ''}" onclick="app.renderAvatarItems('${c.id}', this)">${c.label}</button>
         `).join('');
-        this.renderAvatarItems('all');
+        this.renderAvatarItems(this.activeShopCat || 'all');
     },
 
     renderAvatarItems(cat, btnEl) {
+        if (cat) this.activeShopCat = cat;
         if (btnEl) {
             document.querySelectorAll('#avatarCatTabs .mode-tab').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
@@ -2919,18 +3844,39 @@ const app = {
         const grid = document.getElementById('avatarItemsGrid');
         if (!grid) return;
 
-        const filtered = cat === 'all' ? CATALOG_ITEMS.slice(0, 60) : CATALOG_ITEMS.filter(i => i.cat === cat).slice(0, 60);
+        const currentCat = this.activeShopCat || 'all';
+        let filtered = [];
+        if (currentCat === 'owned') {
+            filtered = CATALOG_ITEMS.filter(i => this.state.ownedItems.includes(i.id));
+        } else if (currentCat === 'all') {
+            filtered = CATALOG_ITEMS.slice(0, 120);
+        } else {
+            filtered = CATALOG_ITEMS.filter(i => i.cat === currentCat).slice(0, 120);
+        }
+
+        if (!filtered.length) {
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#94a3b8;font-size:13px;">Aún no tienes objetos en esta sección.</div>';
+            return;
+        }
+
         grid.innerHTML = filtered.map(item => {
             const owned = this.state.ownedItems.includes(item.id);
             const equipped = this.state.equipped[item.cat] === item.id;
-            let btnHtml = `<button class="item-action-btn btn-buy" onclick="app.buyOrEquipItem('${item.id}')">💎 ${item.price}</button>`;
+            const previewing = this.previewItemId === item.id;
+
+            let btnHtml = `
+                <div style="display:flex;gap:5px;">
+                    <button class="item-action-btn" style="background:rgba(255,255,255,0.1);color:#fff;flex:1;" onclick="app.previewShopItem('${item.id}')">${previewing ? '👁️ Viendo' : '👁️ Probar'}</button>
+                    <button class="item-action-btn btn-buy" style="flex:1.2;" onclick="app.buyOrEquipItem('${item.id}')">💎 ${item.price}</button>
+                </div>
+            `;
             if (equipped) {
                 btnHtml = `<button class="item-action-btn btn-equipped" onclick="app.buyOrEquipItem('${item.id}')">✅ Equipado</button>`;
             } else if (owned) {
                 btnHtml = `<button class="item-action-btn btn-equip" onclick="app.buyOrEquipItem('${item.id}')">Equipar</button>`;
             }
             return `
-                <div class="shop-item-card ${equipped ? 'equipped' : ''}">
+                <div class="shop-item-card ${equipped || previewing ? 'equipped' : ''}" onclick="if(event.target.tagName!=='BUTTON') app.previewShopItem('${item.id}')" style="cursor:pointer;">
                     <div>
                         <span class="item-rarity rarity-${item.rarity}">${item.rarity}</span>
                         <div class="item-title">${item.name}</div>
@@ -2939,6 +3885,42 @@ const app = {
                 </div>
             `;
         }).join('');
+    },
+
+    previewShopItem(itemId) {
+        const item = CATALOG_ITEMS.find(i => i.id === itemId);
+        if (!item) return;
+
+        if (this.state.ownedItems.includes(item.id)) {
+            this.buyOrEquipItem(item.id);
+            return;
+        }
+
+        this.previewItemId = item.id;
+        this.refresh3DCharacters();
+        this.renderAvatarItems();
+
+        const banner = document.getElementById('avatarPreviewBanner');
+        const clearBtn = document.getElementById('clearPreviewBtn');
+        const nameEl = document.getElementById('avatarPreviewName');
+        const buyBtn = document.getElementById('avatarPreviewBuyBtn');
+        if (banner && nameEl && buyBtn) {
+            banner.style.display = 'flex';
+            if (clearBtn) clearBtn.style.display = 'inline-block';
+            nameEl.textContent = item.name;
+            buyBtn.textContent = `💎 Comprar (${item.price})`;
+            buyBtn.onclick = () => this.buyOrEquipItem(item.id);
+        }
+    },
+
+    clearPreviewItem() {
+        this.previewItemId = null;
+        const banner = document.getElementById('avatarPreviewBanner');
+        const clearBtn = document.getElementById('clearPreviewBtn');
+        if (banner) banner.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+        this.refresh3DCharacters();
+        this.renderAvatarItems();
     },
 
     buyOrEquipItem(itemId) {
@@ -2956,10 +3938,19 @@ const app = {
             this.showToast(`🎉 ¡Comprado: ${item.name}!`);
         }
 
+        this.previewItemId = null;
+        const banner = document.getElementById('avatarPreviewBanner');
+        const clearBtn = document.getElementById('clearPreviewBtn');
+        if (banner) banner.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+
         this.state.equipped[item.cat] = this.state.equipped[item.cat] === item.id && item.cat !== 'skin' ? null : item.id;
+        const catSel = document.getElementById('colorTargetCat');
+        if (catSel) catSel.value = item.cat;
+        this.syncColorPickerFromEquipped();
         this.saveState();
         this.updateHeaderUI();
-        this.renderAvatarItems('all');
+        this.initAvatarShopTabs();
         this.refresh3DCharacters();
     },
 
@@ -3031,95 +4022,221 @@ const app = {
             if (this.avatar3D.charMesh && this.avatar3D.charMesh.userData.auraMesh) {
                 this.avatar3D.charMesh.userData.auraMesh.rotation.y -= 0.04;
             }
+            if (this.avatar3D.charMesh && this.avatar3D.charMesh.userData.dragonBallsGroup) {
+                this.avatar3D.charMesh.userData.dragonBallsGroup.rotation.y += 0.025;
+            }
             renderer.render(scene, camera);
         };
         animate();
     },
 
+    toggleTournamentFullscreen() {
+        const wrap = document.getElementById('tournamentCanvasWrap');
+        const btn = document.getElementById('fsArenaToggleBtn');
+        if (!wrap) return;
+        const expanded = wrap.classList.toggle('expanded-arena');
+        if (btn) {
+            btn.textContent = expanded ? '✕ Salir Pantalla Completa' : '⛶ Pantalla Completa';
+        }
+        if (this.tournament3D && this.tournament3D.camera && this.tournament3D.renderer) {
+            const w = wrap.clientWidth || window.innerWidth;
+            const h = wrap.clientHeight || window.innerHeight;
+            this.tournament3D.camera.aspect = w / h;
+            this.tournament3D.camera.updateProjectionMatrix();
+            this.tournament3D.renderer.setSize(w, h);
+        }
+    },
+
     createTatamiTexture() {
+        // Textura de plaza adoquinada estilo Town of Salem (círculo de piedra medieval y caminos radiales)
         const canvas = document.createElement('canvas');
         canvas.width = 1024;
         canvas.height = 1024;
         const ctx = canvas.getContext('2d');
 
-        ctx.fillStyle = '#e2e8f0';
+        // Base de césped verde natural alrededor de la plaza
+        ctx.fillStyle = '#3f6212';
         ctx.fillRect(0, 0, 1024, 1024);
 
-        const tiles = 12;
-        const step = 1024 / tiles;
-        for (let r = 0; r < tiles; r++) {
-            for (let c = 0; c < tiles; c++) {
-                ctx.fillStyle = (r + c) % 2 === 0 ? '#eef2f6' : '#dbe3ec';
-                ctx.fillRect(c * step + 2, r * step + 2, step - 4, step - 4);
-                ctx.strokeStyle = '#94a3b8';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(c * step, r * step, step, step);
+        // Variación orgánica del césped
+        for (let i = 0; i < 450; i++) {
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(101, 163, 13, 0.28)' : 'rgba(54, 83, 20, 0.28)';
+            ctx.beginPath();
+            ctx.arc(Math.random() * 1024, Math.random() * 1024, 8 + Math.random() * 18, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        const cx = 512;
+        const cy = 512;
+
+        // Caminos radiales empedrados hacia las casas del pueblo (Norte, Sur, Este, Oeste y diagonales)
+        const angles = [0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4, Math.PI, (5 * Math.PI) / 4, (3 * Math.PI) / 2, (7 * Math.PI) / 4];
+        angles.forEach(ang => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(ang);
+            ctx.fillStyle = '#78716c';
+            ctx.fillRect(0, -44, 512, 88);
+            ctx.strokeStyle = '#57534e';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(0, -44, 512, 88);
+            ctx.restore();
+        });
+
+        // Plaza circular principal empedrada de Town of Salem
+        ctx.fillStyle = '#a8a29e';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 410, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#57534e';
+        ctx.lineWidth = 14;
+        ctx.stroke();
+
+        // Anillos concéntricos de adoquines de piedra
+        for (let r = 90; r <= 395; r += 34) {
+            ctx.strokeStyle = '#57534e';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            const stones = Math.floor((2 * Math.PI * r) / 36);
+            for (let s = 0; s < stones; s++) {
+                const a = (s / stones) * Math.PI * 2 + (r % 2) * 0.1;
+                const sx = cx + Math.cos(a) * (r - 17);
+                const sy = cy + Math.sin(a) * (r - 17);
+                ctx.fillStyle = (s + r) % 3 === 0 ? '#9ca3af' : ((s + r) % 2 === 0 ? '#b6b0a9' : '#8c857e');
+                ctx.beginPath();
+                ctx.arc(sx, sy, 12, 0, Math.PI * 2);
+                ctx.fill();
             }
         }
 
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 26;
-        ctx.strokeRect(32, 32, 960, 960);
-
-        ctx.strokeStyle = '#eab308';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(12, 12, 1000, 1000);
+        // Círculo central decorativo de piedra oscura
+        ctx.fillStyle = '#68625c';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 125, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#44403c';
+        ctx.lineWidth = 6;
+        ctx.stroke();
 
         const tex = new THREE.CanvasTexture(canvas);
         tex.anisotropy = 4;
         return tex;
     },
 
-    createTempleBannerTexture() {
-        const c = document.createElement('canvas');
-        c.width = 512;
-        c.height = 128;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#111827';
-        ctx.fillRect(0, 0, 512, 128);
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 12;
-        ctx.strokeRect(8, 8, 496, 112);
-        ctx.fillStyle = '#facc15';
-        ctx.font = 'bold 46px serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('天下一武道会', 256, 66);
-        return new THREE.CanvasTexture(c);
-    },
+    buildSalemHouse(x, z, rotY, wallHex = 0xf5f5f4, roofHex = 0x7c2d12) {
+        // Casa colonial estilo Town of Salem con entramado de madera (timber framing), tejado a dos aguas y ventanas iluminadas
+        const house = new THREE.Group();
+        const wallMat = new THREE.MeshStandardMaterial({ color: wallHex, roughness: 0.72 });
+        const timberMat = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.8 });
+        const roofMat = new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.65 });
+        const winGlowMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.75 });
 
-    buildOrientalTower(x, z, tall = true) {
-        const tower = new THREE.Group();
-        const wallMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.42 });
-        const redTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
-        const greenRoofMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.35 });
-        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.65, roughness: 0.22 });
+        // Planta baja de piedra
+        const stoneBase = new THREE.Mesh(
+            new THREE.BoxGeometry(4.8, 2.5, 4.2),
+            new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.85 })
+        );
+        stoneBase.position.y = 1.25;
 
-        const hScale = tall ? 1.25 : 0.85;
-        const plinth = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.8, 3.2), redTrimMat);
-        plinth.position.y = 0.4;
-        const base = new THREE.Mesh(new THREE.BoxGeometry(2.6, 6.8 * hScale, 2.6), wallMat);
-        base.position.y = 0.8 + 3.4 * hScale;
+        // Segundo piso colonial sobresaliente
+        const upperFloor = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.5, 4.6), wallMat);
+        upperFloor.position.y = 3.75;
 
-        [[-1.25, -1.25], [1.25, -1.25], [-1.25, 1.25], [1.25, 1.25]].forEach(([px, pz]) => {
-            const p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 6.8 * hScale, 10), redTrimMat);
-            p.position.set(px, 0.8 + 3.4 * hScale, pz);
-            tower.add(p);
+        // Vigas de madera oscura verticales y horizontales
+        [-2.5, -0.85, 0.85, 2.5].forEach(vx => {
+            const beam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.55, 4.72), timberMat);
+            beam.position.set(vx, 3.75, 0);
+            house.add(beam);
+        });
+        [2.55, 3.75, 4.95].forEach(hy => {
+            const hBeam = new THREE.Mesh(new THREE.BoxGeometry(5.32, 0.18, 4.72), timberMat);
+            hBeam.position.set(0, hy, 0);
+            house.add(hBeam);
         });
 
-        const topY = 0.8 + 6.8 * hScale;
-        const roof1 = new THREE.Mesh(new THREE.ConeGeometry(3.2, 1.5, 4), greenRoofMat);
-        roof1.position.y = topY + 0.75;
-        roof1.rotation.y = Math.PI / 4;
-        const roof2 = new THREE.Mesh(new THREE.ConeGeometry(2.2, 1.2, 4), redTrimMat);
-        roof2.position.y = topY + 1.75;
-        roof2.rotation.y = Math.PI / 4;
-        const spire = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.5, 8), goldMat);
-        spire.position.y = topY + 2.85;
+        // Tejado inclinado a dos aguas estilo Salem
+        const roofGeo = new THREE.ConeGeometry(3.95, 2.3, 4);
+        const roof = new THREE.Mesh(roofGeo, roofMat);
+        roof.position.y = 6.1;
+        roof.rotation.y = Math.PI / 4;
+        roof.scale.set(1.15, 1, 1.05);
 
-        tower.add(plinth, base, roof1, roof2, spire);
-        tower.position.set(x, -1.2, z);
-        return tower;
+        // Chimenea de ladrillo
+        const chimney = new THREE.Mesh(
+            new THREE.BoxGeometry(0.65, 2.1, 0.65),
+            new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.8 })
+        );
+        chimney.position.set(1.5, 6.2, -0.8);
+
+        // Puerta de madera y escalón de entrada
+        const door = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.9, 0.18), timberMat);
+        door.position.set(0, 0.95, 2.12);
+        const step = new THREE.Mesh(
+            new THREE.BoxGeometry(1.5, 0.25, 0.7),
+            new THREE.MeshStandardMaterial({ color: 0x57534e })
+        );
+        step.position.set(0, 0.12, 2.4);
+
+        // Ventanas cálidas iluminadas
+        [-1.55, 1.55].forEach(wx => {
+            const win1 = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.85, 0.15), winGlowMat);
+            win1.position.set(wx, 1.45, 2.12);
+            const win2 = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.95, 0.15), winGlowMat);
+            win2.position.set(wx, 3.75, 2.32);
+            house.add(win1, win2);
+        });
+
+        house.add(stoneBase, upperFloor, roof, chimney, door, step);
+        house.position.set(x, 0, z);
+        house.rotation.y = rotY;
+        return house;
+    },
+
+    buildSalemTree(x, z) {
+        const tree = new THREE.Group();
+        const trunk = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.28, 0.42, 2.8, 10),
+            new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.9 })
+        );
+        trunk.position.y = 1.4;
+
+        const foliageColors = [0x365314, 0x4d7c0f, 0x854d0e];
+        [
+            [0, 3.4, 0, 1.65],
+            [-0.95, 2.9, 0.5, 1.25],
+            [0.95, 2.95, -0.45, 1.25],
+            [0, 4.3, 0.2, 1.15]
+        ].forEach(([fx, fy, fz, rad], idx) => {
+            const crown = new THREE.Mesh(
+                new THREE.DodecahedronGeometry(rad, 1),
+                new THREE.MeshStandardMaterial({ color: foliageColors[idx % foliageColors.length], roughness: 0.8 })
+            );
+            crown.position.set(fx, fy, fz);
+            tree.add(crown);
+        });
+
+        tree.position.set(x, 0, z);
+        return tree;
+    },
+
+    buildSalemStreetLamp(x, z) {
+        const lamp = new THREE.Group();
+        const ironMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, metalness: 0.6, roughness: 0.4 });
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 3.4, 10), ironMat);
+        pole.position.y = 1.7;
+        const lantern = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.24, 0.18, 0.48, 6),
+            new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf97316, emissiveIntensity: 0.9 })
+        );
+        lantern.position.y = 3.55;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.28, 6), ironMat);
+        cap.position.y = 3.9;
+        lamp.add(pole, lantern, cap);
+        lamp.position.set(x, 0, z);
+        return lamp;
     },
 
     initTournament3DScene() {
@@ -3131,153 +4248,125 @@ const app = {
         }
 
         const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x38bdf8);
-        scene.fog = new THREE.Fog(0x7dd3fc, 38, 95);
+        // Cielo crepuscular / otoñal característico de Town of Salem
+        scene.background = new THREE.Color(0x1e293b);
+        scene.fog = new THREE.Fog(0x1e293b, 38, 95);
 
-        const camera = new THREE.PerspectiveCamera(48, wrap.clientWidth / wrap.clientHeight, 0.1, 140);
-        camera.position.set(0, 9.5, 19.5);
-        camera.lookAt(0, 1.5, 0);
+        const camera = new THREE.PerspectiveCamera(46, wrap.clientWidth / wrap.clientHeight, 0.1, 160);
+        camera.position.set(0, 10.5, 19.5);
+        camera.lookAt(0, 1.4, 0);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(wrap.clientWidth, wrap.clientHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         wrap.insertBefore(renderer.domElement, wrap.firstChild);
 
-        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-        const sun = new THREE.DirectionalLight(0xfffbeb, 1.0);
-        sun.position.set(16, 28, 18);
+        // Iluminación cálida de atardecer/antorchas de pueblo
+        scene.add(new THREE.AmbientLight(0xffe4c4, 0.85));
+        const sun = new THREE.DirectionalLight(0xfde68a, 1.15);
+        sun.position.set(18, 28, 16);
         scene.add(sun);
 
-        const ocean = new THREE.Mesh(
-            new THREE.PlaneGeometry(180, 180),
-            new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
+        // Suelo principal: Plaza circular empedrada de Town of Salem
+        const townGround = new THREE.Mesh(
+            new THREE.PlaneGeometry(54, 54),
+            new THREE.MeshStandardMaterial({ map: this.createTatamiTexture(), roughness: 0.78 })
         );
-        ocean.rotation.x = -Math.PI / 2;
-        ocean.position.y = -1.35;
-        scene.add(ocean);
+        townGround.rotation.x = -Math.PI / 2;
+        townGround.position.y = 0;
+        scene.add(townGround);
 
-        const courtyard = new THREE.Mesh(
-            new THREE.BoxGeometry(44, 0.3, 46),
-            new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.8 })
-        );
-        courtyard.position.y = -1.2;
-        scene.add(courtyard);
+        // Tarima Central de Madera de Town of Salem (Patíbulo / Plataforma de Juicios)
+        const gallowsGroup = new THREE.Group();
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.75 });
+        const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.85 });
 
-        const tatami = new THREE.Mesh(
-            new THREE.BoxGeometry(22, 1.2, 22),
-            new THREE.MeshStandardMaterial({ map: this.createTatamiTexture(), roughness: 0.5 })
-        );
-        tatami.position.y = -0.6;
-        scene.add(tatami);
+        const stageDeck = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.42, 4.6), woodMat);
+        stageDeck.position.y = 0.21;
+        gallowsGroup.add(stageDeck);
 
-        [[-12.5, -17.5, true], [12.5, -17.5, true], [-15.2, 14.2, false], [15.2, 14.2, false]].forEach(([tx, tz, isTall]) => {
-            scene.add(this.buildOrientalTower(tx, tz, isTall));
+        // Escalones laterales de la plataforma central
+        const stairs = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.22, 1.2), darkWoodMat);
+        stairs.position.set(0, 0.11, 2.75);
+        gallowsGroup.add(stairs);
+
+        // Estructura de madera del arco de juicio en el borde trasero de la tarima
+        const postL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.6, 0.24), darkWoodMat);
+        postL.position.set(-1.35, 2.0, -1.75);
+        const postR = postL.clone();
+        postR.position.x = 1.35;
+        const topBeam = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.26, 0.28), darkWoodMat);
+        topBeam.position.set(0, 3.75, -1.75);
+        gallowsGroup.add(postL, postR, topBeam);
+
+        // Barandillas de madera de la plaza
+        [[-2.6, 0], [2.6, 0]].forEach(([rx, rz]) => {
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.85, 4.4), darkWoodMat);
+            rail.position.set(rx, 0.65, rz);
+            gallowsGroup.add(rail);
+        });
+        gallowsGroup.position.set(0, 0, -0.4);
+        scene.add(gallowsGroup);
+
+        // Casas coloniales dispuestas en círculo alrededor de la plaza exactamente como Town of Salem
+        const salemHouses = [
+            [-13.5, -13.5, Math.PI / 4, 0xf5f5f4, 0x7c2d12],
+            [0, -17.5, 0, 0xfef3c7, 0x365314],
+            [13.5, -13.5, -Math.PI / 4, 0xe7e5e4, 0x7f1d1d],
+            [-17.5, 0, Math.PI / 2, 0xf5f5f4, 0x78350f],
+            [17.5, 0, -Math.PI / 2, 0xfef3c7, 0x7c2d12],
+            [-13.5, 13.5, (3 * Math.PI) / 4, 0xe7e5e4, 0x365314],
+            [0, 17.5, Math.PI, 0xf5f5f4, 0x7f1d1d],
+            [13.5, 13.5, -(3 * Math.PI) / 4, 0xfef3c7, 0x78350f]
+        ];
+        salemHouses.forEach(([hx, hz, rot, wCol, rCol]) => {
+            scene.add(this.buildSalemHouse(hx, hz, rot, wCol, rCol));
         });
 
-        const templeGroup = new THREE.Group();
-        const templeWall = new THREE.Mesh(
-            new THREE.BoxGeometry(21, 7.2, 5.5),
-            new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 })
-        );
-        templeWall.position.y = 3.6;
-
-        const templeBaseTrim = new THREE.Mesh(
-            new THREE.BoxGeometry(21.4, 0.9, 5.8),
-            new THREE.MeshStandardMaterial({ color: 0xdc2626 })
-        );
-        templeBaseTrim.position.y = 0.45;
-
-        const templeRoof1 = new THREE.Mesh(
-            new THREE.BoxGeometry(23.5, 1.25, 7.2),
-            new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.35 })
-        );
-        templeRoof1.position.y = 7.7;
-
-        const templeRoof2 = new THREE.Mesh(
-            new THREE.BoxGeometry(16.5, 1.15, 5.2),
-            new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 })
-        );
-        templeRoof2.position.y = 8.85;
-
-        const gateArch = new THREE.Mesh(
-            new THREE.BoxGeometry(5.2, 4.4, 5.7),
-            new THREE.MeshStandardMaterial({ color: 0x090d16 })
-        );
-        gateArch.position.y = 2.2;
-
-        const bannerBoard = new THREE.Mesh(
-            new THREE.BoxGeometry(8.2, 1.75, 0.35),
-            new THREE.MeshBasicMaterial({ map: this.createTempleBannerTexture() })
-        );
-        bannerBoard.position.set(0, 5.7, 2.85);
-
-        [-6.5, -3.4, 3.4, 6.5].forEach((px) => {
-            const col = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.35, 0.38, 7.2, 14),
-                new THREE.MeshStandardMaterial({ color: 0xdc2626 })
-            );
-            col.position.set(px, 3.6, 2.8);
-            templeGroup.add(col);
+        // Farolas de hierro forjado y árboles otoñales alrededor de la plaza
+        [[-8.5, -8.5], [8.5, -8.5], [-8.5, 8.5], [8.5, 8.5]].forEach(([lx, lz]) => {
+            scene.add(this.buildSalemStreetLamp(lx, lz));
+        });
+        [[-11.5, -6.5], [11.5, -6.5], [-6.5, -13.5], [6.5, -13.5], [-11.5, 7.5], [11.5, 7.5]].forEach(([tx, tz]) => {
+            scene.add(this.buildSalemTree(tx, tz));
         });
 
-        templeGroup.add(templeWall, templeBaseTrim, templeRoof1, templeRoof2, gateArch, bannerBoard);
-        templeGroup.position.set(0, -1.2, -19.5);
-        scene.add(templeGroup);
-
-        const boothGroup = new THREE.Group();
-        const boothBase = new THREE.Mesh(
-            new THREE.BoxGeometry(3.4, 2.6, 2.2),
-            new THREE.MeshStandardMaterial({ color: 0xf8fafc })
-        );
-        boothBase.position.y = 1.3;
-        const boothRedBand = new THREE.Mesh(
-            new THREE.BoxGeometry(3.5, 0.7, 2.3),
-            new THREE.MeshStandardMaterial({ color: 0xdc2626 })
-        );
-        boothRedBand.position.y = 1.3;
-        const boothRoof = new THREE.Mesh(
-            new THREE.BoxGeometry(3.8, 0.35, 2.6),
-            new THREE.MeshStandardMaterial({ color: 0xdc2626 })
-        );
-        boothRoof.position.y = 2.75;
-        const gongDisc = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.85, 0.85, 0.12, 28),
-            new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 })
-        );
-        gongDisc.rotation.x = Math.PI / 2;
-        gongDisc.position.set(2.3, 1.8, 0);
-        boothGroup.add(boothBase, boothRedBand, boothRoof, gongDisc);
-        boothGroup.position.set(-14.6, -1.2, -5.5);
-        boothGroup.rotation.y = Math.PI / 2.2;
-        scene.add(boothGroup);
-
+        // Aldeanos / espectadores alrededor de la plaza de Town of Salem
         const crowdMeshes = [];
-        [-17.8, 17.8].forEach((gx) => {
-            const stand = new THREE.Mesh(
-                new THREE.BoxGeometry(4.2, 3.6, 24),
-                new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+        const villagerColors = [0x991b1b, 0x1e40af, 0x3f6212, 0x854d0e, 0x581c87, 0x374151];
+        for (let i = 0; i < 16; i++) {
+            const ang = (i / 16) * Math.PI * 2;
+            if (Math.abs(Math.sin(ang)) < 0.25) continue;
+            const rad = 11.2;
+            const vx = Math.cos(ang) * rad;
+            const vz = Math.sin(ang) * rad;
+            const villager = new THREE.Group();
+            const body = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.28, 0.34, 1.35, 12),
+                new THREE.MeshStandardMaterial({ color: villagerColors[i % villagerColors.length] })
             );
-            stand.position.set(gx, 0.6, 0);
-            scene.add(stand);
-
-            for (let i = 0; i < 18; i++) {
-                const spec = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.32, 10, 10),
-                    new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xef4444 : 0x3b82f6 })
-                );
-                spec.position.set(gx + (gx < 0 ? 0.6 : -0.6), 2.7, -10 + i * 1.15);
-                scene.add(spec);
-                crowdMeshes.push(spec);
-            }
-        });
+            body.position.y = 0.68;
+            const vHead = new THREE.Mesh(
+                new THREE.SphereGeometry(0.26, 12, 12),
+                new THREE.MeshStandardMaterial({ color: 0xf1c27d })
+            );
+            vHead.position.y = 1.55;
+            villager.add(body, vHead);
+            villager.position.set(vx, 0, vz);
+            villager.lookAt(0, 0, 0);
+            villager.userData.baseY = 0;
+            scene.add(villager);
+            crowdMeshes.push(villager);
+        }
 
         const player = this.buildCharacterMesh();
-        player.position.set(0, 0, 3.5);
+        player.position.set(0, 0, 4.4);
+        player.rotation.y = Math.PI;
         scene.add(player);
 
         const rival = this.buildCharacterMesh();
-        rival.position.set(0, 0, -4.5);
-        rival.rotation.y = Math.PI;
+        rival.position.set(0, 0, -4.4);
+        rival.rotation.y = 0;
         scene.add(rival);
 
         let camYaw = 0;
@@ -3291,33 +4380,239 @@ const app = {
             lastCamX = e.clientX;
         });
 
-        this.tournament3D = { scene, camera, renderer, player, rival, crowdMeshes, velY: 0, beam: null };
+        this.tournament3D = {
+            scene, camera, renderer, player, rival, crowdMeshes,
+            velY: 0, beam: null, kiBalls: [], hitEffects: [], afterImages: [],
+            playerHp: 100, playerKi: 60, rivalHp: 100, rivalKi: 75,
+            attackAnimTimer: 0, comboStep: 0, kiChargeTimer: 0, kamePoseTimer: 0,
+            hitStunTimer: 0, rivalAttackCooldown: 85, rivalIdleTimer: 0,
+            rivalLaughTimer: 0, rivalAttackAnimTimer: 0, cameraZoomRivalTimer: 0
+        };
+        this.updateTournamentHudBars();
 
         const animate = () => {
             requestAnimationFrame(animate);
             if (!document.getElementById('view-tournament').classList.contains('active')) return;
 
             const t3 = this.tournament3D;
-            const speed = 0.16;
-            let moved = false;
+            const speed = 0.22;
+            let moveX = 0;
+            let moveZ = 0;
 
-            if (this.moveFlags.up) { t3.player.position.z -= speed; t3.player.rotation.y = Math.PI; moved = true; }
-            if (this.moveFlags.down) { t3.player.position.z += speed; t3.player.rotation.y = 0; moved = true; }
-            if (this.moveFlags.left) { t3.player.position.x -= speed; t3.player.rotation.y = -Math.PI / 2; moved = true; }
-            if (this.moveFlags.right) { t3.player.position.x += speed; t3.player.rotation.y = Math.PI / 2; moved = true; }
+            if (this.moveFlags.up) moveZ -= 1;
+            if (this.moveFlags.down) moveZ += 1;
+            if (this.moveFlags.left) moveX -= 1;
+            if (this.moveFlags.right) moveX += 1;
 
-            t3.player.position.y += t3.velY;
-            if (t3.player.position.y > 0) {
-                t3.velY -= 0.018;
+            const pLeftArm = t3.player.userData.leftArm;
+            const pRightArm = t3.player.userData.rightArm;
+            const pLeftLeg = t3.player.userData.leftLeg;
+            const pRightLeg = t3.player.userData.rightLeg;
+
+            const moved = moveX !== 0 || moveZ !== 0;
+            if (moved) {
+                const len = Math.hypot(moveX, moveZ);
+                const nx = moveX / len;
+                const nz = moveZ / len;
+                t3.player.position.x += nx * speed;
+                t3.player.position.z += nz * speed;
+                t3.player.rotation.y = Math.atan2(nx, nz);
+
+                // Inclinación dinámica hacia delante al correr
+                t3.player.rotation.x = 0.2;
+                const runCycle = Date.now() * 0.02;
+                if (pLeftLeg) pLeftLeg.rotation.x = Math.sin(runCycle) * 0.8;
+                if (pRightLeg) pRightLeg.rotation.x = -Math.sin(runCycle) * 0.8;
+                if (t3.attackAnimTimer <= 0 && t3.kiChargeTimer <= 0 && t3.kamePoseTimer <= 0) {
+                    if (pLeftArm) pLeftArm.rotation.x = -Math.sin(runCycle) * 0.72;
+                    if (pRightArm) pRightArm.rotation.x = Math.sin(runCycle) * 0.72;
+                }
             } else {
-                t3.player.position.y = 0;
-                t3.velY = 0;
+                // Guardia de combate con balanceo atlético fluido
+                t3.player.rotation.x = 0;
+                const idleBreath = Math.sin(Date.now() * 0.007);
+                if (pLeftLeg && t3.attackAnimTimer <= 0) pLeftLeg.rotation.x = -0.16 + idleBreath * 0.03;
+                if (pRightLeg && t3.attackAnimTimer <= 0) pRightLeg.rotation.x = 0.18 - idleBreath * 0.03;
+                if (t3.attackAnimTimer <= 0 && t3.kiChargeTimer <= 0 && t3.kamePoseTimer <= 0) {
+                    if (pLeftArm) {
+                        pLeftArm.rotation.x = -0.62 + idleBreath * 0.08;
+                        pLeftArm.rotation.z = 0.18;
+                    }
+                    if (pRightArm) {
+                        pRightArm.rotation.x = -0.42 - idleBreath * 0.08;
+                        pRightArm.rotation.z = -0.18;
+                    }
+                }
             }
 
-            if (moved && t3.player.userData.leftLeg) {
-                const swing = Math.sin(Date.now() * 0.018) * 0.45;
-                t3.player.userData.leftLeg.rotation.x = swing;
-                t3.player.userData.rightLeg.rotation.x = -swing;
+            // Física de salto y gravedad
+            if (t3.player.position.y > 0 || t3.velY > 0) {
+                t3.player.position.y += t3.velY;
+                t3.velY -= 0.022;
+                if (pLeftLeg) pLeftLeg.rotation.x = -0.48;
+                if (pRightLeg) pRightLeg.rotation.x = 0.38;
+                if (t3.player.position.y <= 0) {
+                    t3.player.position.y = 0;
+                    t3.velY = 0;
+                }
+            }
+
+            // Animaciones completas de Combo Cuerpo a Cuerpo (Derechazo -> Gancho Izq -> Patada Giratoria Alta)
+            if (t3.attackAnimTimer > 0) {
+                t3.attackAnimTimer--;
+                const step = t3.comboStep % 3;
+                if (step === 1) {
+                    if (pRightArm) { pRightArm.rotation.x = -1.65; pRightArm.rotation.z = -0.12; }
+                    if (pLeftArm) { pLeftArm.rotation.x = 0.4; }
+                    t3.player.rotation.z = -0.08;
+                } else if (step === 2) {
+                    if (pLeftArm) { pLeftArm.rotation.x = -1.65; pLeftArm.rotation.z = 0.12; }
+                    if (pRightArm) { pRightArm.rotation.x = 0.4; }
+                    t3.player.rotation.z = 0.08;
+                } else {
+                    if (pRightLeg) { pRightLeg.rotation.x = -1.55; pRightLeg.rotation.z = -0.3; }
+                    t3.player.rotation.x = -0.18;
+                }
+            } else {
+                t3.player.rotation.z = 0;
+            }
+
+            // Animación de Carga de Ki
+            if (t3.kiChargeTimer > 0) {
+                t3.kiChargeTimer--;
+                if (pLeftArm) { pLeftArm.rotation.x = -0.7; pLeftArm.rotation.z = 0.5; }
+                if (pRightArm) { pRightArm.rotation.x = -0.7; pRightArm.rotation.z = -0.5; }
+                t3.player.position.x += (Math.random() - 0.5) * 0.06;
+            }
+
+            // Animación de Pose de Kamehameha
+            if (t3.kamePoseTimer > 0) {
+                t3.kamePoseTimer--;
+                if (pLeftArm) { pLeftArm.rotation.x = -1.52; pLeftArm.rotation.z = -0.3; }
+                if (pRightArm) { pRightArm.rotation.x = -1.52; pRightArm.rotation.z = 0.3; }
+            }
+
+            // Estelas de Teletransportación Z
+            for (let i = t3.afterImages.length - 1; i >= 0; i--) {
+                const ghost = t3.afterImages[i];
+                ghost.life--;
+                ghost.mesh.material.opacity = ghost.life / 18;
+                if (ghost.life <= 0) {
+                    t3.scene.remove(ghost.mesh);
+                    t3.afterImages.splice(i, 1);
+                }
+            }
+
+            // Efectos visuales de impacto
+            for (let i = t3.hitEffects.length - 1; i >= 0; i--) {
+                const fx = t3.hitEffects[i];
+                fx.mesh.scale.addScalar(0.18);
+                fx.mesh.material.opacity -= 0.06;
+                if (fx.mesh.material.opacity <= 0) {
+                    t3.scene.remove(fx.mesh);
+                    t3.hitEffects.splice(i, 1);
+                }
+            }
+
+            // IA del Rival en Town of Salem + Risa Burlona + Zoom Dramático + Combate Activo
+            if (t3.rival && t3.rivalHp > 0) {
+                const rLeftArm = t3.rival.userData.leftArm;
+                const rRightArm = t3.rival.userData.rightArm;
+                const rLeftLeg = t3.rival.userData.leftLeg;
+                const rRightLeg = t3.rival.userData.rightLeg;
+                const rHead = t3.rival.userData.headGroup;
+
+                const toPlayerX = t3.player.position.x - t3.rival.position.x;
+                const toPlayerZ = t3.player.position.z - t3.rival.position.z;
+                const dist = Math.hypot(toPlayerX, toPlayerZ);
+                t3.rival.rotation.y = Math.atan2(toPlayerX, toPlayerZ);
+
+                if (t3.hitStunTimer > 0) {
+                    t3.hitStunTimer--;
+                    t3.rival.rotation.x = -0.35;
+                    t3.rival.rotation.z = Math.sin(t3.hitStunTimer * 1.5) * 0.3;
+                    if (rLeftArm) rLeftArm.rotation.x = 0.65;
+                    if (rRightArm) rRightArm.rotation.x = 0.65;
+                } else if (t3.rivalLaughTimer > 0) {
+                    // Animación de Risa Burlona del Rival (brazos en jarra / echando la cabeza atrás riendo)
+                    t3.rivalLaughTimer--;
+                    const laughPulse = Math.sin(t3.rivalLaughTimer * 0.75);
+                    t3.rival.rotation.x = -0.18 + laughPulse * 0.08;
+                    t3.rival.position.y = Math.abs(laughPulse) * 0.12;
+                    if (rHead) rHead.rotation.x = -0.25 + laughPulse * 0.15;
+                    if (rLeftArm) { rLeftArm.rotation.x = -0.2; rLeftArm.rotation.z = 0.45; }
+                    if (rRightArm) { rRightArm.rotation.x = -0.2; rRightArm.rotation.z = -0.45; }
+                    // Al terminar de reír, embiste al jugador para seguir peleando
+                    if (t3.rivalLaughTimer === 1 && dist > 1.5) {
+                        t3.rival.position.x += (toPlayerX / dist) * 2.2;
+                        t3.rival.position.z += (toPlayerZ / dist) * 2.2;
+                    }
+                } else {
+                    t3.rival.rotation.x = 0;
+                    t3.rival.rotation.z = 0;
+                    t3.rival.position.y = 0;
+                    if (rHead) rHead.rotation.x = 0;
+
+                    if (dist > 2.2 && dist < 18) {
+                        t3.rivalIdleTimer++;
+                        // Cada cierto tiempo el rival se ríe y activa zoom dramático para provocar la pelea
+                        if (t3.rivalIdleTimer === 135) {
+                            t3.rivalIdleTimer = 0;
+                            t3.rivalLaughTimer = 55;
+                            t3.cameraZoomRivalTimer = 65;
+                            this.showBattleCallout('😈 Rival: "¡JAJAJA! ¿Tienes miedo? ¡Ven a pelear!"');
+                        }
+                        t3.rival.position.x += (toPlayerX / dist) * 0.085;
+                        t3.rival.position.z += (toPlayerZ / dist) * 0.085;
+                        const rWalk = Date.now() * 0.018;
+                        if (rLeftLeg) rLeftLeg.rotation.x = Math.sin(rWalk) * 0.65;
+                        if (rRightLeg) rRightLeg.rotation.x = -Math.sin(rWalk) * 0.65;
+                        if (rLeftArm) rLeftArm.rotation.x = -Math.sin(rWalk) * 0.55;
+                        if (rRightArm) rRightArm.rotation.x = Math.sin(rWalk) * 0.55;
+                    } else if (dist <= 2.2) {
+                        t3.rivalIdleTimer = 0;
+                        if (rLeftLeg) rLeftLeg.rotation.x = -0.18;
+                        if (rRightLeg) rRightLeg.rotation.x = 0.18;
+                        t3.rivalAttackCooldown--;
+                        if (t3.rivalAttackCooldown < 16) {
+                            if (rRightArm) rRightArm.rotation.x = -1.6;
+                            if (rLeftArm) rLeftArm.rotation.x = 0.35;
+                        } else {
+                            if (rRightArm) rRightArm.rotation.x = -0.5;
+                            if (rLeftArm) rLeftArm.rotation.x = -0.6;
+                        }
+                        if (t3.rivalAttackCooldown <= 0) {
+                            t3.rivalAttackCooldown = 78;
+                            t3.playerHp = Math.max(0, t3.playerHp - 7);
+                            this.spawnHitImpact(t3.player.position.clone().add(new THREE.Vector3(0, 1.35, 0)), 0xef4444);
+                            this.updateTournamentHudBars();
+                            if (Math.random() < 0.45) {
+                                t3.rivalLaughTimer = 42;
+                                t3.cameraZoomRivalTimer = 50;
+                                this.showBattleCallout('😈 Rival: "¡JAJA! ¡Toma eso! ¿Eso es todo?"');
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Proyectiles de Ki Blast
+            for (let i = t3.kiBalls.length - 1; i >= 0; i--) {
+                const b = t3.kiBalls[i];
+                b.mesh.position.addScaledVector(b.dir, 0.58);
+                b.life--;
+                if (t3.rival && t3.rivalHp > 0 && b.mesh.position.distanceTo(t3.rival.position.clone().add(new THREE.Vector3(0, 1.3, 0))) < 1.15) {
+                    this.damageTournamentRival(8, b.dir);
+                    b.life = 0;
+                }
+                if (b.life <= 0) {
+                    t3.scene.remove(b.mesh);
+                    t3.kiBalls.splice(i, 1);
+                }
+            }
+
+            if (t3.player.userData.auraMesh) {
+                t3.player.userData.auraMesh.rotation.y -= 0.05;
             }
 
             if (t3.beam) {
@@ -3329,24 +4624,129 @@ const app = {
                 }
             }
 
-            const outOfRing = Math.abs(t3.player.position.x) > 10.6 || Math.abs(t3.player.position.z) > 10.6;
+            const outOfPlaza = Math.hypot(t3.player.position.x, t3.player.position.z) > 13.8;
             const warnEl = document.getElementById('ringoutWarning');
-            if (warnEl) warnEl.style.display = outOfRing ? 'block' : 'none';
+            if (warnEl) {
+                warnEl.textContent = '⚠️ ¡TE ALEJAS DE LA PLAZA DE JUICIOS!';
+                warnEl.style.display = outOfPlaza ? 'block' : 'none';
+            }
 
             t3.crowdMeshes.forEach((m, idx) => {
-                m.position.y = 2.7 + Math.abs(Math.sin(Date.now() * 0.005 + idx)) * 0.22;
+                m.position.y = (m.userData.baseY || 0) + Math.abs(Math.sin(Date.now() * 0.005 + idx)) * 0.14;
             });
 
-            const camDist = 15.5;
-            const targetCamX = t3.player.position.x + Math.sin(camYaw) * camDist;
-            const targetCamZ = t3.player.position.z + Math.cos(camYaw) * camDist;
-            t3.camera.position.x += (targetCamX - t3.camera.position.x) * 0.09;
-            t3.camera.position.z += (targetCamZ - t3.camera.position.z) * 0.09;
-            t3.camera.lookAt(t3.player.position.x, 1.4, t3.player.position.z - 1.5);
+            // Cámara dinámica: Zoom dramático al rival cuando se ríe/provoca, o seguimiento normal de combate
+            if (t3.cameraZoomRivalTimer > 0 && t3.rival) {
+                t3.cameraZoomRivalTimer--;
+                const rDirX = Math.sin(t3.rival.rotation.y);
+                const rDirZ = Math.cos(t3.rival.rotation.y);
+                const zoomPosX = t3.rival.position.x + rDirX * 3.8 + 0.8;
+                const zoomPosZ = t3.rival.position.z + rDirZ * 3.8;
+                t3.camera.position.x += (zoomPosX - t3.camera.position.x) * 0.14;
+                t3.camera.position.y += (2.45 - t3.camera.position.y) * 0.14;
+                t3.camera.position.z += (zoomPosZ - t3.camera.position.z) * 0.14;
+                t3.camera.lookAt(t3.rival.position.x, 1.85, t3.rival.position.z);
+            } else {
+                const camDist = 14.5;
+                const targetCamX = t3.player.position.x + Math.sin(camYaw) * camDist;
+                const targetCamZ = t3.player.position.z + Math.cos(camYaw) * camDist;
+                t3.camera.position.x += (targetCamX - t3.camera.position.x) * 0.1;
+                t3.camera.position.y += (9.8 - t3.camera.position.y) * 0.1;
+                t3.camera.position.z += (targetCamZ - t3.camera.position.z) * 0.1;
+                t3.camera.lookAt(t3.player.position.x, 1.4, t3.player.position.z - 1.5);
+            }
 
             renderer.render(scene, camera);
         };
         animate();
+    },
+
+    bindTournamentKeyboard() {
+        if (this._kbBound) return;
+        this._kbBound = true;
+
+        const isTyping = (e) => {
+            const tag = e.target && e.target.tagName;
+            return tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
+        };
+
+        window.addEventListener('keydown', (e) => {
+            if (!document.getElementById('view-tournament').classList.contains('active')) return;
+            if (isTyping(e)) return;
+
+            const k = e.key.toLowerCase();
+            if (e.key === 'ArrowUp' || k === 'w') { e.preventDefault(); this.setMove('up', true); }
+            else if (e.key === 'ArrowDown' || k === 's') { e.preventDefault(); this.setMove('down', true); }
+            else if (e.key === 'ArrowLeft' || k === 'a') { e.preventDefault(); this.setMove('left', true); }
+            else if (e.key === 'ArrowRight' || k === 'd') { e.preventDefault(); this.setMove('right', true); }
+            else if (e.code === 'Space') { e.preventDefault(); this.triggerJump(); }
+            else if (k === 'z' || k === 'j') { e.preventDefault(); this.triggerMeleeAttack(); }
+            else if (k === 'x' || k === 'k') { e.preventDefault(); this.fireKiBlast(); }
+            else if (k === 'c' || k === 'l') { e.preventDefault(); this.fireKamehameha(); }
+            else if (k === 'v' || e.key === 'Shift') { e.preventDefault(); this.triggerKiCharge(); }
+            else if (k === 'b') { e.preventDefault(); this.triggerZVanish(); }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const k = e.key.toLowerCase();
+            if (e.key === 'ArrowUp' || k === 'w') this.setMove('up', false);
+            else if (e.key === 'ArrowDown' || k === 's') this.setMove('down', false);
+            else if (e.key === 'ArrowLeft' || k === 'a') this.setMove('left', false);
+            else if (e.key === 'ArrowRight' || k === 'd') this.setMove('right', false);
+        });
+    },
+
+    updateTournamentHudBars() {
+        if (!this.tournament3D) return;
+        const t3 = this.tournament3D;
+        const pHpEl = document.getElementById('playerHpFill');
+        const pHpTxt = document.getElementById('playerHpText');
+        const pKiEl = document.getElementById('playerKiFill');
+        const rHpEl = document.getElementById('rivalHpFill');
+        const rHpTxt = document.getElementById('rivalHpText');
+        const rKiEl = document.getElementById('rivalKiFill');
+        if (pHpEl) pHpEl.style.width = Math.max(0, t3.playerHp) + '%';
+        if (pHpTxt) pHpTxt.textContent = `${Math.max(0, t3.playerHp)} / 100`;
+        if (pKiEl) pKiEl.style.width = Math.min(100, Math.max(0, t3.playerKi)) + '%';
+        if (rHpEl) rHpEl.style.width = Math.max(0, t3.rivalHp) + '%';
+        if (rHpTxt) rHpTxt.textContent = `${Math.max(0, t3.rivalHp)} / 100`;
+        if (rKiEl) rKiEl.style.width = Math.min(100, Math.max(0, t3.rivalKi || 75)) + '%';
+    },
+
+    spawnHitImpact(pos, colorHex = 0xfacc15) {
+        if (!this.tournament3D || !this.tournament3D.scene) return;
+        const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.2, 0.55, 20),
+            new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.95, side: THREE.DoubleSide })
+        );
+        ring.position.copy(pos);
+        ring.lookAt(this.tournament3D.camera.position);
+        this.tournament3D.scene.add(ring);
+        this.tournament3D.hitEffects.push({ mesh: ring });
+    },
+
+    damageTournamentRival(dmg, pushDir) {
+        if (!this.tournament3D || !this.tournament3D.rival) return;
+        const t3 = this.tournament3D;
+        if (t3.rivalHp <= 0) return;
+
+        t3.rivalHp = Math.max(0, t3.rivalHp - dmg);
+        t3.hitStunTimer = 22;
+        this.spawnHitImpact(t3.rival.position.clone().add(new THREE.Vector3(0, 1.35, 0)), 0xfacc15);
+        if (pushDir) {
+            t3.rival.position.addScaledVector(pushDir, 1.15);
+        }
+        this.updateTournamentHudBars();
+
+        const rivalOut = Math.abs(t3.rival.position.x) > 10.6 || Math.abs(t3.rival.position.z) > 10.6;
+        if (t3.rivalHp <= 0 || rivalOut) {
+            t3.rivalHp = 0;
+            this.updateTournamentHudBars();
+            this.showToast(rivalOut ? '🏆 ¡RING OUT! ¡Has sacado al rival del tatami! (+50 💎)' : '🏆 ¡K.O.! ¡Victoria en el Tenkaichi Budokai! (+50 💎)');
+            this.state.gems += 50;
+            this.saveState();
+            this.updateHeaderUI();
+        }
     },
 
     setMove(dir, active) {
@@ -3355,44 +4755,182 @@ const app = {
 
     triggerJump() {
         if (this.tournament3D && this.tournament3D.player.position.y <= 0.05) {
-            this.tournament3D.velY = 0.34;
+            this.tournament3D.velY = 0.36;
         }
     },
 
+    triggerMeleeAttack() {
+        if (!this.tournament3D || !this.tournament3D.player) return;
+        const t3 = this.tournament3D;
+        t3.comboStep = (t3.comboStep || 0) + 1;
+        t3.attackAnimTimer = 16;
+        const forward = new THREE.Vector3(Math.sin(t3.player.rotation.y), 0, Math.cos(t3.player.rotation.y));
+        t3.player.position.addScaledVector(forward, 0.55);
+        this.spawnHitImpact(t3.player.position.clone().add(new THREE.Vector3(0, 1.35, 0)).addScaledVector(forward, 0.9), 0x38bdf8);
+
+        if (t3.rival && t3.rivalHp > 0 && t3.player.position.distanceTo(t3.rival.position) < 2.9) {
+            const isFinisher = t3.comboStep % 3 === 0;
+            this.damageTournamentRival(isFinisher ? 20 : 12, forward.clone().multiplyScalar(isFinisher ? 1.8 : 0.9));
+            this.showBattleCallout(isFinisher ? '💥 ¡PATADA METEORO! -20 HP' : '👊 ¡Combo Z! -12 HP');
+        }
+    },
+
+    triggerTaunt() {
+        const phrases = [
+            '🗣️ "¡Prepárate, voy a usar todo mi poder!"',
+            '🗣️ "¿Tienes miedo? ¡Muéstrame tu Ki!"',
+            '🗣️ "¡Esta plaza será testigo de tu derrota!"',
+            '🗣️ "¡Vamos, no te quedes ahí parado!"'
+        ];
+        const msg = phrases[Math.floor(Math.random() * phrases.length)];
+        this.showBattleCallout(msg);
+        if (this.tournament3D) {
+            this.tournament3D.playerKi = Math.min(100, (this.tournament3D.playerKi || 0) + 10);
+            this.tournament3D.rivalLaughTimer = 50;
+            this.tournament3D.cameraZoomRivalTimer = 60;
+            this.updateTournamentHudBars();
+        }
+    },
+
+    showBattleCallout(text) {
+        const el = document.getElementById('battleCalloutBadge');
+        if (!el) return;
+        el.textContent = text;
+        el.style.display = 'block';
+        clearTimeout(this._calloutTimer);
+        this._calloutTimer = setTimeout(() => {
+            el.style.display = 'none';
+        }, 2100);
+    },
+
+    fireKiBlast() {
+        if (!this.tournament3D || !this.tournament3D.player) return;
+        const t3 = this.tournament3D;
+        if (t3.playerKi < 10) {
+            this.showToast('⚡ Ki insuficiente (pulsa V o R1 para cargar Ki)');
+            return;
+        }
+        t3.playerKi = Math.max(0, t3.playerKi - 10);
+        t3.comboStep = (t3.comboStep || 0) + 1;
+        t3.attackAnimTimer = 12;
+        this.updateTournamentHudBars();
+
+        const dir = new THREE.Vector3(Math.sin(t3.player.rotation.y), 0, Math.cos(t3.player.rotation.y)).normalize();
+        const ball = new THREE.Mesh(
+            new THREE.SphereGeometry(0.28, 12, 12),
+            new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+        );
+        ball.position.copy(t3.player.position).add(new THREE.Vector3(0, 1.35, 0)).addScaledVector(dir, 0.85);
+        t3.scene.add(ball);
+        t3.kiBalls.push({ mesh: ball, dir, life: 45 });
+    },
+
+    triggerZVanish() {
+        if (!this.tournament3D || !this.tournament3D.player) return;
+        const t3 = this.tournament3D;
+        if (t3.playerKi < 15) {
+            this.showToast('⚡ Necesitas 15 de Ki para Esquive Z');
+            return;
+        }
+        t3.playerKi = Math.max(0, t3.playerKi - 15);
+        this.updateTournamentHudBars();
+
+        // Silueta fantasma de teletransportación Z
+        const ghostMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.42, 0.35, 2.3, 14),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 })
+        );
+        ghostMesh.position.copy(t3.player.position).add(new THREE.Vector3(0, 1.15, 0));
+        t3.scene.add(ghostMesh);
+        t3.afterImages.push({ mesh: ghostMesh, life: 18 });
+
+        const dir = new THREE.Vector3(Math.sin(t3.player.rotation.y), 0, Math.cos(t3.player.rotation.y));
+        t3.player.position.addScaledVector(dir, 3.0);
+        this.showBattleCallout('💨 ¡Teletransportación Z!');
+    },
+
     triggerKiCharge() {
-        this.showToast('⚡ ¡HAAAA! Aumentando Ki al máximo...');
         if (this.tournament3D && this.tournament3D.player) {
-            this.tournament3D.player.scale.set(1.12, 1.12, 1.12);
+            const t3 = this.tournament3D;
+            t3.playerKi = Math.min(100, (t3.playerKi || 0) + 35);
+            t3.kiChargeTimer = 32;
+            this.updateTournamentHudBars();
+            this.showBattleCallout(`⚡ ¡HAAAA! Ki al ${t3.playerKi}%`);
+            const p = t3.player;
+            p.scale.set(1.08, 1.08, 1.08);
+            let tempAura = null;
+            if (!p.userData.auraMesh) {
+                tempAura = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.75, 1.05, 3.0, 20, 1, true),
+                    new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.42, side: THREE.DoubleSide })
+                );
+                tempAura.position.y = 1.5;
+                p.add(tempAura);
+            }
             setTimeout(() => {
                 if (this.tournament3D && this.tournament3D.player) {
                     this.tournament3D.player.scale.set(1, 1, 1);
+                    if (tempAura) this.tournament3D.player.remove(tempAura);
                 }
-            }, 900);
+            }, 950);
         }
     },
 
     fireKamehameha() {
-        this.showToast('🔵 ¡KA-ME-HA-ME-HAAAA!');
         if (!this.tournament3D || !this.tournament3D.scene) return;
         const t3 = this.tournament3D;
+        if (t3.playerKi < 30) {
+            this.showToast('⚡ Necesitas 30 de Ki para el Kamehameha (pulsa V o R1)');
+            return;
+        }
+        t3.playerKi = Math.max(0, t3.playerKi - 30);
+        t3.kamePoseTimer = 28;
+        this.updateTournamentHudBars();
+        this.showBattleCallout('🔵 ¡KA-ME-HA-ME-HAAAA!');
         if (t3.beam) t3.scene.remove(t3.beam);
 
-        const beamGeo = new THREE.CylinderGeometry(0.45, 0.45, 16, 16);
-        beamGeo.rotateX(Math.PI / 2);
-        const beamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 });
-        const beam = new THREE.Mesh(beamGeo, beamMat);
+        const beamGroup = new THREE.Group();
+        const outerGeo = new THREE.CylinderGeometry(0.58, 0.58, 17, 18);
+        outerGeo.rotateX(Math.PI / 2);
+        const outerBeam = new THREE.Mesh(outerGeo, new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.72 }));
 
-        const dir = new THREE.Vector3(Math.sin(t3.player.rotation.y), 0, Math.cos(t3.player.rotation.y));
-        beam.position.copy(t3.player.position).add(new THREE.Vector3(0, 1.35, 0)).addScaledVector(dir, 8);
-        beam.rotation.y = t3.player.rotation.y;
-        t3.scene.add(beam);
-        t3.beam = beam;
+        const coreGeo = new THREE.CylinderGeometry(0.28, 0.28, 17.2, 16);
+        coreGeo.rotateX(Math.PI / 2);
+        const coreBeam = new THREE.Mesh(coreGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95 }));
+
+        beamGroup.add(outerBeam, coreBeam);
+
+        const dir = new THREE.Vector3(Math.sin(t3.player.rotation.y), 0, Math.cos(t3.player.rotation.y)).normalize();
+        beamGroup.position.copy(t3.player.position).add(new THREE.Vector3(0, 1.35, 0)).addScaledVector(dir, 8.5);
+        beamGroup.rotation.y = t3.player.rotation.y;
+        t3.scene.add(beamGroup);
+        t3.beam = beamGroup;
+
+        if (t3.rival && t3.rivalHp > 0) {
+            const toRival = t3.rival.position.clone().sub(t3.player.position);
+            const forwardDist = toRival.dot(dir);
+            const perpDist = toRival.clone().sub(dir.clone().multiplyScalar(forwardDist)).length();
+            if (forwardDist > 0 && forwardDist < 17 && perpDist < 1.8) {
+                this.damageTournamentRival(35, dir.clone().multiplyScalar(2.2));
+            }
+        }
     },
 
     resetTournamentPos() {
         if (this.tournament3D && this.tournament3D.player) {
-            this.tournament3D.player.position.set(0, 0, 3.5);
-            this.showToast('🏟️ De vuelta al centro del Tatami');
+            const t3 = this.tournament3D;
+            t3.player.position.set(0, 0, 4.2);
+            t3.player.rotation.y = Math.PI;
+            if (t3.rival) {
+                t3.rival.position.set(0, 0, -4.5);
+                t3.rival.rotation.y = 0;
+            }
+            t3.playerHp = 100;
+            t3.playerKi = 60;
+            t3.rivalHp = 100;
+            t3.rivalKi = 75;
+            this.updateTournamentHudBars();
+            this.showToast('🏟️ ¡Combate reiniciado en el centro del Tatami!');
         }
     },
 
@@ -3403,64 +4941,30 @@ const app = {
         }
     },
 
-    createIsolatedAdsterraIframe(width = 320, height = 50) {
-        const iframe = document.createElement('iframe');
-        iframe.width = String(width);
-        iframe.height = String(height);
-        iframe.style.border = 'none';
-        iframe.style.overflow = 'hidden';
-        iframe.style.maxWidth = '100%';
-        iframe.scrolling = 'no';
-        iframe.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
-            <script type="text/javascript">
-                atOptions = {
-                    'key' : '084f51691834517513366671a036c0f8',
-                    'format' : 'iframe',
-                    'height' : ${height},
-                    'width' : ${width},
-                    'params' : {}
-                };
-            <\/script>
-            <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
-        </body></html>`;
-        return iframe;
-    },
-
     loadAdsterraSlots() {
-        const topHost = document.getElementById('adsterra-banner-host');
-        if (topHost && !topHost.dataset.loaded) {
-            topHost.dataset.loaded = '1';
-            topHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
-            if (window.innerWidth >= 720) {
-                topHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
-            }
-        }
-
-        const bottomHost = document.getElementById('adsterra-bottom-host');
-        if (bottomHost && !bottomHost.dataset.loaded) {
-            bottomHost.dataset.loaded = '1';
-            bottomHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
-            if (window.innerWidth >= 720) {
-                bottomHost.appendChild(this.createIsolatedAdsterraIframe(320, 50));
-            }
-        }
-
-        const leftRail = document.getElementById('adsterra-left-rail');
-        if (leftRail && !leftRail.dataset.loaded && window.innerWidth >= 1060) {
-            leftRail.dataset.loaded = '1';
-            leftRail.appendChild(this.createIsolatedAdsterraIframe(160, 250));
-        }
-
-        const rightRail = document.getElementById('adsterra-right-rail');
-        if (rightRail && !rightRail.dataset.loaded && window.innerWidth >= 1060) {
-            rightRail.dataset.loaded = '1';
-            rightRail.appendChild(this.createIsolatedAdsterraIframe(160, 250));
-        }
+        // Adsterra se carga directamente en #adsterra-banner-host para validar el dominio real
     },
 
     checkAdBannerFallback() {
-        const fb = document.getElementById('adsterraFallbackLink');
-        if (fb) fb.style.display = 'inline-block';
+        const slots = [
+            { hostId: 'adsterra-banner-host', fallbackId: 'adsterraFallbackLink', minH: 45 },
+            { hostId: 'adsterra-bottom-host', fallbackId: 'adsterraBottomFallback', minH: 200 },
+            { hostId: 'adsterra-left-host', fallbackId: 'adsterraLeftFallback', minH: 500 },
+            { hostId: 'adsterra-right-host', fallbackId: 'adsterraRightFallback', minH: 500 }
+        ];
+        setTimeout(() => {
+            slots.forEach(({ hostId, fallbackId, minH }) => {
+                const host = document.getElementById(hostId);
+                const fb = document.getElementById(fallbackId);
+                if (!host || !fb) return;
+                const realIframe = host.querySelector('iframe');
+                if (realIframe && realIframe.offsetHeight >= minH) {
+                    fb.style.display = 'none';
+                } else {
+                    fb.style.display = 'flex';
+                }
+            });
+        }, 2800);
     }
 };
 
