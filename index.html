@@ -7,6 +7,7 @@
 
     <!-- Monetag MultiTag & Verification -->
     <meta name="monetag" content="585f0e76f2a6c758a6d6fb387481bc80">
+    <script>(function(s){s.dataset.zone='12543387',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
     <!-- Three.js para Avatar 3D y Torneo Dragon Ball -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -170,7 +171,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 54px;
+            min-height: 58px;
             background: rgba(255, 255, 255, 0.02);
             border: 1px dashed rgba(255, 255, 255, 0.08);
             border-radius: 12px;
@@ -1322,10 +1323,9 @@
     </div>
 
 <script>
-const SPOTIFY_CLIENT_ID = '34997a5489404b8e806435e733b11b31';
+const SPOTIFY_CLIENT_ID = '1f350bd0570840488f7b4a8fc166a6dc';
 const MONETAG_DIRECT_LINK = 'https://otieu.com/4/9158102';
 
-// Los 13 Modos de Juego completos
 const GAME_MODES = [
     { id: 'classic', name: 'Adivina la Canción', icon: '🎵', tag: 'Clásico', cat: 'popular', desc: 'Escucha el fragmento y acierta el título exacto.' },
     { id: 'artist', name: 'Adivina el Artista', icon: '🎤', tag: 'Artista', cat: 'popular', desc: 'Identifica quién canta el tema antes del tiempo límite.' },
@@ -1504,7 +1504,6 @@ const app = {
         this._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
     },
 
-    /* ==================== DETECCIÓN iOS / ANDROID ==================== */
     detectDevicePlatform() {
         const ua = navigator.userAgent || '';
         const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1534,7 +1533,6 @@ const app = {
         pill.style.borderColor = isIOS ? 'rgba(0,245,212,0.45)' : 'rgba(30,215,96,0.45)';
     },
 
-    /* ==================== MOTOR DE AUDIO COMPATIBLE iOS Y ANDROID ==================== */
     initAudioEngine() {
         const audio = document.createElement('audio');
         audio.setAttribute('playsinline', '');
@@ -1591,7 +1589,6 @@ const app = {
         }
     },
 
-    /* ==================== NAVEGACIÓN & MODALES ==================== */
     switchView(viewId) {
         document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
         const target = document.getElementById('view-' + viewId);
@@ -1643,7 +1640,6 @@ const app = {
         document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
     },
 
-    /* ==================== DIFICULTAD & LOS 13 MODOS ==================== */
     setDifficulty(diff, silent = false) {
         this.state.difficulty = diff;
         this.saveState();
@@ -1705,7 +1701,6 @@ const app = {
         }
     },
 
-    /* ==================== BÚSQUEDA HÍBRIDA (iOS + ANDROID) Y ANTI-REPETICIÓN ==================== */
     normalizeText(str) {
         return (str || '')
             .toLowerCase()
@@ -1829,7 +1824,6 @@ const app = {
         this.startQuizSession(tracks.slice(0, rounds), tracks);
     },
 
-    /* ==================== LÓGICA DE PARTIDA Y OPCIONES ÚNICAS ==================== */
     startQuizSession(sessionTracks, fullPool) {
         this.quiz.tracks = sessionTracks;
         this.quiz.fullPool = fullPool;
@@ -2249,7 +2243,6 @@ const app = {
         }
     },
 
-    /* ==================== RANKING Y UI ==================== */
     getCurrentRank() {
         let current = RANKS_LADDER[0];
         for (const r of RANKS_LADDER) {
@@ -2316,7 +2309,6 @@ const app = {
         `).join('');
     },
 
-    /* ==================== MODELO 3D AVATAR ESTILO WII + DRAGON BALL ==================== */
     createAnimeFaceTexture() {
         const c = document.createElement('canvas');
         c.width = 256;
@@ -2681,7 +2673,6 @@ const app = {
         animate();
     },
 
-    /* ==================== ESCENARIO TORNEO DRAGON BALL BUDOKAI TENKAICHI 3 ==================== */
     createTatamiTexture() {
         const canvas = document.createElement('canvas');
         canvas.width = 1024;
@@ -3006,12 +2997,6 @@ const app = {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
-        try {
-            const s = document.createElement('script');
-            s.dataset.zone = '12543387';
-            s.src = 'https://nap5k.com/tag.min.js';
-            document.body.appendChild(s);
-        } catch (e) {}
     },
 
     mountAdsterraBanners() {
@@ -3025,16 +3010,29 @@ const app = {
             ifr.frameBorder = '0';
             ifr.scrolling = 'no';
             ifr.style.border = 'none';
+            ifr.style.width = '320px';
+            ifr.style.height = '50px';
             ifr.style.maxWidth = '100%';
             ifr.style.overflow = 'hidden';
-            ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
-            ifr.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;background:transparent;">
-                <script type="text/javascript">
-                    atOptions = { 'key' : '084f51691834517513366671a036c0f8', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
-                <\/script>
-                <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
-            </body></html>`;
             slot.appendChild(ifr);
+
+            const doc = ifr.contentWindow && ifr.contentWindow.document;
+            if (doc) {
+                doc.open();
+                doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '084f51691834517513366671a036c0f8',
+                            'format' : 'iframe',
+                            'height' : 50,
+                            'width' : 320,
+                            'params' : {}
+                        };
+                    <\/script>
+                    <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
+                </body></html>`);
+                doc.close();
+            }
         });
     }
 };
