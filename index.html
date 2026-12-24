@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Play Quiz by ElNeker — Quiz Musical, Avatar 3D & Torneo Dragon Ball</title>
 
-    <!-- Monetag MultiTag & Verification (Directo en HEAD para máxima compatibilidad) -->
+    <!-- Monetag MultiTag & Verification -->
     <meta name="monetag" content="585f0e76f2a6c758a6d6fb387481bc80">
     <script src="https://nap5k.com/tag.min.js" data-zone="12543387" async data-cfasync="false"></script>
 
@@ -1070,12 +1070,12 @@
         <!-- ==================== VISTA 1: INICIO ==================== -->
         <section id="view-home" class="view-section active">
 
-            <!-- Banner Superior Adsterra DIRECTO INLINE (Sin overflow:hidden para que Adsterra inyecte el iframe) -->
+            <!-- Banner Superior Adsterra -->
             <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:66px;">
                 <span class="ad-label">Publicidad</span>
                 <div id="adsterra-banner-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;">
                     <script type="text/javascript">
-                        atOptions = {
+                        window.atOptions = {
                             'key' : '084f51691834517513366671a036c0f8',
                             'format' : 'iframe',
                             'height' : 50,
@@ -1152,7 +1152,7 @@
 
             <!-- 3 Portales Grandes estilo Fortnite -->
             <div class="portals-grid">
-                <div class="portal-card portal-quiz" onclick="document.getElementById('quickSearchInput').focus()">
+                <div class="portal-card portal-quiz" onclick="app.startQuickSearch()">
                     <span class="portal-emoji">🎵</span>
                     <span class="portal-title">QUIZ MUSICAL</span>
                     <span class="portal-sub">13 Modos + Spotify</span>
@@ -1798,7 +1798,10 @@ const app = {
         const url = `https://itunes.apple.com/search?term=${encoded}&media=music&entity=song&country=${country}&limit=${limit}`;
 
         try {
-            const res = await fetch(url);
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3500);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timeoutId);
             if (res.ok) {
                 const data = await res.json();
                 if (data && Array.isArray(data.results) && data.results.length > 0) {
@@ -1808,13 +1811,13 @@ const app = {
         } catch (e) {}
 
         return new Promise((resolve) => {
-            const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+            const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
             const script = document.createElement('script');
             const timer = setTimeout(() => {
                 delete window[cbName];
                 script.remove();
                 resolve([]);
-            }, 5500);
+            }, 3500);
 
             window[cbName] = (data) => {
                 clearTimeout(timer);
@@ -1882,7 +1885,6 @@ const app = {
         const artistOnly = cleaned.filter(t => t.exactArtist);
         const basePool = artistOnly.length >= 6 ? artistOnly : cleaned;
 
-        // NUNCA repetir canciones ya jugadas mientras queden nuevas
         const unplayed = basePool.filter(t => !playedSet.has(t.sig));
         const alreadyPlayed = basePool.filter(t => playedSet.has(t.sig));
 
@@ -1894,10 +1896,11 @@ const app = {
 
     async startQuickSearch() {
         this.unlockAudioOnGesture();
-        const query = document.getElementById('quickSearchInput').value.trim();
+        let query = document.getElementById('quickSearchInput').value.trim();
         if (!query) {
-            this.showToast('✍️ Escribe un artista, canción o género primero');
-            return;
+            const autoPresets = ['Milo J', 'Quevedo', 'Bad Bunny', 'Feid', 'Karol G', 'Pop Español'];
+            query = autoPresets[Math.floor(Math.random() * autoPresets.length)];
+            document.getElementById('quickSearchInput').value = query;
         }
         await this.launchQuizFromQuery(query);
     },
@@ -1910,7 +1913,11 @@ const app = {
 
     async launchQuizFromQuery(query) {
         this.showToast(`🔍 Buscando "${query}"...`);
-        const raw = await this.fetchItunesHybrid(query, 60, 'ES');
+        let raw = await this.fetchItunesHybrid(query, 60, 'ES');
+        if (raw.length < 6) {
+            const rawUS = await this.fetchItunesHybrid(query, 60, 'US');
+            raw = raw.concat(rawUS);
+        }
         const tracks = this.buildCuratedTracks(raw, query);
 
         if (tracks.length < 4) {
@@ -2390,9 +2397,8 @@ const app = {
             return true;
         });
 
-        // Mostrar al usuario TODAS las canciones detectadas en su playlist
         document.getElementById('inspectorPlaylistTitle').textContent = `🎧 ${labelName} (${uniqueTracks.length} canciones)`;
-        document.getElementById('inspectorPlaylistSubtitle').textContent = `Se han encontrado ${uniqueTracks.length} canciones en tu playlist. Pulsa Jugar para empezar sin repetir las ya jugadas.`;
+        document.getElementById('inspectorPlaylistSubtitle').textContent = `Se han encontrado ${uniqueTracks.length} canciones en tu playlist. Pulsa Jugar Ahora para empezar sin repetir las ya jugadas.`;
         document.getElementById('inspectorTracksList').innerHTML = uniqueTracks.map((t, idx) => {
             const artist = (t.artists && t.artists.map(a => a.name).join(', ')) || 'Artista';
             return `<div style="font-size:12px;padding:6px 10px;background:rgba(255,255,255,0.04);border-radius:8px;display:flex;justify-content:space-between;gap:8px;">
@@ -2411,7 +2417,7 @@ const app = {
     },
 
     async buildAndStartSpotifyTracks(uniquePlaylistTracks, labelName) {
-        this.showToast(`🎵 Preparando audios exactos de "${labelName}"...`);
+        this.showToast(`🎵 Preparando audios de "${labelName}"...`);
         const playedSet = new Set(this.state.playedSignatures || []);
 
         const unplayedFirst = [
@@ -2426,27 +2432,26 @@ const app = {
         ];
 
         const enriched = [];
-        const targetRounds = this.state.selectedMode === 'marathon' ? 15 : 10;
+        const targetRounds = this.state.selectedMode === 'marathon' ? 15 : 8;
 
         const isSameTrack = (spTitle, spArtist, itTitle, itArtist) => {
             const nSpT = this.normalizeText(spTitle);
             const nItT = this.normalizeText(itTitle);
             const nSpA = this.normalizeText(spArtist);
             const nItA = this.normalizeText(itArtist);
-            const titleOk = nSpT === nItT || (nSpT.length >= 4 && nItT.includes(nSpT)) || (nItT.length >= 4 && nSpT.includes(nItT));
+            const titleOk = nSpT === nItT || (nSpT.length >= 3 && nItT.includes(nSpT)) || (nItT.length >= 3 && nSpT.includes(nItT));
             const artistFirstWord = nSpA.split(' ')[0];
             const artistOk = nSpA === nItA || nItA.includes(nSpA) || nSpA.includes(nItA) || (artistFirstWord.length >= 3 && nItA.includes(artistFirstWord));
             return titleOk && artistOk;
         };
 
-        for (const t of unplayedFirst) {
-            if (enriched.length >= targetRounds) break;
+        const resolveSingleTrack = async (t) => {
             const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
             const spArtwork = (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || '';
             const sig = this.getTrackSignature(t.name, artist);
 
             if (t.preview_url) {
-                enriched.push({
+                return {
                     id: String(t.id),
                     sig,
                     title: t.name,
@@ -2455,33 +2460,45 @@ const app = {
                     year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : '2024',
                     artwork: spArtwork,
                     preview: t.preview_url
-                });
-                continue;
+                };
             }
 
-            const q = `${t.name} ${artist}`;
-            let raw = await this.fetchItunesHybrid(q, 8, 'ES');
-            let match = raw.find(r => r && r.previewUrl && isSameTrack(t.name, artist, r.trackName, r.artistName));
+            const cleanName = t.name.replace(/\(.*?\)|\[.*?\]/g, '').trim();
+            const q = `${cleanName} ${artist}`;
+            let raw = await this.fetchItunesHybrid(q, 6, 'US');
+            let match = raw.find(r => r && r.previewUrl && isSameTrack(cleanName, artist, r.trackName, r.artistName));
             if (!match) {
-                raw = await this.fetchItunesHybrid(q, 8, 'US');
-                match = raw.find(r => r && r.previewUrl && isSameTrack(t.name, artist, r.trackName, r.artistName));
+                raw = await this.fetchItunesHybrid(q, 6, 'ES');
+                match = raw.find(r => r && r.previewUrl && isSameTrack(cleanName, artist, r.trackName, r.artistName));
             }
-            if (match) {
-                enriched.push({
-                    id: String(t.id || match.trackId),
-                    sig,
-                    title: t.name,
-                    artist: artist || match.artistName,
-                    album: (t.album && t.album.name) || match.collectionName || labelName,
-                    year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : (match.releaseDate ? match.releaseDate.slice(0, 4) : '2024'),
-                    artwork: spArtwork || (match.artworkUrl100 ? match.artworkUrl100.replace('100x100', '400x400') : ''),
-                    preview: match.previewUrl
-                });
+            if (!match) return null;
+
+            return {
+                id: String(t.id || match.trackId),
+                sig,
+                title: t.name,
+                artist: artist || match.artistName,
+                album: (t.album && t.album.name) || match.collectionName || labelName,
+                year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : (match.releaseDate ? match.releaseDate.slice(0, 4) : '2024'),
+                artwork: spArtwork || (match.artworkUrl100 ? match.artworkUrl100.replace('100x100', '400x400') : ''),
+                preview: match.previewUrl
+            };
+        };
+
+        // Procesamiento en lotes paralelos de 5 para que arranque en ~2 segundos
+        const candidates = unplayedFirst.slice(0, 30);
+        for (let i = 0; i < candidates.length && enriched.length < targetRounds; i += 5) {
+            const batch = candidates.slice(i, i + 5);
+            const results = await Promise.all(batch.map(item => resolveSingleTrack(item)));
+            for (const r of results) {
+                if (r && enriched.length < targetRounds) {
+                    enriched.push(r);
+                }
             }
         }
 
         if (enriched.length < 4) {
-            this.showToast('⚠️ Pocas canciones con fragmento de audio disponible en esa playlist.');
+            this.showToast('⚠️ No se encontraron suficientes audios para esa lista.');
             return;
         }
 
