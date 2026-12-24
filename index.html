@@ -7,7 +7,6 @@
 
     <!-- Monetag MultiTag & Verification -->
     <meta name="monetag" content="585f0e76f2a6c758a6d6fb387481bc80">
-    <script>(function(s){s.dataset.zone='12543387',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
     <!-- Three.js para Avatar 3D y Torneo Dragon Ball -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1068,18 +1067,20 @@
         <section id="view-home" class="view-section active">
 
             <!-- Banner Superior Adsterra DIRECTO INLINE (Formato oficial para que cargue sí o sí) -->
-            <div class="ad-slot-wrapper" id="adsterra-top-inline">
+            <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:66px;">
                 <span class="ad-label">Publicidad</span>
-                <script type="text/javascript">
-                    atOptions = {
-                        'key' : '084f51691834517513366671a036c0f8',
-                        'format' : 'iframe',
-                        'height' : 50,
-                        'width' : 320,
-                        'params' : {}
-                    };
-                </script>
-                <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"></script>
+                <div id="adsterra-banner-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <script type="text/javascript">
+                        var atOptions = {
+                            'key' : '084f51691834517513366671a036c0f8',
+                            'format' : 'iframe',
+                            'height' : 50,
+                            'width' : 320,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" src="//www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"></script>
+                </div>
             </div>
 
             <!-- Caja Principal Limpia y Directa -->
@@ -2330,26 +2331,53 @@ const app = {
         const shuffled = [...items].sort(() => Math.random() - 0.5);
         const enriched = [];
 
-        for (const t of shuffled.slice(0, 14)) {
+        const isSameTrack = (spTitle, spArtist, itTitle, itArtist) => {
+            const nSpT = this.normalizeText(spTitle);
+            const nItT = this.normalizeText(itTitle);
+            const nSpA = this.normalizeText(spArtist);
+            const nItA = this.normalizeText(itArtist);
+            const titleOk = nSpT === nItT || (nSpT.length >= 4 && nItT.includes(nSpT)) || (nItT.length >= 4 && nSpT.includes(nItT));
+            const artistFirstWord = nSpA.split(' ')[0];
+            const artistOk = nSpA === nItA || nItA.includes(nSpA) || nSpA.includes(nItA) || (artistFirstWord.length >= 3 && nItA.includes(artistFirstWord));
+            return titleOk && artistOk;
+        };
+
+        for (const t of shuffled.slice(0, 18)) {
+            if (enriched.length >= 8) break;
             const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
-            const q = `${t.name} ${artist}`;
-            const raw = await this.fetchItunesHybrid(q, 3);
-            const match = raw.find(r => r && r.previewUrl);
-            if (match) {
+            const spArtwork = (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || '';
+
+            if (t.preview_url) {
                 enriched.push({
-                    id: String(t.id || match.trackId),
+                    id: String(t.id),
                     title: t.name,
                     artist,
                     album: (t.album && t.album.name) || labelName,
                     year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : '2024',
-                    artwork: (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || match.artworkUrl100,
+                    artwork: spArtwork,
+                    preview: t.preview_url
+                });
+                continue;
+            }
+
+            const q = `${t.name} ${artist}`;
+            const raw = await this.fetchItunesHybrid(q, 6);
+            const match = raw.find(r => r && r.previewUrl && isSameTrack(t.name, artist, r.trackName, r.artistName));
+            if (match) {
+                enriched.push({
+                    id: String(t.id || match.trackId),
+                    title: match.trackName || t.name,
+                    artist: match.artistName || artist,
+                    album: match.collectionName || (t.album && t.album.name) || labelName,
+                    year: match.releaseDate ? match.releaseDate.slice(0, 4) : ((t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : '2024'),
+                    artwork: spArtwork || (match.artworkUrl100 ? match.artworkUrl100.replace('100x100', '400x400') : ''),
                     preview: match.previewUrl
                 });
             }
         }
 
         if (enriched.length < 4) {
-            this.showToast('⚠️ Pocas canciones con preview disponible en esa playlist.');
+            this.showToast('⚠️ Pocas canciones con audio coincidente en esa playlist.');
             return;
         }
 
@@ -3155,6 +3183,15 @@ const app = {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
+        try {
+            if (!document.getElementById('monetag-inpage-tag')) {
+                const s = document.createElement('script');
+                s.id = 'monetag-inpage-tag';
+                s.dataset.zone = '12543387';
+                s.src = 'https://nap5k.com/tag.min.js';
+                (document.body || document.documentElement).appendChild(s);
+            }
+        } catch (e) {}
     },
 
     mountAdsterraBanners() {
@@ -3173,9 +3210,9 @@ const app = {
             try {
                 const doc = ifr.contentWindow.document;
                 doc.open();
-                doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
+                doc.write(`<!DOCTYPE html><html><head><base href="https://play-quiz-spotify.vercel.app/"></head><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;">
                     <script type="text/javascript">
-                        atOptions = {
+                        var atOptions = {
                             'key' : '084f51691834517513366671a036c0f8',
                             'format' : 'iframe',
                             'height' : 50,
