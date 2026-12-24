@@ -175,7 +175,7 @@
             background: rgba(255, 255, 255, 0.02);
             border: 1px dashed rgba(255, 255, 255, 0.12);
             border-radius: 12px;
-            padding: 4px;
+            padding: 6px;
             width: 100%;
         }
 
@@ -183,8 +183,8 @@
             font-size: 9px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: rgba(148, 163, 184, 0.45);
-            margin-bottom: 2px;
+            color: rgba(148, 163, 184, 0.5);
+            margin-bottom: 3px;
         }
 
         .hero-play-card {
@@ -997,9 +997,7 @@
             border-radius: 22px;
             padding: 20px;
             width: 100%;
-            max-width: 420px;
-            max-height: 85vh;
-            overflow-y: auto;
+            max-width: 440px;
         }
 
         .modal-title {
@@ -1013,6 +1011,30 @@
             color: var(--text-muted);
             margin-bottom: 14px;
             line-height: 1.4;
+        }
+
+        .playlist-tracks-preview {
+            max-height: 240px;
+            overflow-y: auto;
+            background: rgba(7, 11, 20, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 14px;
+        }
+
+        .preview-track-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 12px;
+        }
+
+        .preview-track-row:last-child {
+            border-bottom: none;
         }
 
         .toast-banner {
@@ -1070,21 +1092,10 @@
         <!-- ==================== VISTA 1: INICIO ==================== -->
         <section id="view-home" class="view-section active">
 
-            <!-- Banner Superior Adsterra -->
+            <!-- Banner Superior Adsterra + Monetag -->
             <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:66px;position:relative;">
                 <span class="ad-label">Publicidad</span>
-                <div id="adsterra-banner-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;">
-                    <script type="text/javascript">
-                        atOptions = {
-                            'key' : '084f51691834517513366671a036c0f8',
-                            'format' : 'iframe',
-                            'height' : 50,
-                            'width' : 320,
-                            'params' : {}
-                        };
-                    </script>
-                    <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"></script>
-                </div>
+                <div id="adsterra-banner-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;"></div>
                 <a id="adsterraFallbackLink" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="display:none;text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
                     🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
                 </a>
@@ -1138,7 +1149,7 @@
 
                 <!-- Buscador + Jugar -->
                 <div class="search-play-row">
-                    <input id="quickSearchInput" class="search-input" type="text" placeholder="Ej: Milo J, Quevedo, Dragon Ball..." onkeydown="if(event.key==='Enter') app.startQuickSearch()">
+                    <input id="quickSearchInput" class="search-input" type="text" placeholder="Ej: Milo J, Quevedo, Dragon Ball, Bad Bunny..." onkeydown="if(event.key==='Enter') app.startQuickSearch()">
                     <button class="btn-play-primary" onclick="app.startQuickSearch()">▶ JUGAR</button>
                 </div>
 
@@ -1155,7 +1166,7 @@
 
             <!-- 3 Portales Grandes estilo Fortnite -->
             <div class="portals-grid">
-                <div class="portal-card portal-quiz" onclick="document.getElementById('quickSearchInput').focus()">
+                <div class="portal-card portal-quiz" onclick="app.startQuickSearch()">
                     <span class="portal-emoji">🎵</span>
                     <span class="portal-title">QUIZ MUSICAL</span>
                     <span class="portal-sub">13 Modos + Spotify</span>
@@ -1178,21 +1189,22 @@
                     <div class="section-title">🎧 Tus Playlists de Spotify</div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
                         <button class="btn-secondary" onclick="app.playSpotifyLikedTracks()">❤️ Favoritas</button>
-                        <button class="btn-secondary" onclick="app.resetPlayedHistory()" title="Volver a permitir canciones ya jugadas">🔄 Reset</button>
+                        <button class="btn-secondary" onclick="app.resetPlayedHistory()">🔄 Reset</button>
                         <button class="btn-secondary" onclick="app.startSpotifyOAuth()">🔗 Conectar</button>
                     </div>
                 </div>
                 <div id="spotifyPlaylistsContainer">
                     <p style="font-size:13px;color:var(--text-muted);line-height:1.4;">
-                        Vincula tu cuenta oficial de <strong>Spotify</strong> para jugar con todas tus playlists y canciones guardadas sin que se repitan.
+                        Vincula tu cuenta oficial de <strong>Spotify</strong> para jugar con todas tus playlists y canciones guardadas.
                     </p>
                 </div>
             </div>
 
-            <!-- Banner Inferior Patrocinado -->
-            <div class="ad-slot-wrapper" style="min-height:54px;">
+            <!-- Banner Inferior Adsterra + Patrocinado -->
+            <div class="ad-slot-wrapper" style="min-height:64px;">
                 <span class="ad-label">Publicidad • Patrocinador</span>
-                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
+                <div id="adsterra-bottom-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;"></div>
+                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:6px 12px;">
                     🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
                 </a>
             </div>
@@ -1246,6 +1258,13 @@
                 <div class="cat-tabs" id="avatarCatTabs"></div>
                 <div id="avatarItemsGrid" class="items-grid"></div>
             </div>
+
+            <div class="ad-slot-wrapper">
+                <span class="ad-label">Publicidad</span>
+                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
+                    🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
+                </a>
+            </div>
         </section>
 
         <!-- ==================== VISTA 4: TORNEO DRAGON BALL 3D ==================== -->
@@ -1277,12 +1296,19 @@
 
                             <div class="action-btns">
                                 <button class="ki-btn" style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;" onclick="app.fireKamehameha()">🔵 KAMEHAMEHA</button>
-                                <button class="ki-btn" style="background:linear-gradient(135deg,#00f5d4,#22c55e);" onclick="app.triggerJump()">🦘 SALTAR</button>
                                 <button class="ki-btn" onclick="app.triggerKiCharge()">⚡ CARGAR KI</button>
+                                <button class="ki-btn" style="background:linear-gradient(135deg,#00f5d4,#22c55e);" onclick="app.triggerJump()">🦘 SALTAR</button>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <div class="ad-slot-wrapper">
+                <span class="ad-label">Publicidad</span>
+                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
+                    🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
+                </a>
             </div>
         </section>
 
@@ -1309,6 +1335,13 @@
 
                 <div id="leaderboardList"></div>
             </div>
+
+            <div class="ad-slot-wrapper">
+                <span class="ad-label">Publicidad</span>
+                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
+                    🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
+                </a>
+            </div>
         </section>
 
     </main>
@@ -1333,14 +1366,14 @@
         </button>
     </nav>
 
-    <!-- Modal Lista Completa de Playlist Spotify -->
+    <!-- Modal Playlist Completa de Spotify -->
     <div id="playlistInspectorModal" class="modal-backdrop" onclick="if(event.target===this) app.closeModals()">
         <div class="modal-box">
-            <div class="modal-title" id="inspectorPlaylistTitle">🎧 Playlist de Spotify</div>
-            <p class="modal-desc" id="inspectorPlaylistSubtitle">Cargando todas tus canciones...</p>
-            <div id="inspectorTracksList" style="max-height:260px;overflow-y:auto;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;"></div>
+            <div class="modal-title" id="inspectorPlaylistTitle">🎧 Canciones de tu Playlist</div>
+            <p class="modal-desc" id="inspectorPlaylistSub">Cargando todas tus canciones...</p>
+            <div id="inspectorTracksList" class="playlist-tracks-preview"></div>
             <div style="display:flex;gap:8px;">
-                <button id="inspectorStartBtn" class="btn-play-primary" style="flex:1;justify-content:center;padding:12px;">▶ Jugar Ahora</button>
+                <button class="btn-play-primary" style="flex:1;justify-content:center;padding:12px;" onclick="app.launchInspectedPlaylist()">▶ Jugar Ahora</button>
                 <button class="btn-secondary" onclick="app.closeModals()">Cerrar</button>
             </div>
         </div>
@@ -1377,7 +1410,6 @@
 const SPOTIFY_CLIENT_ID = '1f350bd0570840488f7b4a8fc166a6dc';
 const MONETAG_DIRECT_LINK = 'https://otieu.com/4/9158102';
 
-// Puente preparado para conectar Firebase Firestore en la nube
 window.cloudBridge = {
     enabled: false,
     syncProfile(profileData) {
@@ -1484,7 +1516,7 @@ const app = {
         selectedMode: 'classic',
         difficulty: 'normal',
         platformMode: 'auto',
-        playedSignatures: [],
+        playedTrackIds: [],
         ownedItems: ['skin_default', 'hair_vegeta', 'outfit_goku'],
         equipped: {
             hair: 'hair_vegeta',
@@ -1523,6 +1555,8 @@ const app = {
         answered: false
     },
 
+    inspectedSpotifyItems: [],
+    inspectedSpotifyLabel: '',
     sharedAudioEl: null,
     audioCtxUnlocked: false,
     avatar3D: null,
@@ -1541,12 +1575,13 @@ const app = {
         this.initAvatarShopTabs();
         this.handleSpotifyCallback();
         this.registerMonetagServiceWorker();
+        this.loadAdsterraSlots();
         this.checkAdBannerFallback();
     },
 
     loadState() {
         try {
-            const saved = localStorage.getItem('playquiz_elneker_v6');
+            const saved = localStorage.getItem('playquiz_elneker_v5');
             if (saved) {
                 const parsed = JSON.parse(saved);
                 this.state = { ...this.state, ...parsed };
@@ -1556,7 +1591,7 @@ const app = {
 
     saveState() {
         try {
-            localStorage.setItem('playquiz_elneker_v6', JSON.stringify(this.state));
+            localStorage.setItem('playquiz_elneker_v5', JSON.stringify(this.state));
             window.cloudBridge.syncProfile(this.state);
         } catch (e) {}
     },
@@ -1568,23 +1603,6 @@ const app = {
         el.classList.add('show');
         clearTimeout(this._toastTimer);
         this._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
-    },
-
-    getTrackSignature(title, artist) {
-        return this.normalizeText(title) + '__' + this.normalizeText(artist);
-    },
-
-    resetPlayedHistory() {
-        this.state.playedSignatures = [];
-        this.saveState();
-        this.showToast('🔄 Historial de canciones limpiado: volverán a salir todas');
-    },
-
-    grantSponsorBonus() {
-        this.state.gems += 250;
-        this.saveState();
-        this.updateHeaderUI();
-        this.showToast('🎁 +250 Gemas añadidas por apoyar el proyecto');
     },
 
     detectDevicePlatform() {
@@ -1721,6 +1739,13 @@ const app = {
         this.showToast('💎 ¡Has recibido +1.000 Gemas!');
     },
 
+    grantSponsorBonus() {
+        this.state.gems += 250;
+        this.saveState();
+        this.updateHeaderUI();
+        this.showToast('🎁 +250 Gemas por visitar al Patrocinador');
+    },
+
     closeModals() {
         document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
     },
@@ -1797,15 +1822,22 @@ const app = {
             .trim();
     },
 
-    async fetchItunesHybrid(term, limit = 40, country = 'ES') {
+    getTrackFingerprint(title, artist) {
+        return `${this.normalizeText(title)}__${this.normalizeText(artist)}`;
+    },
+
+    resetPlayedHistory() {
+        this.state.playedTrackIds = [];
+        this.saveState();
+        this.showToast('🔄 Historial reiniciado: todas las canciones vuelven a estar disponibles');
+    },
+
+    async fetchItunesSingle(term, limit = 45, country = 'ES') {
         const encoded = encodeURIComponent(term);
         const url = `https://itunes.apple.com/search?term=${encoded}&media=music&entity=song&country=${country}&limit=${limit}`;
 
         try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 3500);
-            const res = await fetch(url, { signal: controller.signal });
-            clearTimeout(timeoutId);
+            const res = await fetch(url);
             if (res.ok) {
                 const data = await res.json();
                 if (data && Array.isArray(data.results) && data.results.length > 0) {
@@ -1821,7 +1853,7 @@ const app = {
                 delete window[cbName];
                 script.remove();
                 resolve([]);
-            }, 3500);
+            }, 5000);
 
             window[cbName] = (data) => {
                 clearTimeout(timer);
@@ -1841,12 +1873,20 @@ const app = {
         });
     },
 
+    async fetchItunesHybrid(term, limit = 45) {
+        const esResults = await this.fetchItunesSingle(term, limit, 'ES');
+        if (esResults.length >= 6) return esResults;
+        const usResults = await this.fetchItunesSingle(term, limit, 'US');
+        return [...esResults, ...usResults];
+    },
+
     buildCuratedTracks(rawResults, query) {
         const normQ = this.normalizeText(query);
-        const queryTokens = normQ.split(' ').filter(w => w.length >= 2);
-        const bannedWords = ['karaoke', 'tribute', 'instrumental', 'ringtone', '8 bit', 'lullaby', 'cover by', 'sped up', 'slowed', 'nightcore', 'type beat'];
-        const seenKeys = new Set();
-        const playedSet = new Set(this.state.playedSignatures || []);
+        const bannedWords = ['karaoke', 'tribute', 'instrumental', 'ringtone', '8 bit', 'lullaby', 'cover by', 'sped up', 'slowed'];
+        const seenFingerprints = new Set();
+        const playedSet = new Set(this.state.playedTrackIds);
+
+        const isArtistSearch = normQ.length >= 3 && !normQ.includes('hits') && !normQ.includes('pop') && !normQ.includes('reggaeton') && !normQ.includes('anime');
 
         const cleaned = rawResults
             .filter(r => r && r.previewUrl && r.trackName && r.artistName)
@@ -1854,55 +1894,52 @@ const app = {
                 const full = this.normalizeText(r.trackName + ' ' + r.artistName);
                 return !bannedWords.some(b => full.includes(b));
             })
+            .filter(r => {
+                if (!isArtistSearch) return true;
+                const normArtist = this.normalizeText(r.artistName);
+                const normTitle = this.normalizeText(r.trackName);
+                return normArtist.includes(normQ) || normQ.includes(normArtist) || normTitle.includes(normQ);
+            })
             .map(r => {
                 const cleanTitle = r.trackName.replace(/\(feat\..*?\)/gi, '').trim();
                 const normTitle = this.normalizeText(cleanTitle);
                 const normArtist = this.normalizeText(r.artistName);
-                const sig = this.getTrackSignature(cleanTitle, r.artistName);
-                const exactArtist = normArtist === normQ || normArtist.includes(normQ);
-                const exactTitle = normTitle === normQ || normTitle.includes(normQ);
-                const tokenMatches = queryTokens.filter(tok => normArtist.includes(tok) || normTitle.includes(tok)).length;
-
+                const fp = this.getTrackFingerprint(cleanTitle, r.artistName);
                 let score = 0;
-                if (exactArtist) score += 20;
-                if (exactTitle) score += 12;
-                score += tokenMatches * 3;
+                if (normArtist === normQ || normArtist.includes(normQ)) score += 12;
+                if (normTitle.includes(normQ)) score += 6;
                 return {
-                    id: String(r.trackId || sig),
-                    sig,
+                    id: String(r.trackId || fp),
+                    fp,
                     title: cleanTitle,
                     artist: r.artistName,
                     album: r.collectionName || 'Single Oficial',
                     year: r.releaseDate ? r.releaseDate.slice(0, 4) : '2023',
                     artwork: r.artworkUrl100 ? r.artworkUrl100.replace('100x100', '400x400') : '',
                     preview: r.previewUrl,
-                    exactArtist,
                     score
                 };
             })
             .filter(t => {
-                if (!t.title || seenKeys.has(t.sig)) return false;
-                seenKeys.add(t.sig);
+                if (!t.fp || seenFingerprints.has(t.fp)) return false;
+                seenFingerprints.add(t.fp);
                 return true;
             });
 
-        const artistOnly = cleaned.filter(t => t.exactArtist);
-        const basePool = artistOnly.length >= 6 ? artistOnly : cleaned;
+        const freshTracks = cleaned.filter(t => !playedSet.has(t.id) && !playedSet.has(t.fp));
+        const recycledTracks = cleaned.filter(t => playedSet.has(t.id) || playedSet.has(t.fp));
 
-        const unplayed = basePool.filter(t => !playedSet.has(t.sig));
-        const alreadyPlayed = basePool.filter(t => playedSet.has(t.sig));
+        freshTracks.sort((a, b) => (b.score + Math.random() * 5) - (a.score + Math.random() * 5));
+        recycledTracks.sort(() => Math.random() - 0.5);
 
-        unplayed.sort((a, b) => (b.score + Math.random() * 8) - (a.score + Math.random() * 8));
-        alreadyPlayed.sort(() => Math.random() - 0.5);
-
-        return [...unplayed, ...alreadyPlayed];
+        return [...freshTracks, ...recycledTracks];
     },
 
     async startQuickSearch() {
         this.unlockAudioOnGesture();
         let query = document.getElementById('quickSearchInput').value.trim();
         if (!query) {
-            const autoPresets = ['Milo J', 'Quevedo', 'Bad Bunny', 'Feid', 'Karol G', 'Pop Español'];
+            const autoPresets = ['Milo J', 'Quevedo', 'Bad Bunny', 'Feid', 'Karol G', 'Rosalía', 'Reggaeton Hits'];
             query = autoPresets[Math.floor(Math.random() * autoPresets.length)];
             document.getElementById('quickSearchInput').value = query;
         }
@@ -1917,11 +1954,7 @@ const app = {
 
     async launchQuizFromQuery(query) {
         this.showToast(`🔍 Buscando "${query}"...`);
-        let raw = await this.fetchItunesHybrid(query, 60, 'ES');
-        if (raw.length < 6) {
-            const rawUS = await this.fetchItunesHybrid(query, 60, 'US');
-            raw = raw.concat(rawUS);
-        }
+        const raw = await this.fetchItunesHybrid(query, 50);
         const tracks = this.buildCuratedTracks(raw, query);
 
         if (tracks.length < 4) {
@@ -1997,11 +2030,11 @@ const app = {
         this.quiz.currentTrack = track;
         this.quiz.answered = false;
 
-        const sig = track.sig || this.getTrackSignature(track.title, track.artist);
-        if (!this.state.playedSignatures.includes(sig)) {
-            this.state.playedSignatures.push(sig);
-            if (this.state.playedSignatures.length > 400) {
-                this.state.playedSignatures.shift();
+        const fp = track.fp || this.getTrackFingerprint(track.title, track.artist);
+        if (!this.state.playedTrackIds.includes(fp)) {
+            this.state.playedTrackIds.push(fp);
+            if (this.state.playedTrackIds.length > 350) {
+                this.state.playedTrackIds.shift();
             }
             this.saveState();
         }
@@ -2183,7 +2216,7 @@ const app = {
         this.switchView('home');
     },
 
-    /* ==================== SPOTIFY OAUTH PKCE & TODAS LAS CANCIONES DE PLAYLISTS ==================== */
+    /* ==================== SPOTIFY OAUTH PKCE & PLAYLISTS COMPLETAS ==================== */
     generateRandomString(length) {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let res = '';
@@ -2325,8 +2358,8 @@ const app = {
             const img = (pl.images && pl.images[0] && pl.images[0].url) || '';
             const totalCount = (pl.tracks && typeof pl.tracks.total === 'number')
                 ? pl.tracks.total
-                : ((pl.items && typeof pl.items.total === 'number') ? pl.items.total : null);
-            const countText = typeof totalCount === 'number' && totalCount > 0 ? `${totalCount} canciones` : '▶ Ver y jugar';
+                : ((pl.items && typeof pl.items.total === 'number') ? pl.items.total : 0);
+            const countText = totalCount > 0 ? `${totalCount} canciones` : '▶ Ver canciones';
             return `
                 <div class="playlist-item" onclick="app.playSpotifyPlaylist('${pl.id}', '${pl.name.replace(/'/g, "\\'")}')">
                     <img class="playlist-cover" src="${img}" alt="">
@@ -2340,23 +2373,45 @@ const app = {
     },
 
     async fetchAllSpotifyPaginated(initialUrl, maxItems = 500) {
-        let collected = [];
         let nextUrl = initialUrl;
-        let safetyPages = 0;
-
-        while (nextUrl && collected.length < maxItems && safetyPages < 12) {
-            safetyPages++;
+        const collected = [];
+        while (nextUrl && collected.length < maxItems) {
             const res = await fetch(nextUrl, {
                 headers: { Authorization: 'Bearer ' + this.state.spotifyToken }
             });
             if (!res.ok) break;
             const data = await res.json();
-            if (Array.isArray(data.items)) {
-                collected = collected.concat(data.items);
-            }
+            const batch = (data.items || []).map(i => i.track || i.item).filter(t => t && t.name);
+            collected.push(...batch);
             nextUrl = data.next || null;
         }
         return collected;
+    },
+
+    openPlaylistInspector(items, labelName) {
+        this.inspectedSpotifyItems = items;
+        this.inspectedSpotifyLabel = labelName;
+        document.getElementById('inspectorPlaylistTitle').textContent = `🎧 ${labelName} (${items.length} canciones)`;
+        document.getElementById('inspectorPlaylistSub').textContent = `Se han encontrado ${items.length} canciones en tu playlist. Pulsa Jugar Ahora para empezar sin repetir las ya jugadas.`;
+
+        const listEl = document.getElementById('inspectorTracksList');
+        listEl.innerHTML = items.map((t, idx) => {
+            const artist = (t.artists || []).map(a => a.name).join(', ') || 'Artista';
+            return `
+                <div class="preview-track-row">
+                    <span style="font-weight:700;color:#f8fafc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${idx + 1}. ${t.name}</span>
+                    <span style="color:#94a3b8;font-size:11px;white-space:nowrap;">${artist}</span>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('playlistInspectorModal').classList.add('open');
+    },
+
+    async launchInspectedPlaylist() {
+        this.unlockAudioOnGesture();
+        this.closeModals();
+        await this.buildAndStartSpotifyTracks(this.inspectedSpotifyItems, this.inspectedSpotifyLabel);
     },
 
     async playSpotifyLikedTracks() {
@@ -2367,9 +2422,12 @@ const app = {
         this.unlockAudioOnGesture();
         this.showToast('❤️ Cargando todas tus Canciones Favoritas...');
         try {
-            const rawItems = await this.fetchAllSpotifyPaginated('https://api.spotify.com/v1/me/tracks?limit=50', 500);
-            const items = rawItems.map(i => i.track).filter(Boolean);
-            await this.openPlaylistInspectorAndPlay(items, 'Tus Favoritas');
+            const items = await this.fetchAllSpotifyPaginated('https://api.spotify.com/v1/me/tracks?limit=50', 500);
+            if (!items.length) {
+                this.showToast('⚠️ No se encontraron canciones guardadas.');
+                return;
+            }
+            this.openPlaylistInspector(items, 'Tus Favoritas');
         } catch (e) {
             this.showToast('⚠️ Error cargando tus canciones favoritas.');
         }
@@ -2377,66 +2435,54 @@ const app = {
 
     async playSpotifyPlaylist(playlistId, playlistName) {
         this.unlockAudioOnGesture();
-        this.showToast(`🎧 Descargando las canciones de "${playlistName}"...`);
+        this.showToast(`🎧 Cargando todas las canciones de "${playlistName}"...`);
         try {
-            let rawItems = await this.fetchAllSpotifyPaginated(`https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=50`, 500);
-            if (!rawItems.length) {
-                rawItems = await this.fetchAllSpotifyPaginated(`https://api.spotify.com/v1/playlists/${playlistId}/items?limit=50`, 500);
+            let items = await this.fetchAllSpotifyPaginated(`https://api.spotify.com/v1/playlists/${playlistId}/tracks?limit=100`, 500);
+            if (!items.length) {
+                items = await this.fetchAllSpotifyPaginated(`https://api.spotify.com/v1/playlists/${playlistId}/items?limit=100`, 500);
             }
-            const items = rawItems.map(i => i.track || i.item).filter(Boolean);
-            await this.openPlaylistInspectorAndPlay(items, playlistName);
+            if (!items.length) {
+                this.showToast('⚠️ No se encontraron canciones en esta playlist.');
+                return;
+            }
+            this.openPlaylistInspector(items, playlistName);
         } catch (e) {
             this.showToast('⚠️ Error cargando canciones de la playlist.');
         }
     },
 
-    async openPlaylistInspectorAndPlay(items, labelName) {
-        const seenTrackSigs = new Set();
-        const uniqueTracks = items.filter(t => {
-            if (!t || !t.name) return false;
+    async buildAndStartSpotifyTracks(items, labelName) {
+        this.showToast(`🎵 Preparando ronda sin repeticiones (${items.length} temas)...`);
+        const playedSet = new Set(this.state.playedTrackIds);
+        const uniqueMap = new Map();
+
+        items.forEach(t => {
+            if (!t || !t.name) return;
             const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
-            const sig = this.getTrackSignature(t.name, artist);
-            if (seenTrackSigs.has(sig)) return false;
-            seenTrackSigs.add(sig);
-            return true;
+            const fp = this.getTrackFingerprint(t.name, artist);
+            if (!uniqueMap.has(fp)) {
+                uniqueMap.set(fp, t);
+            }
         });
 
-        document.getElementById('inspectorPlaylistTitle').textContent = `🎧 ${labelName} (${uniqueTracks.length} canciones)`;
-        document.getElementById('inspectorPlaylistSubtitle').textContent = `Se han encontrado ${uniqueTracks.length} canciones en tu playlist. Pulsa Jugar Ahora para empezar sin repetir las ya jugadas.`;
-        document.getElementById('inspectorTracksList').innerHTML = uniqueTracks.map((t, idx) => {
-            const artist = (t.artists && t.artists.map(a => a.name).join(', ')) || 'Artista';
-            return `<div style="font-size:12px;padding:6px 10px;background:rgba(255,255,255,0.04);border-radius:8px;display:flex;justify-content:space-between;gap:8px;">
-                <span style="font-weight:700;color:#f8fafc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${idx + 1}. ${t.name}</span>
-                <span style="color:#94a3b8;white-space:nowrap;">${artist}</span>
-            </div>`;
-        }).join('');
+        const allUnique = Array.from(uniqueMap.values());
+        const fresh = allUnique.filter(t => {
+            const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
+            const fp = this.getTrackFingerprint(t.name, artist);
+            return !playedSet.has(fp) && !playedSet.has(String(t.id));
+        });
+        const old = allUnique.filter(t => {
+            const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
+            const fp = this.getTrackFingerprint(t.name, artist);
+            return playedSet.has(fp) || playedSet.has(String(t.id));
+        });
 
-        document.getElementById('inspectorStartBtn').onclick = () => {
-            this.unlockAudioOnGesture();
-            this.closeModals();
-            this.buildAndStartSpotifyTracks(uniqueTracks, labelName);
-        };
-
-        document.getElementById('playlistInspectorModal').classList.add('open');
-    },
-
-    async buildAndStartSpotifyTracks(uniquePlaylistTracks, labelName) {
-        this.showToast(`🎵 Preparando audios de "${labelName}"...`);
-        const playedSet = new Set(this.state.playedSignatures || []);
-
-        const unplayedFirst = [
-            ...uniquePlaylistTracks.filter(t => {
-                const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
-                return !playedSet.has(this.getTrackSignature(t.name, artist));
-            }).sort(() => Math.random() - 0.5),
-            ...uniquePlaylistTracks.filter(t => {
-                const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
-                return playedSet.has(this.getTrackSignature(t.name, artist));
-            }).sort(() => Math.random() - 0.5)
-        ];
+        fresh.sort(() => Math.random() - 0.5);
+        old.sort(() => Math.random() - 0.5);
+        const orderedPool = [...fresh, ...old];
 
         const enriched = [];
-        const targetRounds = this.state.selectedMode === 'marathon' ? 15 : 8;
+        const targetCount = this.state.selectedMode === 'marathon' ? 15 : 8;
 
         const isSameTrack = (spTitle, spArtist, itTitle, itArtist) => {
             const nSpT = this.normalizeText(spTitle);
@@ -2449,15 +2495,15 @@ const app = {
             return titleOk && artistOk;
         };
 
-        const resolveSingleTrack = async (t) => {
+        const resolveOneSpotifyTrack = async (t) => {
             const artist = (t.artists && t.artists[0] && t.artists[0].name) || '';
+            const fp = this.getTrackFingerprint(t.name, artist);
             const spArtwork = (t.album && t.album.images && t.album.images[0] && t.album.images[0].url) || '';
-            const sig = this.getTrackSignature(t.name, artist);
 
             if (t.preview_url) {
                 return {
-                    id: String(t.id),
-                    sig,
+                    id: String(t.id || fp),
+                    fp,
                     title: t.name,
                     artist,
                     album: (t.album && t.album.name) || labelName,
@@ -2467,45 +2513,41 @@ const app = {
                 };
             }
 
-            const cleanName = t.name.replace(/\(.*?\)|\[.*?\]/g, '').trim();
-            const q = `${cleanName} ${artist}`;
-            let raw = await this.fetchItunesHybrid(q, 6, 'US');
-            let match = raw.find(r => r && r.previewUrl && isSameTrack(cleanName, artist, r.trackName, r.artistName));
-            if (!match) {
-                raw = await this.fetchItunesHybrid(q, 6, 'ES');
-                match = raw.find(r => r && r.previewUrl && isSameTrack(cleanName, artist, r.trackName, r.artistName));
+            const q = `${t.name.replace(/\(feat\..*?\)/gi, '').trim()} ${artist}`;
+            const raw = await this.fetchItunesHybrid(q, 8);
+            const match = raw.find(r => r && r.previewUrl && isSameTrack(t.name, artist, r.trackName, r.artistName));
+            if (match) {
+                return {
+                    id: String(t.id || match.trackId || fp),
+                    fp,
+                    title: match.trackName || t.name,
+                    artist: match.artistName || artist,
+                    album: match.collectionName || (t.album && t.album.name) || labelName,
+                    year: match.releaseDate ? match.releaseDate.slice(0, 4) : ((t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : '2024'),
+                    artwork: spArtwork || (match.artworkUrl100 ? match.artworkUrl100.replace('100x100', '400x400') : ''),
+                    preview: match.previewUrl
+                };
             }
-            if (!match) return null;
-
-            return {
-                id: String(t.id || match.trackId),
-                sig,
-                title: t.name,
-                artist: artist || match.artistName,
-                album: (t.album && t.album.name) || match.collectionName || labelName,
-                year: (t.album && t.album.release_date) ? t.album.release_date.slice(0, 4) : (match.releaseDate ? match.releaseDate.slice(0, 4) : '2024'),
-                artwork: spArtwork || (match.artworkUrl100 ? match.artworkUrl100.replace('100x100', '400x400') : ''),
-                preview: match.previewUrl
-            };
+            return null;
         };
 
-        const candidates = unplayedFirst.slice(0, 30);
-        for (let i = 0; i < candidates.length && enriched.length < targetRounds; i += 5) {
-            const batch = candidates.slice(i, i + 5);
-            const results = await Promise.all(batch.map(item => resolveSingleTrack(item)));
-            for (const r of results) {
-                if (r && enriched.length < targetRounds) {
-                    enriched.push(r);
+        for (let i = 0; i < Math.min(orderedPool.length, 45); i += 5) {
+            if (enriched.length >= targetCount) break;
+            const batch = orderedPool.slice(i, i + 5);
+            const results = await Promise.all(batch.map(t => resolveOneSpotifyTrack(t)));
+            for (const item of results) {
+                if (item && enriched.length < targetCount) {
+                    enriched.push(item);
                 }
             }
         }
 
         if (enriched.length < 4) {
-            this.showToast('⚠️ No se encontraron suficientes audios para esa lista.');
+            this.showToast('⚠️ No se encontraron suficientes fragmentos de audio para esta lista.');
             return;
         }
 
-        this.startQuizSession(enriched, enriched);
+        this.startQuizSession(enriched.slice(0, targetCount), enriched);
     },
 
     getCurrentRank() {
@@ -3301,10 +3343,46 @@ const app = {
         }
     },
 
-    /* ==================== PUBLICIDAD MONETAG SERVICE WORKER ==================== */
+    /* ==================== PUBLICIDAD ADSTERRA & MONETAG ==================== */
     registerMonetagServiceWorker() {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+    },
+
+    loadAdsterraSlots() {
+        const topHost = document.getElementById('adsterra-banner-host');
+        if (topHost && !topHost.dataset.loaded) {
+            topHost.dataset.loaded = '1';
+            window.atOptions = {
+                key: '084f51691834517513366671a036c0f8',
+                format: 'iframe',
+                height: 50,
+                width: 320,
+                params: {}
+            };
+            const s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.src = 'https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js';
+            topHost.appendChild(s);
+        }
+
+        const bottomHost = document.getElementById('adsterra-bottom-host');
+        if (bottomHost && !bottomHost.dataset.loaded) {
+            bottomHost.dataset.loaded = '1';
+            setTimeout(() => {
+                window.atOptions = {
+                    key: '084f51691834517513366671a036c0f8',
+                    format: 'iframe',
+                    height: 50,
+                    width: 320,
+                    params: {}
+                };
+                const s2 = document.createElement('script');
+                s2.type = 'text/javascript';
+                s2.src = 'https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js';
+                bottomHost.appendChild(s2);
+            }, 1200);
         }
     },
 
