@@ -1071,11 +1071,11 @@
         <section id="view-home" class="view-section active">
 
             <!-- Banner Superior Adsterra -->
-            <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:66px;">
+            <div class="ad-slot-wrapper" id="adsterra-top-inline" style="min-height:66px;position:relative;">
                 <span class="ad-label">Publicidad</span>
-                <div id="adsterra-banner-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;">
+                <div id="adsterra-banner-host" style="width:320px;max-width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;">
                     <script type="text/javascript">
-                        window.atOptions = {
+                        atOptions = {
                             'key' : '084f51691834517513366671a036c0f8',
                             'format' : 'iframe',
                             'height' : 50,
@@ -1085,6 +1085,9 @@
                     </script>
                     <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"></script>
                 </div>
+                <a id="adsterraFallbackLink" href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="display:none;text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
+                    🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
+                </a>
             </div>
 
             <!-- Caja Principal Limpia y Directa -->
@@ -1135,7 +1138,7 @@
 
                 <!-- Buscador + Jugar -->
                 <div class="search-play-row">
-                    <input id="quickSearchInput" class="search-input" type="text" placeholder="Ej: Milo J, Quevedo, Dragon Ball, Bad Bunny..." onkeydown="if(event.key==='Enter') app.startQuickSearch()">
+                    <input id="quickSearchInput" class="search-input" type="text" placeholder="Ej: Milo J, Quevedo, Dragon Ball..." onkeydown="if(event.key==='Enter') app.startQuickSearch()">
                     <button class="btn-play-primary" onclick="app.startQuickSearch()">▶ JUGAR</button>
                 </div>
 
@@ -1152,7 +1155,7 @@
 
             <!-- 3 Portales Grandes estilo Fortnite -->
             <div class="portals-grid">
-                <div class="portal-card portal-quiz" onclick="app.startQuickSearch()">
+                <div class="portal-card portal-quiz" onclick="document.getElementById('quickSearchInput').focus()">
                     <span class="portal-emoji">🎵</span>
                     <span class="portal-title">QUIZ MUSICAL</span>
                     <span class="portal-sub">13 Modos + Spotify</span>
@@ -1174,23 +1177,23 @@
                 <div class="section-header">
                     <div class="section-title">🎧 Tus Playlists de Spotify</div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        <button class="btn-secondary" onclick="app.resetPlayedHistory()">🔄 Reset Historial</button>
                         <button class="btn-secondary" onclick="app.playSpotifyLikedTracks()">❤️ Favoritas</button>
+                        <button class="btn-secondary" onclick="app.resetPlayedHistory()" title="Volver a permitir canciones ya jugadas">🔄 Reset</button>
                         <button class="btn-secondary" onclick="app.startSpotifyOAuth()">🔗 Conectar</button>
                     </div>
                 </div>
                 <div id="spotifyPlaylistsContainer">
                     <p style="font-size:13px;color:var(--text-muted);line-height:1.4;">
-                        Vincula tu cuenta oficial de <strong>Spotify</strong> para jugar con todas tus playlists y canciones guardadas.
+                        Vincula tu cuenta oficial de <strong>Spotify</strong> para jugar con todas tus playlists y canciones guardadas sin que se repitan.
                     </p>
                 </div>
             </div>
 
-            <!-- Banner Inferior Direct Link / Monetag Patrocinado -->
-            <div class="ad-slot-wrapper" style="padding:10px;">
-                <span class="ad-label">Patrocinado</span>
-                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;">
-                    🎁 Recompensa Patrocinada (+250 💎 Gratis al abrir)
+            <!-- Banner Inferior Patrocinado -->
+            <div class="ad-slot-wrapper" style="min-height:54px;">
+                <span class="ad-label">Publicidad • Patrocinador</span>
+                <a href="https://otieu.com/4/9158102" target="_blank" rel="noopener noreferrer" onclick="app.grantSponsorBonus()" style="text-decoration:none;color:#00f5d4;font-size:12px;font-weight:800;padding:8px 12px;">
+                    🎁 Patrocinador Oficial • Toca aquí y gana +250 💎
                 </a>
             </div>
         </section>
@@ -1274,8 +1277,8 @@
 
                             <div class="action-btns">
                                 <button class="ki-btn" style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;" onclick="app.fireKamehameha()">🔵 KAMEHAMEHA</button>
-                                <button class="ki-btn" onclick="app.triggerKiCharge()">⚡ CARGAR KI</button>
                                 <button class="ki-btn" style="background:linear-gradient(135deg,#00f5d4,#22c55e);" onclick="app.triggerJump()">🦘 SALTAR</button>
+                                <button class="ki-btn" onclick="app.triggerKiCharge()">⚡ CARGAR KI</button>
                             </div>
                         </div>
                     </div>
@@ -1538,6 +1541,7 @@ const app = {
         this.initAvatarShopTabs();
         this.handleSpotifyCallback();
         this.registerMonetagServiceWorker();
+        this.checkAdBannerFallback();
     },
 
     loadState() {
@@ -2485,7 +2489,6 @@ const app = {
             };
         };
 
-        // Procesamiento en lotes paralelos de 5 para que arranque en ~2 segundos
         const candidates = unplayedFirst.slice(0, 30);
         for (let i = 0; i < candidates.length && enriched.length < targetRounds; i += 5) {
             const batch = candidates.slice(i, i + 5);
@@ -3303,6 +3306,18 @@ const app = {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
+    },
+
+    checkAdBannerFallback() {
+        setTimeout(() => {
+            const host = document.getElementById('adsterra-banner-host');
+            const fb = document.getElementById('adsterraFallbackLink');
+            if (!host || !fb) return;
+            const hasIframe = host.querySelector('iframe');
+            if (!hasIframe || host.offsetHeight < 20) {
+                fb.style.display = 'inline-block';
+            }
+        }, 3500);
     }
 };
 
