@@ -715,12 +715,18 @@
 
         <!-- CAJA ÚNICA PRINCIPAL: BUSCAR + DIFICULTAD + JUGAR YA -->
         <div class="card" id="quick-play-card" style="border-color:rgba(30,215,96,0.42);background:linear-gradient(160deg, rgba(30,215,96,0.11) 0%, var(--bg-card) 55%);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+            <div style="margin-bottom:10px;">
                 <h1 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;letter-spacing:-0.3px;">🎵 ¿Qué música adivinas hoy?</h1>
-                <button type="button" class="cat-btn" style="border-color:var(--neon-green);color:var(--neon-green);" onclick="app.toggleModesDrawer()">
-                    🎮 <span id="active-mode-pill">Modo: Adivina la Canción</span> ▾
-                </button>
             </div>
+
+            <!-- BOTÓN GRANDE Y VISIBLE PARA ELEGIR MODO DE JUEGO -->
+            <button type="button" class="btn-neon dark btn-full" style="justify-content:space-between;padding:12px 15px;margin-bottom:10px;border:1.5px solid rgba(0,245,212,0.5);background:linear-gradient(135deg, rgba(0,245,212,0.14), rgba(23,34,31,0.95));" onclick="app.toggleModesDrawer()">
+                <span style="display:flex;align-items:center;gap:8px;font-size:14px;">
+                    <span>🎮</span>
+                    <span>Elegir Modo de Juego <span style="color:var(--neon-cyan);font-size:12px;">(13 Modos)</span></span>
+                </span>
+                <span style="background:rgba(30,215,96,0.18);color:var(--neon-green);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;" id="active-mode-pill">Adivina la Canción ▾</span>
+            </button>
 
             <!-- SELECTOR DE DIFICULTAD (FÁCIL / NORMAL / DIFÍCIL) -->
             <div class="difficulty-bar" id="difficulty-selector-bar">
@@ -1212,277 +1218,7 @@
         <span class="ico">🌍</span>
         <span>Global & Amigos</span>
     </button>
-</nav>
-
-<div class="toast" id="toast"></div>
-
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const LOCAL_DB_KEY = 'playquiz_global_accounts_db_v1';
-
-    function readLocalAccountsMap() {
-        try {
-            return JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || '{}');
-        } catch (e) {
-            return {};
-        }
-    }
-
-    function writeLocalAccountsMap(map) {
-        try {
-            localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(map));
-        } catch (e) {}
-    }
-
-    window.cloudBridge = {
-        ready: true,
-        cloudMode: false,
-        user: null,
-        db: null,
-        appId: typeof __app_id !== 'undefined' ? __app_id : 'play-quiz-elneker-global',
-        allPlayers: [],
-
-        refreshFromLocalDB() {
-            const map = readLocalAccountsMap();
-            const list = Object.values(map);
-            list.sort((a, b) => (b.xp || 0) - (a.xp || 0));
-            this.allPlayers = list;
-            if (window.app) {
-                window.app.renderGlobalLeaderboard();
-                window.app.renderFriendsList();
-            }
-        },
-
-        async init() {
-            this.refreshFromLocalDB();
-            const badge = document.getElementById('cloud-sync-badge');
-
-            try {
-                const rawCfg = typeof __firebase_config !== 'undefined'
-                    ? __firebase_config
-                    : localStorage.getItem('playquiz_custom_firebase_cfg');
-
-                if (!rawCfg) {
-                    if (badge) badge.textContent = '🟢 Base de Datos de Cuentas Activa (Listo para crear cuentas y ranking)';
-                    return;
-                }
-
-                const firebaseConfig = JSON.parse(rawCfg);
-                const fbApp = initializeApp(firebaseConfig);
-                const auth = getAuth(fbApp);
-                this.db = getFirestore(fbApp);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                this.user = auth.currentUser;
-                if (!this.user) return;
-                this.cloudMode = true;
-
-                if (badge) badge.textContent = '☁️ Base de Datos Global en la Nube Conectada en Vivo';
-
-                const playersCol = collection(this.db, 'artifacts', this.appId, 'public', 'data', 'players');
-                onSnapshot(playersCol, (snap) => {
-                    const list = [];
-                    snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
-                    list.sort((a, b) => (b.xp || 0) - (a.xp || 0));
-                    this.allPlayers = list;
-                    if (window.app) {
-                        window.app.renderGlobalLeaderboard();
-                        window.app.renderFriendsList();
-                    }
-                }, () => {});
-
-                if (window.app && window.app.state.accountId) {
-                    await this.syncPlayerProfile(window.app.state);
-                }
-            } catch (e) {
-                if (badge) badge.textContent = '🟢 Base de Datos de Cuentas Activa';
-            }
-        },
-
-        async hashPass(raw) {
-            try {
-                if (window.crypto && window.crypto.subtle) {
-                    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw + '_elneker_salt'));
-                    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-                }
-            } catch (e) {}
-            return btoa(unescape(encodeURIComponent(raw + '_elneker_salt')));
-        },
-
-        async registerOrLogin(mode, username, password, currentState) {
-            const cleanUser = username.trim().replace(/^@/, '');
-            const key = cleanUser.toLowerCase();
-            if (cleanUser.length < 3) return { ok: false, msg: 'El usuario debe tener al menos 3 letras.' };
-            if (password.length < 4) return { ok: false, msg: 'La contraseña debe tener al menos 4 caracteres.' };
-
-            const passHash = await this.hashPass(password);
-
-            if (this.cloudMode && this.user && this.db) {
-                try {
-                    const playerRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'players', key);
-                    const existing = await getDoc(playerRef);
-
-                    if (mode === 'register') {
-                        if (existing.exists()) {
-                            return { ok: false, msg: 'Ese nombre de usuario ya existe. Inicia sesión o elige otro.' };
-                        }
-                        const payload = {
-                            username: cleanUser,
-                            usernameLower: key,
-                            passHash,
-                            xp: currentState.xp || 0,
-                            gems: currentState.gems || 150,
-                            friends: currentState.friends || [],
-                            ownedIds: currentState.ownedIds || [],
-                            avatar: currentState.avatar,
-                            updatedAt: Date.now()
-                        };
-                        await setDoc(playerRef, payload);
-                        return { ok: true, data: payload };
-                    } else {
-                        if (!existing.exists()) return { ok: false, msg: 'No existe ninguna cuenta con ese usuario.' };
-                        const data = existing.data();
-                        if (data.passHash !== passHash) return { ok: false, msg: 'Contraseña incorrecta.' };
-                        return { ok: true, data };
-                    }
-                } catch (e) {}
-            }
-
-            const map = readLocalAccountsMap();
-            if (mode === 'register') {
-                if (map[key]) {
-                    return { ok: false, msg: 'Ese nombre de usuario ya existe. Inicia sesión o elige otro.' };
-                }
-                const payload = {
-                    username: cleanUser,
-                    usernameLower: key,
-                    passHash,
-                    xp: currentState.xp || 0,
-                    gems: currentState.gems || 150,
-                    friends: currentState.friends || [],
-                    ownedIds: currentState.ownedIds || [],
-                    avatar: currentState.avatar,
-                    updatedAt: Date.now()
-                };
-                map[key] = payload;
-                writeLocalAccountsMap(map);
-                this.refreshFromLocalDB();
-                return { ok: true, data: payload };
-            } else {
-                const data = map[key];
-                if (!data) return { ok: false, msg: 'No existe ninguna cuenta con ese usuario.' };
-                if (data.passHash !== passHash) return { ok: false, msg: 'Contraseña incorrecta.' };
-                return { ok: true, data };
-            }
-        },
-
-        async syncPlayerProfile(state) {
-            if (!state.accountId) return;
-            const key = state.accountId.toLowerCase();
-
-            const map = readLocalAccountsMap();
-            map[key] = {
-                ...(map[key] || {}),
-                username: state.username,
-                usernameLower: key,
-                xp: state.xp || 0,
-                gems: state.gems || 150,
-                friends: state.friends || [],
-                ownedIds: state.ownedIds || [],
-                avatar: state.avatar,
-                updatedAt: Date.now()
-            };
-            writeLocalAccountsMap(map);
-            this.refreshFromLocalDB();
-
-            if (this.cloudMode && this.user && this.db) {
-                try {
-                    const playerRef = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'players', key);
-                    await setDoc(playerRef, map[key], { merge: true });
-                } catch (e) {}
-            }
-        }
-    };
-
-    window.cloudBridge.init();
-</script>
-
-<script>
-const SPOTIFY_CLIENT_ID = '1f350bd0570840488f7b4a8fc166a6dc';
-
-const RANKS_LADDER = [
-    { name: 'Bronce I', minXP: 0, badge: '🥉' },
-    { name: 'Bronce II', minXP: 500, badge: '🥉' },
-    { name: 'Plata I', minXP: 1200, badge: '🥈' },
-    { name: 'Plata II', minXP: 2500, badge: '🥈' },
-    { name: 'Oro I', minXP: 4500, badge: '🥇' },
-    { name: 'Platino', minXP: 7500, badge: '💠' },
-    { name: 'Diamante', minXP: 12000, badge: '💎' },
-    { name: 'Maestro', minXP: 20000, badge: '👑' },
-    { name: 'Dios de la Destrucción', minXP: 35000, badge: '🐉' }
-];
-
-/* ==================== CATÁLOGO 3D DE 556 ÍTEMS (DRAGON BALL & ROBLOX) ==================== */
-const CATALOG_ITEMS = (() => {
-    const items = [];
-    const basePresets = [
-        { id: 'hair_goku', name: 'Pelo Goku Base', cat: 'hair', price: 0, color: '#111827', style: 'spiky' },
-        { id: 'hair_ssj', name: 'Pelo Super Saiyan', cat: 'hair', price: 120, color: '#facc15', style: 'spiky' },
-        { id: 'hair_ssb', name: 'Pelo Super Saiyan Blue', cat: 'hair', price: 220, color: '#00f5d4', style: 'spiky' },
-        { id: 'hair_ui', name: 'Pelo Ultra Instinto', cat: 'hair', price: 350, color: '#e2e8f0', style: 'spiky' },
-        { id: 'hair_vegeta', name: 'Pelo Vegeta Real', cat: 'hair', price: 150, color: '#090d16', style: 'crown' },
-        { id: 'hair_roblox', name: 'Pelo Tocino Roblox', cat: 'hair', price: 50, color: '#92400e', style: 'blocky' },
-        { id: 'face_scouter', name: 'Scouter Rastreador Verde', cat: 'face', price: 80, color: '#22c55e', style: 'visor' },
-        { id: 'face_shades', name: 'Gafas Neón ElNeker', cat: 'face', price: 60, color: '#00f5d4', style: 'visor' },
-        { id: 'top_goku', name: 'Gi Naranja Tortuga', cat: 'top', price: 0, color: '#f97316', style: 'gi' },
-        { id: 'top_vegeta', name: 'Armadura Saiyan Real', cat: 'top', price: 140, color: '#1d4ed8', style: 'armor' },
-        { id: 'top_roblox', name: 'Chaqueta Gamer Roblox', cat: 'top', price: 90, color: '#10b981', style: 'jacket' },
-        { id: 'bottom_goku', name: 'Pantalón Gi Naranja', cat: 'bottom', price: 0, color: '#ea580c', style: 'pants' },
-        { id: 'bottom_blue', name: 'Mallas Combate Saiyan', cat: 'bottom', price: 70, color: '#1e3a8a', style: 'pants' },
-        { id: 'back_kinton', name: 'Nube Voladora Kinton', cat: 'back', price: 200, color: '#fde047', style: 'cloud' },
-        { id: 'back_sword', name: 'Espada Z Legendaria', cat: 'back', price: 240, color: '#38bdf8', style: 'sword' },
-        { id: 'aura_ssj', name: 'Aura Ki Dorado SSJ', cat: 'aura', price: 180, color: '#facc15', style: 'aura' },
-        { id: 'aura_god', name: 'Aura Ki Dios Rojo', cat: 'aura', price: 300, color: '#f43f5e', style: 'aura' }
-    ];
-    items.push(...basePresets);
-
-    const cats = ['hair', 'face', 'top', 'bottom', 'back', 'aura'];
-    const catLabels = {
-        hair: 'Peinado Z',
-        face: 'Visor Pro',
-        top: 'Traje Torneo',
-        bottom: 'Pantalón Ki',
-        back: 'Reliquia',
-        aura: 'Aura Energía'
-    };
-    const palette = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#00f5d4', '#3b82f6', '#a855f7', '#ec4899', '#f8fafc', '#1e293b'];
-
-    let idx = items.length + 1;
-    while (items.length < 556) {
-        const cat = cats[idx % cats.length];
-        const col = palette[idx % palette.length];
-        items.push({
-            id: `item_${cat}_${idx}`,
-            name: `${catLabels[cat]} #${idx}`,
-            cat,
-            price: 30 + (idx % 12) * 25,
-            color: col,
-            style: cat
-        });
-        idx++;
-    }
-    return items;
-})();
-
-/* ==================== MOTOR AVATAR 3D DETALLADO (THREE.JS) ==================== */
+/* ==================== MOTOR AVATAR 3D ESTILO WII & DRAGON BALL (THREE.JS) ==================== */
 const avatar3D = {
     scene: null,
     camera: null,
@@ -1492,14 +1228,34 @@ const avatar3D = {
     dragging: false,
     lastX: 0,
 
+    createKanjiTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(64, 64, 56, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 64px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('亀', 64, 68);
+        return new THREE.CanvasTexture(c);
+    },
+
     init() {
         const wrap = document.getElementById('avatar-canvas-wrap');
         if (!wrap || typeof THREE === 'undefined') return;
 
         if (!this.initialized) {
             this.scene = new THREE.Scene();
-            this.camera = new THREE.PerspectiveCamera(44, (wrap.clientWidth || 320) / (wrap.clientHeight || 300), 0.1, 100);
-            this.camera.position.set(0, 1.55, 4.45);
+            this.camera = new THREE.PerspectiveCamera(42, (wrap.clientWidth || 320) / (wrap.clientHeight || 300), 0.1, 100);
+            this.camera.position.set(0, 1.55, 4.55);
             this.camera.lookAt(0, 1.25, 0);
 
             this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -1508,22 +1264,22 @@ const avatar3D = {
             wrap.innerHTML = '';
             wrap.appendChild(this.renderer.domElement);
 
-            this.scene.add(new THREE.AmbientLight(0xffffff, 0.88));
+            this.scene.add(new THREE.AmbientLight(0xffffff, 0.92));
             const dir = new THREE.DirectionalLight(0xffffff, 0.95);
             dir.position.set(3, 6, 4);
             this.scene.add(dir);
-            const rim = new THREE.DirectionalLight(0x00f5d4, 0.45);
+            const rim = new THREE.DirectionalLight(0x00f5d4, 0.48);
             rim.position.set(-4, 3, -4);
             this.scene.add(rim);
 
-            // Pedestal estilizado de torneo con aro dorado
+            // Pedestal estilizado tipo Budokai Tenkaichi con aro dorado
             const ped = new THREE.Mesh(
-                new THREE.CylinderGeometry(1.18, 1.28, 0.16, 36),
+                new THREE.CylinderGeometry(1.18, 1.28, 0.16, 40),
                 new THREE.MeshStandardMaterial({ color: 0x102a22, metalness: 0.45, roughness: 0.28 })
             );
             ped.position.y = -0.08;
             const ringTrim = new THREE.Mesh(
-                new THREE.TorusGeometry(1.22, 0.035, 10, 48),
+                new THREE.TorusGeometry(1.22, 0.035, 12, 48),
                 new THREE.MeshStandardMaterial({ color: 0xffd60a, metalness: 0.7, roughness: 0.2 })
             );
             ringTrim.rotation.x = Math.PI / 2;
@@ -1553,16 +1309,20 @@ const avatar3D = {
                 }
                 const charObj = this.rootGroup && this.rootGroup.getObjectByName('charBodyGroup');
                 if (charObj) {
-                    charObj.position.y = Math.sin(t * 1.4) * 0.035;
+                    charObj.position.y = Math.sin(t * 1.5) * 0.038;
                     const sashTail = charObj.getObjectByName('sashTail');
-                    if (sashTail) sashTail.rotation.z = 0.25 + Math.sin(t * 3) * 0.14;
+                    if (sashTail) sashTail.rotation.z = 0.25 + Math.sin(t * 3.2) * 0.16;
+                    const lHand = charObj.getObjectByName('wiiHandL');
+                    const rHand = charObj.getObjectByName('wiiHandR');
+                    if (lHand) lHand.position.y = 0.92 + Math.sin(t * 2) * 0.035;
+                    if (rHand) rHand.position.y = 0.92 - Math.sin(t * 2) * 0.035;
                 }
                 const auraObj = this.rootGroup && this.rootGroup.getObjectByName('auraGroup');
                 if (auraObj) {
-                    auraObj.rotation.y -= 0.05;
+                    auraObj.rotation.y -= 0.055;
                     auraObj.children.forEach((c, i) => {
                         if (c.userData && c.userData.orb) {
-                            c.position.y = 0.3 + ((t * 0.6 + i * 0.35) % 2.5);
+                            c.position.y = 0.25 + ((t * 0.7 + i * 0.35) % 2.6);
                         }
                     });
                 }
@@ -1590,153 +1350,277 @@ const avatar3D = {
         const backItem = getItem(eq.back);
         const auraItem = getItem(eq.aura);
 
-        const skinMat = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.48 });
-        const topMat = new THREE.MeshStandardMaterial({ color: topItem ? topItem.color : '#f97316', roughness: 0.42 });
-        const botMat = new THREE.MeshStandardMaterial({ color: botItem ? botItem.color : '#ea580c', roughness: 0.52 });
-        const bootMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.45 });
-        const bootTrimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3 });
-        const bandMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.4 });
+        const skinMat = new THREE.MeshStandardMaterial({ color: skinCol, roughness: 0.42 });
+        const topMat = new THREE.MeshStandardMaterial({ color: topItem ? topItem.color : '#f97316', roughness: 0.38 });
+        const botMat = new THREE.MeshStandardMaterial({ color: botItem ? botItem.color : '#ea580c', roughness: 0.48 });
+        const bootMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4 });
+        const bootTrimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28 });
+        const bandMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.38 });
 
-        // Botas de combate + Piernas articuladas
-        [-0.2, 0.2].forEach((xPos) => {
-            const boot = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.24, 0.42), bootMat);
-            boot.position.set(xPos, 0.12, 0.04);
-            const bootRim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.43), bootTrimMat);
-            bootRim.position.set(xPos, 0.23, 0.04);
-            const leg = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.65, 0.33), botMat);
-            leg.position.set(xPos, 0.55, 0);
-            g.add(boot, bootRim, leg);
+        // Pies/Botas redondeadas estilo Wii + Piernas suaves cilíndricas
+        [-0.19, 0.19].forEach((xPos) => {
+            const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.24, 16), bootMat);
+            boot.position.set(xPos, 0.12, 0.03);
+            const toe = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), bootMat);
+            toe.scale.set(1, 0.72, 1.35);
+            toe.position.set(xPos, 0.09, 0.11);
+            const bootRim = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.05, 16), bootTrimMat);
+            bootRim.position.set(xPos, 0.24, 0.03);
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.155, 0.62, 16), botMat);
+            leg.position.set(xPos, 0.54, 0);
+            g.add(boot, toe, bootRim, leg);
         });
 
-        // Torso + Camiseta interior azul estilo Gi
-        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.9, 0.44), topMat);
-        torso.position.y = 1.32;
-        const innerShirt = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.46), bandMat);
-        innerShirt.position.set(0, 1.66, 0.01);
-        g.add(torso, innerShirt);
+        // Torso suavizado estilo Mii / Wii (cono truncado redondeado)
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.41, 0.84, 20), topMat);
+        torso.scale.set(1.12, 1, 0.74);
+        torso.position.y = 1.3;
+        g.add(torso);
 
-        // Cinturón de artes marciales + cinta ondeando
-        const belt = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.14, 0.48), bandMat);
-        belt.position.y = 0.92;
-        const sashTail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.46, 0.08), bandMat);
+        // Detalles fieles de Traje Dragon Ball según prenda equipada
+        const isSaiyanArmor = topItem && (topItem.id === 'top_vegeta' || topItem.style === 'armor');
+        if (isSaiyanArmor) {
+            // Armadura Saiyan con placas doradas en el pecho y faldones laterales
+            const chestPlate = new THREE.Mesh(
+                new THREE.BoxGeometry(0.62, 0.44, 0.54),
+                new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 })
+            );
+            chestPlate.position.set(0, 1.46, 0.02);
+            const goldRibs = new THREE.Mesh(
+                new THREE.BoxGeometry(0.56, 0.32, 0.57),
+                new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.35, roughness: 0.3 })
+            );
+            goldRibs.position.set(0, 1.46, 0.02);
+            g.add(chestPlate, goldRibs);
+
+            [-0.48, 0.48].forEach((sx) => {
+                const pad = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.32, 0.12, 0.46),
+                    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 })
+                );
+                pad.position.set(sx, 1.68, 0);
+                pad.rotation.z = sx < 0 ? 0.25 : -0.25;
+                const padTrim = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.34, 0.05, 0.48),
+                    new THREE.MeshStandardMaterial({ color: 0xfacc15 })
+                );
+                padTrim.position.set(sx, 1.72, 0);
+                padTrim.rotation.z = sx < 0 ? 0.25 : -0.25;
+                g.add(pad, padTrim);
+            });
+        } else {
+            // Gi clásico de Goku con camiseta azul interior y Kanji 亀 en pecho y espalda
+            const innerV = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.26, 16), bandMat);
+            innerV.scale.set(1.1, 1, 0.78);
+            innerV.position.set(0, 1.62, 0.02);
+            g.add(innerV);
+
+            const kanjiTex = this.createKanjiTexture();
+            const kanjiMat = new THREE.MeshBasicMaterial({ map: kanjiTex, transparent: true });
+            const frontBadge = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), kanjiMat);
+            frontBadge.position.set(0.16, 1.46, 0.295);
+            const backBadge = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), kanjiMat);
+            backBadge.position.set(0, 1.38, -0.295);
+            backBadge.rotation.y = Math.PI;
+            g.add(frontBadge, backBadge);
+        }
+
+        // Cinturón de artes marciales redondeado + cinta ondeando
+        const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.42, 0.13, 20), bandMat);
+        belt.scale.set(1.12, 1, 0.75);
+        belt.position.y = 0.9;
+        const sashTail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.44, 10), bandMat);
         sashTail.name = 'sashTail';
-        sashTail.position.set(-0.32, 0.72, 0.22);
+        sashTail.position.set(-0.34, 0.7, 0.24);
         sashTail.rotation.z = 0.25;
         g.add(belt, sashTail);
 
-        // Hombreras del Gi + Brazos + Muñequeras de combate
-        [-0.56, 0.56].forEach((xPos) => {
-            const shoulder = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.36), topMat);
-            shoulder.position.set(xPos, 1.64, 0);
-            const arm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.66, 0.27), skinMat);
-            arm.position.set(xPos, 1.24, 0);
-            const wrist = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.16, 0.29), bandMat);
-            wrist.position.set(xPos, 0.98, 0);
-            g.add(shoulder, arm, wrist);
+        // Brazos estilo Wii con manos esféricas flotantes características de Mii
+        [-0.52, 0.52].forEach((xPos, idx) => {
+            const sleeve = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), topMat);
+            sleeve.position.set(xPos, 1.58, 0);
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.44, 14), skinMat);
+            arm.position.set(xPos, 1.32, 0);
+            arm.rotation.z = xPos < 0 ? 0.14 : -0.14;
+            const wrist = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.12, 14), bandMat);
+            wrist.position.set(xPos * 1.04, 1.08, 0);
+            // Mano esférica flotante icónica de Wii
+            const wiiHand = new THREE.Mesh(new THREE.SphereGeometry(0.135, 16, 16), skinMat);
+            wiiHand.name = idx === 0 ? 'wiiHandL' : 'wiiHandR';
+            wiiHand.position.set(xPos * 1.06, 0.92, 0.04);
+            g.add(sleeve, arm, wrist, wiiHand);
         });
 
-        // Cuello + Cabeza estilizada
-        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.16, 12), skinMat);
-        neck.position.y = 1.82;
-        const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.6), skinMat);
-        head.position.y = 2.15;
-        g.add(neck, head);
+        // Cabeza redondeada estilo Wii (esfera ligeramente ovalada) + Orejas
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 24, 24), skinMat);
+        head.scale.set(1.04, 1.08, 0.98);
+        head.position.y = 2.14;
+        g.add(head);
 
-        // Ojos estilo anime (blanco + pupila + brillo + cejas)
+        [-0.39, 0.39].forEach((ex) => {
+            const ear = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), skinMat);
+            ear.scale.set(0.55, 1.15, 0.8);
+            ear.position.set(ex, 2.12, 0);
+            g.add(ear);
+        });
+
+        // Ojos grandes estilo Wii / Dragon Ball con brillo blanco y cejas expresivas
+        const isGoldenHair = hairItem && (hairItem.id === 'hair_ssj');
+        const isBlueHair = hairItem && (hairItem.id === 'hair_ssb');
+        const isSilverHair = hairItem && (hairItem.id === 'hair_ui');
+        const pupilColor = isGoldenHair ? 0x00e5c3 : (isBlueHair ? 0x00f5d4 : (isSilverHair ? 0xe2e8f0 : 0x0f172a));
+
         const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-        const pupilColor = (hairItem && (hairItem.id === 'hair_ssj' || hairItem.id === 'hair_ssb')) ? 0x00f5d4 : 0x0f172a;
         const pupilMat = new THREE.MeshBasicMaterial({ color: pupilColor });
+        const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
         const browMat = new THREE.MeshBasicMaterial({ color: hairItem ? hairItem.color : 0x111827 });
 
-        [-0.15, 0.15].forEach((xPos, idx) => {
-            const ew = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.11, 0.03), eyeWhiteMat);
-            ew.position.set(xPos, 2.16, 0.305);
-            const ep = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.09, 0.035), pupilMat);
-            ep.position.set(xPos, 2.16, 0.31);
-            const brow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.04), browMat);
-            brow.position.set(xPos, 2.24, 0.315);
-            brow.rotation.z = idx === 0 ? -0.18 : 0.18;
-            g.add(ew, ep, brow);
+        [-0.14, 0.14].forEach((xPos, idx) => {
+            const ew = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 14), eyeWhiteMat);
+            ew.scale.set(1.15, 0.92, 0.35);
+            ew.position.set(xPos, 2.15, 0.355);
+
+            const ep = new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 12), pupilMat);
+            ep.scale.set(1, 1.1, 0.4);
+            ep.position.set(xPos, 2.15, 0.372);
+
+            const shine = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), shineMat);
+            shine.position.set(xPos - 0.018, 2.17, 0.382);
+
+            const brow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.032, 0.04), browMat);
+            brow.position.set(xPos, 2.23, 0.365);
+            brow.rotation.z = idx === 0 ? -0.22 : 0.22;
+            g.add(ew, ep, shine, brow);
         });
 
-        // Peinado 3D con mechones voluminosos
+        // Peinado 3D fiel a Dragon Ball (Goku, Super Saiyan, Vegeta, Ultra Instinto)
         if (hairItem) {
             const hairMat = new THREE.MeshStandardMaterial({
                 color: hairItem.color,
-                roughness: 0.32,
-                emissive: (hairItem.id === 'hair_ssj' || hairItem.id === 'hair_ssb' || hairItem.id === 'hair_ui') ? hairItem.color : '#000000',
-                emissiveIntensity: 0.18
+                roughness: 0.28,
+                emissive: (isGoldenHair || isBlueHair || isSilverHair) ? hairItem.color : '#000000',
+                emissiveIntensity: 0.22
             });
-            const hairCap = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.22, 0.64), hairMat);
-            hairCap.position.set(0, 2.46, -0.02);
-            g.add(hairCap);
 
-            for (let i = 0; i < 8; i++) {
-                const spike = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.62, 6), hairMat);
-                const ang = (i / 8) * Math.PI * 2;
-                spike.position.set(Math.cos(ang) * 0.22, 2.66, Math.sin(ang) * 0.22);
-                spike.rotation.z = -Math.cos(ang) * 0.52;
-                spike.rotation.x = Math.sin(ang) * 0.52;
-                g.add(spike);
+            const hairDome = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 20), hairMat);
+            hairDome.position.set(0, 2.24, -0.04);
+            g.add(hairDome);
+
+            const isVegetaStyle = hairItem.style === 'crown' || hairItem.id === 'hair_vegeta';
+            if (isVegetaStyle) {
+                // Pico en V en la frente y gran cono vertical estilo Vegeta
+                const mainCrown = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.88, 12), hairMat);
+                mainCrown.position.set(0, 2.78, -0.04);
+                g.add(mainCrown);
+                for (let k = 0; k < 5; k++) {
+                    const sideSpike = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.52, 8), hairMat);
+                    const ang = (k / 5) * Math.PI * 2;
+                    sideSpike.position.set(Math.cos(ang) * 0.26, 2.52, Math.sin(ang) * 0.24 - 0.05);
+                    sideSpike.rotation.z = -Math.cos(ang) * 0.45;
+                    g.add(sideSpike);
+                }
+            } else {
+                // Mechones icónicos hacia arriba/lados estilo Goku / Super Saiyan
+                const spikeConfigs = [
+                    [0, 2.78, -0.05, 0, 0, 0.26, 0.72],
+                    [-0.28, 2.66, -0.05, 0, 0.58, 0.22, 0.66],
+                    [0.28, 2.66, -0.05, 0, -0.58, 0.22, 0.66],
+                    [-0.34, 2.44, -0.1, 0.2, 0.88, 0.19, 0.56],
+                    [0.34, 2.44, -0.1, 0.2, -0.88, 0.19, 0.56],
+                    [0, 2.55, -0.32, -0.7, 0, 0.22, 0.62]
+                ];
+                spikeConfigs.forEach(([sx, sy, sz, rx, rz, rad, h]) => {
+                    const sp = new THREE.Mesh(new THREE.ConeGeometry(rad, h, 8), hairMat);
+                    sp.position.set(sx, sy, sz);
+                    sp.rotation.set(rx, 0, rz);
+                    g.add(sp);
+                });
+                // Mechones frontales cayendo sobre la frente
+                [-0.08, 0.1].forEach((bx, bi) => {
+                    const bang = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.3, 6), hairMat);
+                    bang.position.set(bx, 2.38, 0.35);
+                    bang.rotation.x = 2.65;
+                    bang.rotation.z = bi === 0 ? 0.22 : -0.26;
+                    g.add(bang);
+                });
             }
-            // Mechón frontal icónico
-            const frontBang = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.32, 5), hairMat);
-            frontBang.position.set(0.08, 2.34, 0.32);
-            frontBang.rotation.x = 2.65;
-            frontBang.rotation.z = -0.25;
-            g.add(frontBang);
         }
 
-        // Visor / Scouter
+        // Scouter fiel de Dragon Ball (auricular en oreja izquierda + lente translúcida sobre el ojo)
         if (faceItem) {
-            const visor = new THREE.Mesh(
-                new THREE.BoxGeometry(0.67, 0.15, 0.14),
-                new THREE.MeshStandardMaterial({ color: faceItem.color, emissive: faceItem.color, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 })
+            const earUnit = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.11, 0.11, 0.09, 14),
+                new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.4 })
             );
-            visor.position.set(0, 2.17, 0.28);
-            g.add(visor);
+            earUnit.rotation.z = Math.PI / 2;
+            earUnit.position.set(0.41, 2.15, 0.04);
+
+            const lens = new THREE.Mesh(
+                new THREE.BoxGeometry(0.24, 0.13, 0.04),
+                new THREE.MeshStandardMaterial({ color: faceItem.color, emissive: faceItem.color, emissiveIntensity: 0.55, transparent: true, opacity: 0.78 })
+            );
+            lens.position.set(0.18, 2.16, 0.39);
+            g.add(earUnit, lens);
         }
 
-        // Espalda: Espada Z con empuñadura o Nube Kinton
+        // Accesorios de espalda fieles a Dragon Ball (Nube Kinton con estela o Espada Z)
         if (backItem) {
             if (backItem.style === 'cloud' || backItem.id === 'back_kinton') {
-                const cloudMat = new THREE.MeshStandardMaterial({ color: backItem.color, roughness: 0.4 });
-                [-0.25, 0, 0.25].forEach((cx, idx) => {
-                    const puff = new THREE.Mesh(new THREE.SphereGeometry(idx === 1 ? 0.34 : 0.25, 12, 12), cloudMat);
-                    puff.position.set(cx, 0.08, 0);
+                const cloudMat = new THREE.MeshStandardMaterial({ color: backItem.color, roughness: 0.35, emissive: backItem.color, emissiveIntensity: 0.12 });
+                [
+                    [-0.32, 0.04, 0, 0.26],
+                    [0, 0.08, 0.05, 0.36],
+                    [0.32, 0.04, 0, 0.26],
+                    [-0.18, 0.02, -0.28, 0.22],
+                    [0.18, 0.02, -0.28, 0.22],
+                    [0, 0.0, -0.52, 0.17]
+                ].forEach(([cx, cy, cz, cr]) => {
+                    const puff = new THREE.Mesh(new THREE.SphereGeometry(cr, 14, 14), cloudMat);
+                    puff.position.set(cx, cy, cz);
                     g.add(puff);
                 });
             } else {
                 const blade = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.16, 1.32, 0.09),
-                    new THREE.MeshStandardMaterial({ color: backItem.color, metalness: 0.65, roughness: 0.2 })
+                    new THREE.BoxGeometry(0.14, 1.36, 0.07),
+                    new THREE.MeshStandardMaterial({ color: backItem.color, metalness: 0.72, roughness: 0.18 })
                 );
-                blade.position.set(0, 1.52, -0.31);
-                blade.rotation.z = 0.45;
-                const hilt = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.36, 0.1, 0.12),
-                    new THREE.MeshStandardMaterial({ color: 0xffd60a, metalness: 0.7 })
+                blade.position.set(0, 1.54, -0.34);
+                blade.rotation.z = 0.48;
+                const guard = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.38, 0.09, 0.12),
+                    new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.75 })
                 );
-                hilt.position.set(-0.24, 1.98, -0.31);
-                hilt.rotation.z = 0.45;
-                g.add(blade, hilt);
+                guard.position.set(-0.26, 2.02, -0.34);
+                guard.rotation.z = 0.48;
+                const grip = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.045, 0.045, 0.28, 10),
+                    new THREE.MeshStandardMaterial({ color: 0x7f1d1d })
+                );
+                grip.position.set(-0.35, 2.18, -0.34);
+                grip.rotation.z = 0.48;
+                g.add(blade, guard, grip);
             }
         }
 
-        // Aura de Ki con aro energético y esferas ascendentes
+        // Aura de Ki fiel al anime (llamaradas envolventes + esferas de energía)
         if (auraItem) {
             const auraGroup = new THREE.Group();
             auraGroup.name = 'auraGroup';
-            const auraMat = new THREE.MeshBasicMaterial({ color: auraItem.color, transparent: true, opacity: 0.32, wireframe: true });
-            const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.18, 2.75, 16, 1, true), auraMat);
-            ring.position.y = 1.38;
-            auraGroup.add(ring);
+            const auraMat = new THREE.MeshBasicMaterial({ color: auraItem.color, transparent: true, opacity: 0.28, side: THREE.DoubleSide });
+            const innerCone = new THREE.Mesh(new THREE.ConeGeometry(0.95, 2.85, 16, 1, true), auraMat);
+            innerCone.position.y = 1.42;
+            auraGroup.add(innerCone);
 
-            const orbMat = new THREE.MeshBasicMaterial({ color: auraItem.color });
-            for (let p = 0; p < 6; p++) {
-                const orb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), orbMat);
-                const ang = (p / 6) * Math.PI * 2;
-                orb.position.set(Math.cos(ang) * 0.85, 0.4 + p * 0.4, Math.sin(ang) * 0.85);
+            const wireMat = new THREE.MeshBasicMaterial({ color: auraItem.color, transparent: true, opacity: 0.35, wireframe: true });
+            const outerShell = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 1.15, 2.75, 14, 1, true), wireMat);
+            outerShell.position.y = 1.38;
+            auraGroup.add(outerShell);
+
+            const orbMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            for (let p = 0; p < 8; p++) {
+                const orb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), orbMat);
+                const ang = (p / 8) * Math.PI * 2;
+                orb.position.set(Math.cos(ang) * 0.85, 0.35 + p * 0.32, Math.sin(ang) * 0.85);
                 orb.userData = { orb: true };
                 auraGroup.add(orb);
             }
@@ -1766,7 +1650,7 @@ const avatar3D = {
     }
 };
 
-/* ==================== MUNDO 3D TENKAICHI BUDOKAI (FIEL AL ANIME DBZ) ==================== */
+/* ==================== MUNDO 3D BUDOKAI TENKAICHI (DETALLE MÁXIMO) ==================== */
 const dbzWorld = {
     scene: null,
     camera: null,
@@ -1786,63 +1670,111 @@ const dbzWorld = {
 
     createTatamiTexture() {
         const canvas = document.createElement('canvas');
-        canvas.width = 512;
-        canvas.height = 512;
+        canvas.width = 1024;
+        canvas.height = 1024;
         const ctx = canvas.getContext('2d');
 
-        // Color piedra/arenisca clásica del Tenkaichi Budokai
-        ctx.fillStyle = '#efe3c2';
-        ctx.fillRect(0, 0, 512, 512);
+        // Piedra arenisca clásica del Tenkaichi Budokai
+        ctx.fillStyle = '#efe2bf';
+        ctx.fillRect(0, 0, 1024, 1024);
 
-        // Cuadrícula de losas del tatami (8x8)
-        const tiles = 8;
-        const step = 512 / tiles;
+        const tiles = 10;
+        const step = 1024 / tiles;
         for (let r = 0; r < tiles; r++) {
             for (let c = 0; c < tiles; c++) {
-                ctx.fillStyle = (r + c) % 2 === 0 ? '#f3e8c8' : '#e6d5ab';
-                ctx.fillRect(c * step + 2, r * step + 2, step - 4, step - 4);
-                ctx.strokeStyle = '#bda97e';
-                ctx.lineWidth = 2;
+                ctx.fillStyle = (r + c) % 2 === 0 ? '#f4e9ca' : '#e5d3a7';
+                ctx.fillRect(c * step + 3, r * step + 3, step - 6, step - 6);
+                ctx.strokeStyle = '#b9a374';
+                ctx.lineWidth = 3;
                 ctx.strokeRect(c * step, r * step, step, step);
             }
         }
 
-        // Línea blanca icónica de borde de ring (Fuera de combate)
+        // Emblema circular central grabado en el tatami
+        ctx.save();
+        ctx.translate(512, 512);
+        ctx.strokeStyle = 'rgba(161, 134, 84, 0.55)';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(0, 0, 175, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 145, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(161, 134, 84, 0.42)';
+        ctx.font = 'bold 120px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('武', 0, 8);
+        ctx.restore();
+
+        // Línea blanca icónica de fuera de combate
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 14;
-        ctx.strokeRect(18, 18, 476, 476);
+        ctx.lineWidth = 22;
+        ctx.strokeRect(28, 28, 968, 968);
 
         const tex = new THREE.CanvasTexture(canvas);
         tex.anisotropy = 4;
         return tex;
     },
 
+    createTempleBannerTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#991b1b';
+        ctx.fillRect(0, 0, 512, 128);
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(8, 8, 496, 112);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = 'bold 42px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('天下一武道会', 256, 66);
+        return new THREE.CanvasTexture(c);
+    },
+
     buildOrientalTower(x, z) {
         const tower = new THREE.Group();
-        const pillarMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
-        const redTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
-        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6, roughness: 0.25 });
+        const pillarMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
+        const redTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.65, roughness: 0.22 });
+        const lanternMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
 
-        const base = new THREE.Mesh(new THREE.BoxGeometry(2.2, 6.2, 2.2), pillarMat);
-        base.position.y = 3.1;
-        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.5, 2.35), redTrimMat);
-        stripe.position.y = 5.6;
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.7, 2.8), redTrimMat);
+        plinth.position.y = 0.35;
+        const base = new THREE.Mesh(new THREE.BoxGeometry(2.3, 6.2, 2.3), pillarMat);
+        base.position.y = 3.6;
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.55, 2.48), redTrimMat);
+        stripe.position.y = 6.2;
 
-        // Tejado oriental escalonado rojo
-        const roof1 = new THREE.Mesh(new THREE.ConeGeometry(2.5, 1.4, 4), redTrimMat);
-        roof1.position.y = 6.7;
+        // Tejado oriental escalonado en 3 niveles
+        const roof1 = new THREE.Mesh(new THREE.ConeGeometry(2.8, 1.4, 4), redTrimMat);
+        roof1.position.y = 7.3;
         roof1.rotation.y = Math.PI / 4;
-        const roof2 = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.1, 4), redTrimMat);
-        roof2.position.y = 7.6;
+        const roof2 = new THREE.Mesh(new THREE.ConeGeometry(2.0, 1.15, 4), redTrimMat);
+        roof2.position.y = 8.25;
         roof2.rotation.y = Math.PI / 4;
+        const roof3 = new THREE.Mesh(new THREE.ConeGeometry(1.25, 0.9, 4), goldMat);
+        roof3.position.y = 9.05;
+        roof3.rotation.y = Math.PI / 4;
 
-        // Mástil y banderín amarillo del Torneo
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.2, 8), goldMat);
-        pole.position.y = 8.9;
-        const banner = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.65, 0.06), goldMat);
-        banner.position.set(0.68, 9.4, 0);
+        // Farolillos rojos colgantes en las esquinas del tejado
+        [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]].forEach(([lx, lz]) => {
+            const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), lanternMat);
+            lantern.position.set(lx, 6.35, lz);
+            tower.add(lantern);
+        });
 
-        tower.add(base, stripe, roof1, roof2, pole, banner);
+        // Mástil y banderín del Torneo
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.4, 8), goldMat);
+        pole.position.y = 10.2;
+        const banner = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.72, 0.06), goldMat);
+        banner.position.set(0.78, 10.8, 0);
+
+        tower.add(plinth, base, stripe, roof1, roof2, roof3, pole, banner);
         tower.position.set(x, -1.2, z);
         return tower;
     },
@@ -1850,21 +1782,21 @@ const dbzWorld = {
     buildPalmTree(x, z) {
         const tree = new THREE.Group();
         const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
-        const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.65 });
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.6 });
 
-        for (let i = 0; i < 6; i++) {
-            const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - i * 0.015, 0.28 - i * 0.015, 1.1, 8), trunkMat);
-            seg.position.set(Math.sin(i * 0.15) * 0.25, i * 1.0, 0);
+        for (let i = 0; i < 7; i++) {
+            const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.22 - i * 0.014, 0.28 - i * 0.014, 1.05, 10), trunkMat);
+            seg.position.set(Math.sin(i * 0.16) * 0.28, i * 0.96, 0);
             seg.rotation.z = -0.06;
             tree.add(seg);
         }
 
-        for (let l = 0; l < 7; l++) {
-            const leaf = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 0.55), leafMat);
-            const ang = (l / 7) * Math.PI * 2;
-            leaf.position.set(Math.cos(ang) * 1.1, 5.7, Math.sin(ang) * 1.1);
+        for (let l = 0; l < 8; l++) {
+            const leaf = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.11, 0.56), leafMat);
+            const ang = (l / 8) * Math.PI * 2;
+            leaf.position.set(Math.cos(ang) * 1.15, 6.35, Math.sin(ang) * 1.15);
             leaf.rotation.y = -ang;
-            leaf.rotation.z = -0.35;
+            leaf.rotation.z = -0.36;
             tree.add(leaf);
         }
 
@@ -1879,9 +1811,9 @@ const dbzWorld = {
         if (!this.initialized) {
             this.scene = new THREE.Scene();
             this.scene.background = new THREE.Color('#38bdf8');
-            this.scene.fog = new THREE.Fog('#bae6fd', 32, 95);
+            this.scene.fog = new THREE.Fog('#bae6fd', 36, 115);
 
-            this.camera = new THREE.PerspectiveCamera(54, (container.clientWidth || 340) / (container.clientHeight || 380), 0.1, 180);
+            this.camera = new THREE.PerspectiveCamera(54, (container.clientWidth || 340) / (container.clientHeight || 380), 0.1, 200);
             this.renderer = new THREE.WebGLRenderer({ antialias: true });
             this.renderer.setSize(container.clientWidth || 340, container.clientHeight || 380);
             this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1901,15 +1833,15 @@ const dbzWorld = {
                 this.camLastX = e.clientX;
             });
 
-            this.scene.add(new THREE.AmbientLight(0xffffff, 0.88));
-            const sun = new THREE.DirectionalLight(0xfffbeb, 1.0);
-            sun.position.set(15, 28, 18);
+            this.scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+            const sun = new THREE.DirectionalLight(0xfffbeb, 1.05);
+            sun.position.set(16, 32, 20);
             this.scene.add(sun);
 
-            // Tatami elevado con textura de losas cuadradas del anime
+            // Tatami elevado con textura de losas cuadradas + emblema 武 del Budokai Tenkaichi
             const tatamiTex = this.createTatamiTexture();
-            const arenaSideMat = new THREE.MeshStandardMaterial({ color: 0xd6c398, roughness: 0.75 });
-            const arenaTopMat = new THREE.MeshStandardMaterial({ map: tatamiTex, roughness: 0.65 });
+            const arenaSideMat = new THREE.MeshStandardMaterial({ color: 0xd6c398, roughness: 0.72 });
+            const arenaTopMat = new THREE.MeshStandardMaterial({ map: tatamiTex, roughness: 0.62 });
             const arenaBase = new THREE.Mesh(
                 new THREE.BoxGeometry(24, 1.2, 24),
                 [arenaSideMat, arenaSideMat, arenaTopMat, arenaSideMat, arenaSideMat, arenaSideMat]
@@ -1917,79 +1849,153 @@ const dbzWorld = {
             arenaBase.position.y = -0.6;
             this.scene.add(arenaBase);
 
-            // Césped exterior del recinto + Mar tropical de la Isla Papaya al fondo
+            // Escalinata trasera de acceso desde el templo al tatami (icónica del anime)
+            for (let st = 0; st < 4; st++) {
+                const stepMesh = new THREE.Mesh(
+                    new THREE.BoxGeometry(5.2, 0.3, 1.1),
+                    arenaSideMat
+                );
+                stepMesh.position.set(0, -1.05 + st * 0.3, -14.2 + st * 0.7);
+                this.scene.add(stepMesh);
+            }
+
+            // Césped exterior del estadio + Arena de playa + Mar tropical de Isla Papaya
             const grass = new THREE.Mesh(
-                new THREE.PlaneGeometry(88, 88),
+                new THREE.PlaneGeometry(82, 82),
                 new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.9 })
             );
             grass.rotation.x = -Math.PI / 2;
             grass.position.y = -1.21;
             this.scene.add(grass);
 
+            const beach = new THREE.Mesh(
+                new THREE.PlaneGeometry(108, 108),
+                new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.85 })
+            );
+            beach.rotation.x = -Math.PI / 2;
+            beach.position.y = -1.26;
+            this.scene.add(beach);
+
             const ocean = new THREE.Mesh(
-                new THREE.PlaneGeometry(240, 240),
-                new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
+                new THREE.PlaneGeometry(260, 260),
+                new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.28 })
             );
             ocean.rotation.x = -Math.PI / 2;
             ocean.position.y = -1.35;
             this.scene.add(ocean);
 
-            // Las 4 torres orientales rojas en las esquinas del tatami
-            [[-13.2, -13.2], [13.2, -13.2], [-13.2, 13.2], [13.2, 13.2]].forEach(([tx, tz]) => {
+            // Nubes blancas flotando en el cielo de Isla Papaya
+            const cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            [[-28, 22, -45], [22, 25, -50], [0, 28, -60], [-36, 20, 15], [36, 21, 12]].forEach(([cx, cy, cz]) => {
+                const cl = new THREE.Group();
+                [[-1.8, 0, 0, 1.8], [0, 0.5, 0, 2.4], [1.9, 0, 0, 1.7]].forEach(([ox, oy, oz, r]) => {
+                    const p = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 10), cloudMat);
+                    p.position.set(ox, oy, oz);
+                    cl.add(p);
+                });
+                cl.position.set(cx, cy, cz);
+                this.scene.add(cl);
+            });
+
+            // Las 4 torres orientales rojas con farolillos en las esquinas del tatami
+            [[-13.5, -13.5], [13.5, -13.5], [-13.5, 13.5], [13.5, 13.5]].forEach(([tx, tz]) => {
                 this.scene.add(this.buildOrientalTower(tx, tz));
             });
 
-            // Templo icónico de inscripción "Tenkaichi Budokai" al fondo
+            // Gran Templo de Inscripción "天下一武道会" (Tenkaichi Budokai) al fondo
             const templeGroup = new THREE.Group();
             const templeWall = new THREE.Mesh(
-                new THREE.BoxGeometry(18, 5.5, 4.5),
-                new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 })
+                new THREE.BoxGeometry(20, 6.2, 5.2),
+                new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.55 })
             );
-            templeWall.position.y = 2.75;
-            const templeRoof = new THREE.Mesh(
-                new THREE.BoxGeometry(20.5, 1.3, 6.2),
-                new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.4 })
+            templeWall.position.y = 3.1;
+            const templeRoof1 = new THREE.Mesh(
+                new THREE.BoxGeometry(22.5, 1.2, 6.8),
+                new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.38 })
             );
-            templeRoof.position.y = 6.1;
+            templeRoof1.position.y = 6.7;
+            const templeRoof2 = new THREE.Mesh(
+                new THREE.BoxGeometry(15.5, 1.1, 4.8),
+                new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.38 })
+            );
+            templeRoof2.position.y = 7.75;
             const gateArch = new THREE.Mesh(
-                new THREE.BoxGeometry(4.2, 3.6, 4.8),
-                new THREE.MeshStandardMaterial({ color: 0x1e293b })
+                new THREE.BoxGeometry(4.8, 4.0, 5.4),
+                new THREE.MeshStandardMaterial({ color: 0x0f172a })
             );
-            gateArch.position.y = 1.8;
-            const emblem = new THREE.Mesh(
-                new THREE.CylinderGeometry(1.3, 1.3, 0.3, 24),
-                new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.5 })
+            gateArch.position.y = 2.0;
+
+            const bannerBoard = new THREE.Mesh(
+                new THREE.BoxGeometry(7.2, 1.6, 0.35),
+                new THREE.MeshBasicMaterial({ map: this.createTempleBannerTexture() })
             );
-            emblem.rotation.x = Math.PI / 2;
-            emblem.position.set(0, 4.6, 2.3);
-            templeGroup.add(templeWall, templeRoof, gateArch, emblem);
-            templeGroup.position.set(0, -1.2, -21);
+            bannerBoard.position.set(0, 5.1, 2.7);
+
+            // Columnas rojas en la entrada del templo
+            [-3.2, 3.2].forEach((px) => {
+                const col = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.32, 0.35, 6.2, 14),
+                    new THREE.MeshStandardMaterial({ color: 0xdc2626 })
+                );
+                col.position.set(px, 3.1, 2.65);
+                templeGroup.add(col);
+            });
+
+            templeGroup.add(templeWall, templeRoof1, templeRoof2, gateArch, bannerBoard);
+            templeGroup.position.set(0, -1.2, -21.5);
             this.scene.add(templeGroup);
 
-            // Gradas laterales con espectadores animados
-            const standMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.8 });
-            const crowdColors = [0xef4444, 0x3b82f6, 0xfacc15, 0x10b981, 0xec4899, 0xf8fafc];
+            // Gong gigante dorado del anunciador en un lateral del tatami
+            const gongGroup = new THREE.Group();
+            const gPostMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c });
+            const gL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.4, 10), gPostMat);
+            gL.position.set(-1.1, 1.7, 0);
+            const gR = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.4, 10), gPostMat);
+            gR.position.set(1.1, 1.7, 0);
+            const gTop = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.25, 0.25), gPostMat);
+            gTop.position.set(0, 3.4, 0);
+            const gongDisc = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.95, 0.95, 0.12, 28),
+                new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 })
+            );
+            gongDisc.rotation.x = Math.PI / 2;
+            gongDisc.position.set(0, 2.0, 0);
+            gongGroup.add(gL, gR, gTop, gongDisc);
+            gongGroup.position.set(-14.2, -1.2, -4.5);
+            gongGroup.rotation.y = Math.PI / 2.6;
+            this.scene.add(gongGroup);
+
+            // Gradas escalonadas en 3 niveles llenas de espectadores animados
+            const standMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.78 });
+            const crowdColors = [0xef4444, 0x3b82f6, 0xfacc15, 0x10b981, 0xec4899, 0xf8fafc, 0xf97316];
             this.crowdMeshes = [];
 
-            [-19, 19].forEach((sx) => {
-                const stand = new THREE.Mesh(new THREE.BoxGeometry(4.5, 3.2, 24), standMat);
-                stand.position.set(sx, 0.4, 0);
-                this.scene.add(stand);
+            [-19.5, 19.5].forEach((sx) => {
+                const dirSign = sx < 0 ? 1 : -1;
+                for (let tier = 0; tier < 3; tier++) {
+                    const tierW = 2.2;
+                    const tierH = 1.3 + tier * 1.1;
+                    const offsetX = sx - dirSign * (2.2 - tier * 2.1);
+                    const bench = new THREE.Mesh(new THREE.BoxGeometry(tierW, tierH, 26), standMat);
+                    bench.position.set(offsetX, -1.2 + tierH / 2, 0);
+                    this.scene.add(bench);
 
-                for (let zRow = -10; zRow <= 10; zRow += 2.2) {
-                    const spec = new THREE.Mesh(
-                        new THREE.BoxGeometry(0.65, 1.15, 0.65),
-                        new THREE.MeshStandardMaterial({ color: crowdColors[Math.abs(Math.round(zRow + sx)) % crowdColors.length] })
-                    );
-                    spec.position.set(sx + (sx < 0 ? 0.9 : -0.9), 2.55, zRow);
-                    spec.userData = { baseY: 2.55, phase: zRow * 0.7 };
-                    this.scene.add(spec);
-                    this.crowdMeshes.push(spec);
+                    for (let zRow = -11.5; zRow <= 11.5; zRow += 1.7) {
+                        const spec = new THREE.Mesh(
+                            new THREE.CylinderGeometry(0.28, 0.34, 1.05, 10),
+                            new THREE.MeshStandardMaterial({ color: crowdColors[Math.abs(Math.round(zRow * 3 + tier + sx)) % crowdColors.length] })
+                        );
+                        const baseY = -1.2 + tierH + 0.52;
+                        spec.position.set(offsetX, baseY, zRow);
+                        spec.userData = { baseY, phase: zRow * 0.8 + tier };
+                        this.scene.add(spec);
+                        this.crowdMeshes.push(spec);
+                    }
                 }
             });
 
-            // Palmeras tropicales alrededor del estadio
-            [[-24, -18], [24, -18], [-25, 16], [25, 16], [-14, 23], [14, 23]].forEach(([px, pz]) => {
+            // Palmeras tropicales alrededor del recinto
+            [[-25, -19], [25, -19], [-26, 16], [26, 16], [-15, 24], [15, 24]].forEach(([px, pz]) => {
                 this.scene.add(this.buildPalmTree(px, pz));
             });
 
@@ -2915,7 +2921,7 @@ const app = {
         if (cardEl) cardEl.classList.add('active');
         const modeTitle = cardEl ? cardEl.querySelector('.mode-name').textContent : mode;
         const activePill = document.getElementById('active-mode-pill');
-        if (activePill) activePill.textContent = 'Modo: ' + modeTitle;
+        if (activePill) activePill.textContent = modeTitle + ' ▾';
         const duelPanel = document.getElementById('artist-duel-panel');
         if (duelPanel) duelPanel.style.display = mode === 'artist_duel' ? 'block' : 'none';
         if (mode !== 'artist_duel') {
