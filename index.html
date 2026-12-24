@@ -49,7 +49,6 @@
             overflow-x: hidden;
         }
 
-        /* Header compacto y limpio */
         .app-header {
             position: sticky;
             top: 0;
@@ -145,7 +144,6 @@
             color: #e9d5ff;
         }
 
-        /* Contenedor Principal */
         .container {
             max-width: 780px;
             margin: 0 auto;
@@ -166,7 +164,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Banners Adsterra integrados en zonas de descanso */
         .ad-slot-wrapper {
             margin: 12px auto;
             display: flex;
@@ -189,7 +186,6 @@
             margin-bottom: 2px;
         }
 
-        /* Caja Principal de Juego (Limpia y directa) */
         .hero-play-card {
             background: linear-gradient(160deg, #132238 0%, #0d1526 100%);
             border: 1.5px solid rgba(30, 215, 96, 0.35);
@@ -213,7 +209,6 @@
             letter-spacing: -0.4px;
         }
 
-        /* Selector de Dificultad */
         .difficulty-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -261,7 +256,6 @@
             box-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
         }
 
-        /* Botón Grande de Elegir Modo de Juego */
         .big-mode-selector-btn {
             width: 100%;
             background: linear-gradient(135deg, rgba(0, 245, 212, 0.14), rgba(168, 85, 247, 0.16));
@@ -318,7 +312,6 @@
             white-space: nowrap;
         }
 
-        /* Buscador + Botón Jugar */
         .search-play-row {
             display: flex;
             gap: 8px;
@@ -361,7 +354,6 @@
             transform: scale(0.96);
         }
 
-        /* Chips de búsqueda rápida */
         .quick-chips {
             display: flex;
             flex-wrap: wrap;
@@ -385,7 +377,6 @@
             border-color: rgba(30, 215, 96, 0.45);
         }
 
-        /* Portales estilo Fortnite (3 Accesos Grandes y Claros) */
         .portals-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -445,7 +436,6 @@
             display: block;
         }
 
-        /* Cajón desplegable de los 13 Modos de Juego */
         .modes-drawer {
             display: none;
             background: var(--bg-card);
@@ -540,7 +530,6 @@
             line-height: 1.3;
         }
 
-        /* Tarjetas de sección general */
         .section-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -564,7 +553,6 @@
             gap: 8px;
         }
 
-        /* Playlists de Spotify */
         .playlists-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -607,7 +595,6 @@
             color: var(--text-muted);
         }
 
-        /* Arena de Quiz */
         .quiz-arena-card {
             background: linear-gradient(170deg, #111c30 0%, #090e1a 100%);
             border: 1.5px solid rgba(0, 245, 212, 0.3);
@@ -731,7 +718,6 @@
             cursor: pointer;
         }
 
-        /* Canvas 3D Avatar & Torneo */
         .canvas-3d-wrap {
             width: 100%;
             height: 360px;
@@ -750,7 +736,6 @@
             display: block;
         }
 
-        /* Controles táctiles del Torneo 3D */
         .tournament-hud {
             position: absolute;
             inset: 0;
@@ -844,7 +829,6 @@
             box-shadow: 0 4px 14px rgba(251, 146, 60, 0.45);
         }
 
-        /* Tienda Avatar 3D */
         .cat-tabs {
             display: flex;
             gap: 6px;
@@ -921,7 +905,6 @@
             color: #04130a;
         }
 
-        /* Ranking y Amigos */
         .leaderboard-row {
             display: flex;
             align-items: center;
@@ -938,7 +921,6 @@
             background: rgba(30, 215, 96, 0.1);
         }
 
-        /* Barra de Navegación Inferior */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -974,7 +956,6 @@
             font-size: 20px;
         }
 
-        /* Modales */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -1013,7 +994,6 @@
             line-height: 1.4;
         }
 
-        /* Toast flotante */
         .toast-banner {
             position: fixed;
             top: 66px;
@@ -1043,7 +1023,6 @@
 </head>
 <body>
 
-    <!-- Toast de notificaciones -->
     <div id="toastBanner" class="toast-banner"></div>
 
     <!-- Cabecera Superior -->
@@ -1070,7 +1049,7 @@
         <!-- ==================== VISTA 1: INICIO ==================== -->
         <section id="view-home" class="view-section active">
 
-            <!-- Banner Superior Adsterra (zona de descanso) -->
+            <!-- Banner Superior Adsterra -->
             <div class="ad-slot-wrapper" data-adsterra-slot="top-home">
                 <span class="ad-label">Publicidad</span>
             </div>
@@ -1127,7 +1106,7 @@
                     <button class="btn-play-primary" onclick="app.startQuickSearch()">▶ JUGAR</button>
                 </div>
 
-                <!-- Accesos rápidos sin repetición -->
+                <!-- Accesos rápidos -->
                 <div class="quick-chips">
                     <button class="chip-btn" onclick="app.playPreset('Milo J')">🎤 Milo J</button>
                     <button class="chip-btn" onclick="app.playPreset('Quevedo')">🎤 Quevedo</button>
@@ -1161,7 +1140,7 @@
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-title">🎧 Tus Playlists de Spotify</div>
-                    <button class="btn-secondary" onclick="app.handleSpotifyHeaderClick()">Conectar / Actualizar</button>
+                    <button class="btn-secondary" onclick="app.startSpotifyOAuth()">Conectar / Actualizar</button>
                 </div>
                 <div id="spotifyPlaylistsContainer">
                     <p style="font-size:13px;color:var(--text-muted);line-height:1.4;">
@@ -1342,24 +1321,8 @@
         </div>
     </div>
 
-    <!-- Modal Spotify Config / Ayuda -->
-    <div id="spotifyModal" class="modal-backdrop" onclick="if(event.target===this) app.closeModals()">
-        <div class="modal-box">
-            <div class="modal-title">🎧 Conexión Oficial con Spotify</div>
-            <p class="modal-desc">Conecta tu Spotify para cargar tus playlists privadas y públicas. Si cambiaste el Client ID en tu panel de Spotify Developer, puedes actualizarlo aquí:</p>
-            <input id="spotifyClientIdInput" class="search-input" style="width:100%;margin-bottom:10px;font-size:13px;" type="text" placeholder="Spotify Client ID">
-            <div style="font-size:11px;color:var(--accent-cyan);margin-bottom:14px;word-break:break-all;">
-                Redirect URI requerida en Spotify:<br><strong id="spotifyRedirectDisplay"></strong>
-            </div>
-            <div style="display:flex;gap:8px;">
-                <button class="btn-play-primary" style="flex:1;justify-content:center;padding:12px;" onclick="app.saveAndConnectSpotify()">Conectar Spotify</button>
-                <button class="btn-secondary" onclick="app.closeModals()">Cerrar</button>
-            </div>
-        </div>
-    </div>
-
 <script>
-const DEFAULT_SPOTIFY_CLIENT_ID = '8f3e4a9b2c1d4e6f9a0b3c5d7e8f1a2b';
+const SPOTIFY_CLIENT_ID = '34997a5489404b8e806435e733b11b31';
 const MONETAG_DIRECT_LINK = 'https://otieu.com/4/9158102';
 
 // Los 13 Modos de Juego completos
@@ -1379,7 +1342,6 @@ const GAME_MODES = [
     { id: 'hardcore', name: 'Modo Dios Musical', icon: '👑', tag: 'Leyenda', cat: 'pro', desc: '4 segundos, sin pistas y triple recompensa.' }
 ];
 
-// Escalera de Rangos
 const RANKS_LADDER = [
     { name: '🥉 Bronce', minXP: 0 },
     { name: '🥈 Plata', minXP: 500 },
@@ -1392,14 +1354,12 @@ const RANKS_LADDER = [
     { name: '👑 Dios de la Música', minXP: 60000 }
 ];
 
-// Artistas reales por género para distractores 100% reales y sin repeticiones
 const GENRE_ARTISTS_POOL = {
-    urbano: ['Milo J', 'Quevedo', 'Bad Bunny', 'Feid', 'Rauw Alejandro', 'Duki', 'Trueno', 'Nicki Nicole', 'Bizarrap', 'Myke Towers', 'Saiko', 'Karol G', 'Eladio Carrión', ' Mora', 'Jhayco', 'Lit Killah', 'Tiago PZK', 'Anuel AA'],
+    urbano: ['Milo J', 'Quevedo', 'Bad Bunny', 'Feid', 'Rauw Alejandro', 'Duki', 'Trueno', 'Nicki Nicole', 'Bizarrap', 'Myke Towers', 'Saiko', 'Karol G', 'Eladio Carrión', 'Mora', 'Jhayco', 'Lit Killah', 'Tiago PZK', 'Anuel AA'],
     pop: ['Aitana', 'Rosalía', 'Sebastián Yatra', 'Morat', 'Manuel Turizo', 'Tini', 'Shakira', 'Camilo', 'Lola Índigo', 'Rels B', 'Dani Martín', 'Pablo Alborán', 'Dua Lipa', 'The Weeknd', 'Taylor Swift', 'Bruno Mars'],
     anime: ['Hironobu Kageyama', 'Masako Nozawa', 'FLOW', 'Asian Kung-Fu Generation', 'LiSA', 'Kenshi Yonezu', 'YOASOBI', 'Creepy Nuts', 'Ado', 'Hiroyuki Sawano', 'JAM Project', 'Takayoshi Tanimoto']
 };
 
-// Generador de los 556 ítems del Catálogo Avatar 3D
 const CATALOG_ITEMS = (() => {
     const categories = [
         { id: 'hair', label: '💇 Peinados', basePrice: 120 },
@@ -1481,8 +1441,7 @@ const app = {
             { name: 'Vegeta Prince', handle: '@vegeta', xp: 3850 },
             { name: 'Milo J Fan', handle: '@miloj_arg', xp: 1620 }
         ],
-        spotifyToken: null,
-        spotifyClientId: DEFAULT_SPOTIFY_CLIENT_ID
+        spotifyToken: null
     },
 
     quiz: {
@@ -1762,7 +1721,6 @@ const app = {
         const encoded = encodeURIComponent(term);
         const url = `https://itunes.apple.com/search?term=${encoded}&media=music&entity=song&country=ES&limit=${limit}`;
 
-        // 1. Intento directo fetch (ideal para Safari iOS y Chrome moderno)
         try {
             const res = await fetch(url);
             if (res.ok) {
@@ -1773,7 +1731,6 @@ const app = {
             }
         } catch (e) {}
 
-        // 2. Respaldo JSONP si CORS falla en algún navegador antiguo
         return new Promise((resolve) => {
             const cbName = 'itunes_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
             const script = document.createElement('script');
@@ -1819,7 +1776,7 @@ const app = {
                 let score = 0;
                 if (normArtist === normQ || normArtist.includes(normQ)) score += 10;
                 if (normTitle.includes(normQ)) score += 6;
-                if (!playedSet.has(String(r.trackId))) score += 8; // Priorizar canciones NO jugadas recientemente
+                if (!playedSet.has(String(r.trackId))) score += 8;
                 return {
                     id: String(r.trackId || (normTitle + '_' + normArtist)),
                     title: r.trackName.replace(/\(feat\..*?\)/gi, '').trim(),
@@ -1838,7 +1795,6 @@ const app = {
                 return true;
             });
 
-        // Ordenar por relevancia + canciones nuevas y mezclar ligeramente para variedad
         cleaned.sort((a, b) => (b.score + Math.random() * 4) - (a.score + Math.random() * 4));
         return cleaned;
     },
@@ -1893,7 +1849,6 @@ const app = {
         const pushIfUnique = (val) => {
             if (!val) return;
             const norm = this.normalizeText(val);
-            // Evitar también que un artista sea subcadena idéntica (ej: "Milo J" vs "Milo J & Bizarrap")
             for (const existing of usedNorm) {
                 if (existing === norm || (norm.length > 4 && existing.includes(norm)) || (existing.length > 4 && norm.includes(existing))) {
                     return;
@@ -1930,7 +1885,6 @@ const app = {
         this.quiz.currentTrack = track;
         this.quiz.answered = false;
 
-        // Registrar canción en historial para no repetirla en próximas partidas
         if (!this.state.playedTrackIds.includes(track.id)) {
             this.state.playedTrackIds.push(track.id);
             if (this.state.playedTrackIds.length > 150) {
@@ -1985,10 +1939,8 @@ const app = {
             <button class="option-btn" onclick="app.submitAnswer(this, '${opt.replace(/'/g, "\\'")}')">${opt}</button>
         `).join('');
 
-        // Reproducir audio
         this.playTrackPreview(track.preview);
 
-        // Temporizador según dificultad y modo
         let baseTime = this.state.difficulty === 'easy' ? 20 : (this.state.difficulty === 'hard' ? 8 : 15);
         if (mode === 'turbo5') baseTime = 5;
         if (mode === 'hardcore') baseTime = 4;
@@ -2105,7 +2057,7 @@ const app = {
         this.switchView('home');
     },
 
-    /* ==================== SPOTIFY OAUTH PKCE ==================== */
+    /* ==================== SPOTIFY OAUTH PKCE DIRECTO ==================== */
     generateRandomString(length) {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let res = '';
@@ -2126,7 +2078,7 @@ const app = {
     },
 
     getSpotifyRedirectUri() {
-        return window.location.origin + '/';
+        return window.location.origin + window.location.pathname;
     },
 
     handleSpotifyHeaderClick() {
@@ -2134,18 +2086,6 @@ const app = {
             this.fetchSpotifyUserAndPlaylists();
             return;
         }
-        document.getElementById('spotifyClientIdInput').value = this.state.spotifyClientId || DEFAULT_SPOTIFY_CLIENT_ID;
-        document.getElementById('spotifyRedirectDisplay').textContent = this.getSpotifyRedirectUri();
-        document.getElementById('spotifyModal').classList.add('open');
-    },
-
-    saveAndConnectSpotify() {
-        const cid = document.getElementById('spotifyClientIdInput').value.trim();
-        if (cid) {
-            this.state.spotifyClientId = cid;
-            this.saveState();
-        }
-        this.closeModals();
         this.startSpotifyOAuth();
     },
 
@@ -2165,7 +2105,7 @@ const app = {
             ].join(' ');
 
             const params = new URLSearchParams({
-                client_id: (this.state.spotifyClientId || DEFAULT_SPOTIFY_CLIENT_ID).trim(),
+                client_id: SPOTIFY_CLIENT_ID,
                 response_type: 'code',
                 redirect_uri: redirectUri,
                 code_challenge_method: 'S256',
@@ -2186,7 +2126,7 @@ const app = {
         const err = urlParams.get('error');
 
         if (err) {
-            window.history.replaceState({}, document.title, '/');
+            window.history.replaceState({}, document.title, window.location.pathname);
             this.showToast('⚠️ Conexión con Spotify cancelada.');
             return;
         }
@@ -2200,11 +2140,11 @@ const app = {
 
         const verifier = sessionStorage.getItem('spotify_pkce_verifier');
         const redirectUri = sessionStorage.getItem('spotify_redirect_uri') || this.getSpotifyRedirectUri();
-        window.history.replaceState({}, document.title, '/');
+        window.history.replaceState({}, document.title, window.location.pathname);
 
         try {
             const body = new URLSearchParams({
-                client_id: (this.state.spotifyClientId || DEFAULT_SPOTIFY_CLIENT_ID).trim(),
+                client_id: SPOTIFY_CLIENT_ID,
                 grant_type: 'authorization_code',
                 code,
                 redirect_uri: redirectUri,
@@ -2384,7 +2324,6 @@ const app = {
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, 256, 256);
 
-        // Cejas estilo Dragon Ball
         ctx.fillStyle = '#0f172a';
         ctx.beginPath();
         ctx.moveTo(56, 92); ctx.lineTo(110, 108); ctx.lineTo(106, 116); ctx.lineTo(52, 102);
@@ -2393,7 +2332,6 @@ const app = {
         ctx.moveTo(200, 92); ctx.lineTo(146, 108); ctx.lineTo(150, 116); ctx.lineTo(204, 102);
         ctx.fill();
 
-        // Ojos grandes expresivos estilo Wii / Anime con brillo
         [84, 172].forEach(cx => {
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
@@ -2411,7 +2349,6 @@ const app = {
             ctx.fill();
         });
 
-        // Sonrisa confiada
         ctx.strokeStyle = '#7c2d12';
         ctx.lineWidth = 4;
         ctx.beginPath();
@@ -2456,12 +2393,10 @@ const app = {
         const outfitMat = new THREE.MeshStandardMaterial({ color: outfitColor, roughness: 0.55 });
         const blueUnderMat = new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.6 });
 
-        // Torso estilo Wii suavizado
         const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.36, 0.95, 20), outfitMat);
         torso.position.y = 1.25;
         root.add(torso);
 
-        // Detalles del traje (Gi Tortuga con Kanji o Armadura Saiyan con hombreras)
         if (outfitItem && outfitItem.style === 'saiyan_armor') {
             const armorMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.3 });
             const goldPlateMat = new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.35 });
@@ -2477,7 +2412,6 @@ const app = {
             });
             root.add(chestPlate, ribGold);
         } else {
-            // Cinturón azul ondeante + Kanji Tortuga
             const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.14, 20), blueUnderMat);
             belt.position.y = 0.85;
             const kanjiBadge = new THREE.Mesh(
@@ -2488,7 +2422,6 @@ const app = {
             root.add(belt, kanjiBadge);
         }
 
-        // Cabeza redondeada estilo Wii Mii / Anime
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 28, 28), skinMat);
         head.position.y = 2.18;
         const facePlane = new THREE.Mesh(
@@ -2498,7 +2431,6 @@ const app = {
         facePlane.position.set(0, 2.16, 0.45);
         root.add(head, facePlane);
 
-        // Peinado Dragon Ball
         if (hairItem) {
             const hairMat = new THREE.MeshStandardMaterial({
                 color: hairItem.color,
@@ -2526,7 +2458,6 @@ const app = {
             });
         }
 
-        // Manos flotantes estilo Wii + Muñequeras + Botas
         const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
         leftHand.position.set(-0.62, 1.15, 0.12);
         const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 16), skinMat);
@@ -2549,7 +2480,6 @@ const app = {
             else root.userData.rightLeg = leg;
         });
 
-        // Accesorios: Scouter o Gafas Roshi
         if (accItem) {
             if (accItem.style === 'scouter') {
                 const ear = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.18), new THREE.MeshStandardMaterial({ color: '#e2e8f0' }));
@@ -2571,7 +2501,6 @@ const app = {
             }
         }
 
-        // Armas / Nube Kinton
         if (weapItem) {
             if (weapItem.style === 'kinton') {
                 const cloudMat = new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#eab308', emissiveIntensity: 0.25 });
@@ -2591,7 +2520,6 @@ const app = {
             }
         }
 
-        // Aura Ki
         if (auraItem) {
             const auraMesh = new THREE.Mesh(
                 new THREE.CylinderGeometry(0.75, 0.95, 2.8, 20, 1, true),
@@ -2775,7 +2703,6 @@ const app = {
             }
         }
 
-        // Borde interior blanco brillante + línea exterior amarilla de fuera de ring
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 26;
         ctx.strokeRect(32, 32, 960, 960);
@@ -2867,7 +2794,6 @@ const app = {
         sun.position.set(16, 28, 18);
         scene.add(sun);
 
-        // Océano de Isla Papaya + Suelo del Recinto
         const ocean = new THREE.Mesh(
             new THREE.PlaneGeometry(180, 180),
             new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
@@ -2883,7 +2809,6 @@ const app = {
         courtyard.position.y = -1.2;
         scene.add(courtyard);
 
-        // Tatami Cuadrado Oficial del Torneo Mundial (22x22)
         const tatami = new THREE.Mesh(
             new THREE.BoxGeometry(22, 1.2, 22),
             new THREE.MeshStandardMaterial({ map: this.createTatamiTexture(), roughness: 0.5 })
@@ -2891,12 +2816,10 @@ const app = {
         tatami.position.y = -0.6;
         scene.add(tatami);
 
-        // 4 Torres Orientales (2 altas flanqueando el templo + 2 delanteras)
         [[-12.5, -17.5, true], [12.5, -17.5, true], [-15.2, 14.2, false], [15.2, 14.2, false]].forEach(([tx, tz, isTall]) => {
             scene.add(this.buildOrientalTower(tx, tz, isTall));
         });
 
-        // Gran Edificio / Puerta del Torneo Mundial (Budokai Tenkaichi 3)
         const templeGroup = new THREE.Group();
         const templeWall = new THREE.Mesh(
             new THREE.BoxGeometry(21, 7.2, 5.5),
@@ -2947,7 +2870,6 @@ const app = {
         templeGroup.position.set(0, -1.2, -19.5);
         scene.add(templeGroup);
 
-        // Cabina del Anunciador del Torneo + Gong Dorado
         const boothGroup = new THREE.Group();
         const boothBase = new THREE.Mesh(
             new THREE.BoxGeometry(3.4, 2.6, 2.2),
@@ -2975,7 +2897,6 @@ const app = {
         boothGroup.rotation.y = Math.PI / 2.2;
         scene.add(boothGroup);
 
-        // Gradas laterales con público animado
         const crowdMeshes = [];
         [-17.8, 17.8].forEach((gx) => {
             const stand = new THREE.Mesh(
@@ -2996,7 +2917,6 @@ const app = {
             }
         });
 
-        // Jugador y Rival CPU en el Tatami
         const player = this.buildCharacterMesh();
         player.position.set(0, 0, 3.5);
         scene.add(player);
@@ -3021,7 +2941,6 @@ const app = {
             if (this.moveFlags.left) { t3.player.position.x -= speed; t3.player.rotation.y = -Math.PI / 2; moved = true; }
             if (this.moveFlags.right) { t3.player.position.x += speed; t3.player.rotation.y = Math.PI / 2; moved = true; }
 
-            // Gravedad y salto
             t3.player.position.y += t3.velY;
             if (t3.player.position.y > 0) {
                 t3.velY -= 0.018;
@@ -3030,24 +2949,20 @@ const app = {
                 t3.velY = 0;
             }
 
-            // Animación de pasos
             if (moved && t3.player.userData.leftLeg) {
                 const swing = Math.sin(Date.now() * 0.018) * 0.45;
                 t3.player.userData.leftLeg.rotation.x = swing;
                 t3.player.userData.rightLeg.rotation.x = -swing;
             }
 
-            // Detección de Ring Out (fuera del tatami 22x22 -> radio 10.6)
             const outOfRing = Math.abs(t3.player.position.x) > 10.6 || Math.abs(t3.player.position.z) > 10.6;
             const warnEl = document.getElementById('ringoutWarning');
             if (warnEl) warnEl.style.display = outOfRing ? 'block' : 'none';
 
-            // Animación público
             t3.crowdMeshes.forEach((m, idx) => {
                 m.position.y = 2.7 + Math.abs(Math.sin(Date.now() * 0.005 + idx)) * 0.22;
             });
 
-            // Cámara dinámica siguiendo al luchador
             t3.camera.position.x += (t3.player.position.x * 0.65 - t3.camera.position.x) * 0.08;
             t3.camera.position.z += ((t3.player.position.z + 14.5) - t3.camera.position.z) * 0.08;
             t3.camera.lookAt(t3.player.position.x, 1.4, t3.player.position.z - 2);
@@ -3091,7 +3006,6 @@ const app = {
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
-        // In-Page Push discreto Monetag
         try {
             const s = document.createElement('script');
             s.dataset.zone = '12543387';
@@ -3116,9 +3030,9 @@ const app = {
             ifr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
             ifr.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;display:flex;justify-content:center;background:transparent;">
                 <script type="text/javascript">
-                    atOptions = { 'key' : '585f0e76f2a6c758a6d6fb387481bc80', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+                    atOptions = { 'key' : '084f51691834517513366671a036c0f8', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
                 <\/script>
-                <script type="text/javascript" src="https://www.highperformanceformat.com/585f0e76f2a6c758a6d6fb387481bc80/invoke.js"><\/script>
+                <script type="text/javascript" src="https://www.highperformanceformat.com/084f51691834517513366671a036c0f8/invoke.js"><\/script>
             </body></html>`;
             slot.appendChild(ifr);
         });
